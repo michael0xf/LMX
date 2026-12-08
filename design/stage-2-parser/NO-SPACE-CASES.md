@@ -341,6 +341,10 @@ The author's words, verbatim:
 
 > " [] " повторяют поведение "@" везде, их таки надо склеивать с головами и прямо так и вносить в граф "arr["
 
+> "@" нет никакого резона вообще выделять, у нас же в парсере для атомов разрешены все символы которые не запрещены!
+
+`@` is no longer a special place (the author, 8 Dec, above): it is a word character, so `@x` is one word and `@ x` is two words.
+
 Under these words:
 
 ### NS-20 — `@type` against `@  type`
@@ -360,7 +364,7 @@ Under these words:
   ```
 - Rule: the author's review of 8 Dec (above).
 - Meaning: **data grammar** for the spelling; what `@` means is semantics.
-- Status: **kept: the author's special place, not split.**
+- Status: **superseded (8 Dec): `@` is a word character; the trees stay (`@type` one word, `@  type` two words).**
 
 ### NS-21 — `@struct\field\field2` as a path with the prefix
 

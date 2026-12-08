@@ -1474,14 +1474,16 @@
   {
     "path": "tests/parser/current/t233_f03_prefix_name.lmx",
     "exit": 0,
-    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"@\"\n    atom \"y\"\n"
+    "authority": "@ is a word character (the author, 8 Dec: no reason to single it out; atoms allow every character that is not forbidden), so @x is one atom; @S[0] is the Structure named @S[ with the body 0. Derived by hand, not run; Sonnet's run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"@y\"\n",
+    "history": "@ as a word character (Opus, 8 Dec; Haiku, 8 Dec): @name is one atom"
   },
   {
     "path": "tests/parser/current/t233_f06_prefix_space_before.lmx",
     "exit": 0,
-    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
-    "stdout_exact": "structure fields=1\n  frame head=\"F\" body=structure fields=3\n    atom \"T\"\n    atom \"@\"\n    atom \"x\"\n"
+    "authority": "@ is a word character (the author, 8 Dec: no reason to single it out; atoms allow every character that is not forbidden), so @x is one atom; @S[0] is the Structure named @S[ with the body 0. Derived by hand, not run; Sonnet's run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"F\" body=structure fields=2\n    atom \"T\"\n    atom \"@x\"\n",
+    "history": "@ as a word character (Opus, 8 Dec; Haiku, 8 Dec): @name is one atom"
   },
   {
     "path": "tests/parser/current/t233_f09_prefix_series.lmx",
@@ -1511,20 +1513,23 @@
   {
     "path": "tests/parser/current/t233_f16_after_operator.lmx",
     "exit": 0,
-    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"1\"\n    atom \"+\"\n    atom \"@\"\n    atom \"y\"\n"
+    "authority": "@ is a word character (the author, 8 Dec: no reason to single it out; atoms allow every character that is not forbidden), so @x is one atom; @S[0] is the Structure named @S[ with the body 0. Derived by hand, not run; Sonnet's run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"1\"\n    atom \"+\"\n    atom \"@y\"\n",
+    "history": "@ as a word character (Opus, 8 Dec; Haiku, 8 Dec): @name is one atom"
   },
   {
     "path": "tests/parser/current/t233_g02_address_group.lmx",
     "exit": 0,
-    "authority": "Unchanged by the slice: the tree is the one the parked slice gives today (with the prefixes of the new flags where the norm says so).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=4\n      atom \"@\"\n      atom \"D\"\n      atom \"\\\"\n      atom \"field\"\n"
+    "authority": "@ is a word character (the author, 8 Dec: no reason to single it out; atoms allow every character that is not forbidden), so @x is one atom; @S[0] is the Structure named @S[ with the body 0. Derived by hand, not run; Sonnet's run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=3\n      atom \"@D\"\n      atom \"\\\"\n      atom \"field\"\n",
+    "history": "@ as a word character (Opus, 8 Dec; Haiku, 8 Dec): @name is one atom"
   },
   {
     "path": "tests/parser/current/t233_g03_address_path.lmx",
     "exit": 0,
-    "authority": "Unchanged by the slice: the tree is the one the parked slice gives today (with the prefixes of the new flags where the norm says so).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"@\"\n    atom \"D\"\n    atom \"\\\"\n    atom \"field\"\n"
+    "authority": "@ is a word character (the author, 8 Dec: no reason to single it out; atoms allow every character that is not forbidden), so @x is one atom; @S[0] is the Structure named @S[ with the body 0. Derived by hand, not run; Sonnet's run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"@D\"\n    atom \"\\\"\n    atom \"field\"\n",
+    "history": "@ as a word character (Opus, 8 Dec; Haiku, 8 Dec): @name is one atom"
   },
   {
     "path": "tests/parser/current/t233_g04_address_compact.lmx",
@@ -1819,12 +1824,12 @@
   },
   {
     "path": "tests/parser/current/prefix_type_pointer_lowering.lmx",
-    "authority": "design/stage-2-parser/PORT.md line 272 (lower_types is removed; the written form is kept) and line 202 (a composite name in a field is one field, printed as its former flat atoms; sonnet/parser-port/STEP2-PLAN.md section 5, line 78: «составное имя поля — в прежние плоские атомы»). html/LMX_grammar.en.md section 4.1 (line 737; the example at lines 743-749): the head of `@int: p @value` is `@int`, and its body fields are `p` and `@value`; section 4.2 (line 753): an attached group stays with its prefix, so `@(2)int` is the head of record 294. The dump prints the composite field `@value` as the flat atoms `@` and `value`, and the head `@int` stays text, as in record 295. The former tree took the head `@` and put the base and the value into its body; it is in history.",
+    "authority": "@ is a word character (the author, 8 Dec: no reason to single it out; atoms allow every character that is not forbidden), so @x is one atom; @S[0] is the Structure named @S[ with the body 0. Derived by hand, not run; Sonnet's run is the check.",
     "exit": 0,
     "lower_types": true,
     "flags": true,
-    "stdout_exact": "structure fields=3 ##\n  frame head=\"@int\" body=structure fields=3 ## {COLON INLINE}\n    atom \"p\" ##\n    atom \"@\" ##\n    atom \"value\" ##\n  frame head=\"@@int\" body=structure fields=3 ## {COLON INLINE}\n    atom \"pp\" ##\n    atom \"@\" ##\n    atom \"p\" ##\n  frame head=\"return\" body=structure fields=2 ## {COLON INLINE}\n    atom \"@\" ##\n    atom \"value\" ##\n",
-    "history": "Before PORT decision 4 (lower_types is removed): exit 0, the lowered tree:\nstructure fields=3 ##\n  frame head=\"@\" body=structure fields=4 ## {COLON INLINE}\n    atom \"p\" ##\n    atom \"int\" ##\n    atom \"@\" ##\n    atom \"value\" ##\n  frame head=\"@@\" body=structure fields=4 ## {COLON INLINE}\n    atom \"pp\" ##\n    atom \"int\" ##\n    atom \"@\" ##\n    atom \"p\" ##\n  frame head=\"return\" body=structure fields=2 ## {COLON INLINE}\n    atom \"@\" ##\n    atom \"value\" ##\nAuthority before: v3 §29.9: lower named static pointer declarations through their type positions and preserve VALUE address arguments"
+    "stdout_exact": "structure fields=3\n  frame head=\"@int\" body=structure fields=2\n    atom \"p\"\n    atom \"@value\"\n  frame head=\"@@int\" body=structure fields=2\n    atom \"pp\"\n    atom \"@p\"\n  frame head=\"return\" body=structure fields=1\n    atom \"@value\"\n",
+    "history": "former: Before PORT decision 4 (lower_types is removed): exit 0, the lowered tree:\nstructure fields=3 ##\n  frame head=\"@\" body=structure fields=4 ## {COLON INLINE}\n    atom \"p\" ##\n    atom \"int\" ##\n    atom \"@\" ##\n    atom \"value\" ##\n  frame head=\"@@\" body=structure fields=4 ## {COLON INLINE}\n    atom \"pp\" ##\n    atom \"int\" ##\n    atom \"@\" ##\n    atom \"p\" ##\n  frame head=\"return\" body=structure fields=2 ## {COLON INLINE}\n    atom \"@\" ##\n    atom \"value\" ##\nAuthority before: v3 §29.9: lower named static pointer declarations through their type positions and preserve VALUE address arguments; @ as a word character (Opus, 8 Dec; Haiku, 8 Dec): @name is one atom"
   },
   {
     "path": "tests/parser/current/prefix_type_literal_count_heads.lmx",
@@ -1842,12 +1847,12 @@
   },
   {
     "path": "tests/parser/current/prefix_type_pointer_cast.lmx",
-    "authority": "design/stage-2-parser/PORT.md line 272 (lower_types is removed; the written form is kept) and line 202 (a composite name in a field is one field, printed as its former flat atoms; sonnet/parser-port/STEP2-PLAN.md section 5, line 78: «составное имя поля — в прежние плоские атомы»). html/LMX_grammar.en.md section 4.1 (line 737; the example at lines 743-749): the head of `@int: p @value` is `@int`, and its body fields are `p` and `@value`; section 4.2 (line 753): an attached group stays with its prefix, so `@(2)int` is the head of record 294. The dump prints the composite field `@value` as the flat atoms `@` and `value`, and the head `@int` stays text, as in record 295. The former tree took the head `@` and put the base and the value into its body; it is in history.",
+    "authority": "@ is a word character (the author, 8 Dec: no reason to single it out; atoms allow every character that is not forbidden), so @x is one atom; @S[0] is the Structure named @S[ with the body 0. Derived by hand, not run; Sonnet's run is the check.",
     "exit": 0,
     "flags": true,
     "lower_types": true,
-    "stdout_exact": "structure fields=3 ##\n  frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n    atom \"value\" ##\n    atom \"7\" ##\n  frame head=\"@int\" body=structure fields=2 ## {COLON INLINE}\n    atom \"p\" ##\n    structure fields=1 ##\n      frame head=\"cast\" body=structure fields=3 ## {COLON INLINE}\n        structure fields=2 ##\n          atom \"@\" ##\n          atom \"int\" ##\n        atom \"@\" ##\n        atom \"value\" ##\n  frame head=\"return\" body=structure fields=2 ## {COLON INLINE}\n    atom \"@\" ##\n    atom \"value\" ##\n",
-    "history": "Before PORT decision 4 (lower_types is removed): exit 0, the lowered tree:\nstructure fields=3 ##\n  frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n    atom \"value\" ##\n    atom \"7\" ##\n  frame head=\"@\" body=structure fields=3 ## {COLON INLINE}\n    atom \"p\" ##\n    atom \"int\" ##\n    structure fields=1 ##\n      frame head=\"cast\" body=structure fields=3 ## {COLON INLINE}\n        structure fields=1 ##\n          frame head=\"@\" body=structure fields=1 ## {COLON INLINE}\n            atom \"int\" ##\n        atom \"@\" ##\n        atom \"value\" ##\n  frame head=\"return\" body=structure fields=2 ## {COLON INLINE}\n    atom \"@\" ##\n    atom \"value\" ##\nAuthority before: Grammar §29 and v3 §29.9: numerical counts stay in the declaration head and pointer TYPE in cast has its explicit type role"
+    "stdout_exact": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"7\"\n  frame head=\"@int\" body=structure fields=2\n    atom \"p\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          atom \"@int\"\n        atom \"@value\"\n  frame head=\"return\" body=structure fields=1\n    atom \"@value\"\n",
+    "history": "former: Before PORT decision 4 (lower_types is removed): exit 0, the lowered tree:\nstructure fields=3 ##\n  frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n    atom \"value\" ##\n    atom \"7\" ##\n  frame head=\"@\" body=structure fields=3 ## {COLON INLINE}\n    atom \"p\" ##\n    atom \"int\" ##\n    structure fields=1 ##\n      frame head=\"cast\" body=structure fields=3 ## {COLON INLINE}\n        structure fields=1 ##\n          frame head=\"@\" body=structure fields=1 ## {COLON INLINE}\n            atom \"int\" ##\n        atom \"@\" ##\n        atom \"value\" ##\n  frame head=\"return\" body=structure fields=2 ## {COLON INLINE}\n    atom \"@\" ##\n    atom \"value\" ##\nAuthority before: Grammar §29 and v3 §29.9: numerical counts stay in the declaration head and pointer TYPE in cast has its explicit type role; @ as a word character (Opus, 8 Dec; Haiku, 8 Dec): @name is one atom"
   },
   {
     "path": "tests/parser/current/prefix_type_counted_group_base.lmx",
@@ -1858,11 +1863,11 @@
   },
   {
     "path": "tests/parser/current/prefix_type_count_operand_scope.lmx",
-    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
+    "authority": "@ is a word character (the author, 8 Dec: no reason to single it out; atoms allow every character that is not forbidden), so @x is one atom; @S[0] is the Structure named @S[ with the body 0. Derived by hand, not run; Sonnet's run is the check.",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=3\n  frame head=\"return\" body=structure fields=3\n    atom \"@\"\n    structure fields=1\n      frame head=\"probe\" body=structure fields=1\n        frame head=\"values[\" body=structure fields=1\n          atom \"0\"\n    atom \"int\"\n  frame head=\"return\" body=structure fields=1\n    frame head=\"@\" body=structure fields=1\n      atom \"name\"\n  frame head=\"return\" body=structure fields=2\n    atom \"@\"\n    frame head=\"S[\" body=structure fields=1\n      atom \"0\"\n",
-    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
+    "stdout_exact": "structure fields=3\n  frame head=\"return\" body=structure fields=3\n    atom \"@\"\n    structure fields=1\n      frame head=\"probe\" body=structure fields=1\n        frame head=\"values[\" body=structure fields=1\n          atom \"0\"\n    atom \"int\"\n  frame head=\"return\" body=structure fields=1\n    frame head=\"@\" body=structure fields=1\n      atom \"name\"\n  frame head=\"return\" body=structure fields=1\n    frame head=\"@S[\" body=structure fields=1\n      atom \"0\"\n",
+    "history": "former: path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run); @ as a word character (Opus, 8 Dec; Haiku, 8 Dec): @name is one atom"
   },
   {
     "path": "tests/parser/current/prefix_type_literal_count_operands.lmx",
@@ -1880,12 +1885,12 @@
   },
   {
     "path": "tests/parser/current/prefix_type_literal_count_lowering.lmx",
-    "authority": "design/stage-2-parser/PORT.md line 272 (lower_types is removed; the written form is kept) and line 202 (a composite name in a field is one field, printed as its former flat atoms; sonnet/parser-port/STEP2-PLAN.md section 5, line 78: «составное имя поля — в прежние плоские атомы»). html/LMX_grammar.en.md section 4.1 (line 737; the example at lines 743-749): the head of `@int: p @value` is `@int`, and its body fields are `p` and `@value`; section 4.2 (line 753): an attached group stays with its prefix, so `@(2)int` is the head of record 294. The dump prints the composite field `@value` as the flat atoms `@` and `value`, and the head `@int` stays text, as in record 295. The former tree took the head `@` and put the base and the value into its body; it is in history.",
+    "authority": "@ is a word character (the author, 8 Dec: no reason to single it out; atoms allow every character that is not forbidden), so @x is one atom; @S[0] is the Structure named @S[ with the body 0. Derived by hand, not run; Sonnet's run is the check.",
     "exit": 0,
     "flags": true,
     "lower_types": true,
-    "stdout_exact": "structure fields=3 ##\n  frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n    atom \"value\" ##\n    atom \"7\" ##\n  frame head=\"@int\" body=structure fields=3 ## {COLON INLINE}\n    atom \"p\" ##\n    atom \"@\" ##\n    atom \"value\" ##\n  frame head=\"@(2)int\" body=structure fields=3 ## {COLON INLINE}\n    atom \"pp\" ##\n    atom \"@\" ##\n    atom \"p\" ##\n",
-    "history": "Before PORT decision 4 (lower_types is removed): exit 0, the lowered tree:\nstructure fields=3 ##\n  frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n    atom \"value\" ##\n    atom \"7\" ##\n  frame head=\"@\" body=structure fields=4 ## {COLON INLINE}\n    atom \"p\" ##\n    atom \"int\" ##\n    atom \"@\" ##\n    atom \"value\" ##\n  frame head=\"@(2)\" body=structure fields=4 ## {COLON INLINE}\n    atom \"pp\" ##\n    atom \"int\" ##\n    atom \"@\" ##\n    atom \"p\" ##\nAuthority before: Grammar §32 and v3 §29.9: lower a counted pointer declaration with its count, base type and address VALUE intact"
+    "stdout_exact": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"7\"\n  frame head=\"@int\" body=structure fields=2\n    atom \"p\"\n    atom \"@value\"\n  frame head=\"@(2)int\" body=structure fields=2\n    atom \"pp\"\n    atom \"@p\"\n",
+    "history": "former: Before PORT decision 4 (lower_types is removed): exit 0, the lowered tree:\nstructure fields=3 ##\n  frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n    atom \"value\" ##\n    atom \"7\" ##\n  frame head=\"@\" body=structure fields=4 ## {COLON INLINE}\n    atom \"p\" ##\n    atom \"int\" ##\n    atom \"@\" ##\n    atom \"value\" ##\n  frame head=\"@(2)\" body=structure fields=4 ## {COLON INLINE}\n    atom \"pp\" ##\n    atom \"int\" ##\n    atom \"@\" ##\n    atom \"p\" ##\nAuthority before: Grammar §32 and v3 §29.9: lower a counted pointer declaration with its count, base type and address VALUE intact; @ as a word character (Opus, 8 Dec; Haiku, 8 Dec): @name is one atom"
   },
   {
     "path": "tests/parser/current/prefix_type_and_index_roles.lmx",

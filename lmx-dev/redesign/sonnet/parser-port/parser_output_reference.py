@@ -7,23 +7,28 @@ build2/opus-lw/stage-win-s5-19/opus-win-s5-19-graph02/graph_trans-prod.exe. Ever
 tests/parser/current (*.lmx and *.lm2) is run as `0 entry 0 -- p0 FILE flags`; the tool's self-test line
 is not part of a tree.
 
-A tail `## {...}` or `## [...]` is stripped when every word in it is one of COLON COMPACT INLINE SEPCLOSED
-DELIMCLOSED SEP SEMICOLON DOCUMENT (the list of section 5), and a bare `##` is stripped. Any other tail stays.
-The author expectations get the same rule; their span tails `@off+len line:col` are removed, because the
-flags mode prints no spans.
+The reference tree of a source: a tail `## {...}` or `## [...]` is stripped when every word in it is one of
+COLON COMPACT INLINE SEPCLOSED DELIMCLOSED SEP SEMICOLON DOCUMENT (the list of section 5), and a bare `##` is
+stripped. Any other tail stays.
+
+The comparison with an author record (rule of the step 2 owner, 7 December): a record whose expected text
+carries no flag tail is compared with the lines without any `##` tail, on both sides; a record that carries
+flags is compared with the section 5 flags stripped, on both sides. Span tails `@off+len line:col` of the
+expectations are removed (the flags mode prints no spans), and summary lines `PARTS`/`WAIT` are removed.
 
 OUT_DIR receives:
   reference.txt                      the tree of every source, one block each; a refused source has its diagnostic
+  sources.tsv                        one row per source: sha256, exit code, self-test, sha256 of its tree, records
   index.tsv                          one row per author record: exit, kind, comparison, categories, hashes
   inputs.tsv                         hashes of the tool, of expectations.json and of this script; git HEAD
   comma-grouping-waiting-author.tsv  records where a comma in the source may change the grouping
   former-p0-vs-grammar.tsv           records where the former P0 disagrees with the grammar
   unexplained.tsv                    records with a difference that no category explains
-  unlisted-tails-only.tsv            records whose only difference is a flag outside section 5
+  unlisted-tails-only.tsv            records whose only difference is a flag outside section 5 (flags records)
   not-p0-records.tsv                 author records whose expected output is not a P0 tree (PARTS, WAIT, other)
 
-Categories of a differing block (expectation against stripped tree):
-  T  only a tail flag outside section 5 differs                  C  the source has an unquoted comma, with U or A
+Categories of a differing block (expectation against the tree, both in their comparison form):
+  T  only a flag tail outside section 5 differs                  C  the source has an unquoted comma, with U or A
   N  only a count in fields=N differs                            R  trailer role against an ordinary node
   A  := as an atom against an assignment frame (ASSIGN)           P  prefix type lowered into one head (@int)
   B  bare @ as an atom against a frame with head @                D  the source has the explicit depth .(E)
@@ -43,6 +48,7 @@ LISTED = frozenset("COLON COMPACT INLINE SEPCLOSED DELIMCLOSED SEP SEMICOLON DOC
 GROUP = re.compile(r"\{([^{}]*)\}|\[([^\[\]]*)\]")
 TAIL = re.compile(r"\s##((?:\s+(?:\{[^{}]*\}|\[[^\[\]]*\]))*)\s*$")
 ANY_TAIL = re.compile(r"\s##(?:\s+(?:\{[^{}]*\}|\[[^\[\]]*\]))*\s*$")
+FLAG_TAIL = re.compile(r"\s##(?:\s+(?:\{[^{}]*\}|\[[^\[\]]*\]))+\s*$")
 SPAN = re.compile(r"\s@\d+\+\d+ \d+:\d+")
 COUNT = re.compile(r"fields=\d+")
 TRAILER = re.compile(r'trailer spelling=|head="(?:end|until|return)"')
@@ -83,9 +89,22 @@ def without_summaries(text):
     return "\n".join(line for line in text.splitlines() if not line.startswith(SUMMARY))
 
 
-def expected_normal(text):
-    body = without_summaries(text).splitlines()
-    return normal("\n".join(drop_spans(line) for line in body) + "\n")
+def carries_flags(text):
+    return any(FLAG_TAIL.search(drop_spans(line)) for line in without_summaries(text).splitlines())
+
+
+def expected_lines(text, flags):
+    body = [drop_spans(line) for line in without_summaries(text).splitlines()]
+    if flags:
+        return normal("\n".join(body) + "\n").splitlines()
+    return [ANY_TAIL.sub("", line).rstrip() for line in body]
+
+
+def tree_lines(tree, flags):
+    lines = tree.splitlines()
+    if flags:
+        return lines
+    return [ANY_TAIL.sub("", line).rstrip() for line in lines]
 
 
 def kind_of(text):
@@ -121,18 +140,18 @@ def run_tool(exe, root, name):
     }
 
 
-def block_category(expected, dump):
-    if [ANY_TAIL.sub("", line).rstrip() for line in dump] == [line.rstrip() for line in expected]:
+def block_category(expected, comparison, full):
+    if [ANY_TAIL.sub("", line).rstrip() for line in full] == [line.rstrip() for line in expected]:
         return "T"
-    if [COUNT.sub("fields=N", line) for line in dump] == [COUNT.sub("fields=N", line) for line in expected]:
+    if [COUNT.sub("fields=N", line) for line in comparison] == [COUNT.sub("fields=N", line) for line in expected]:
         return "N"
-    if any(TRAILER.search(line) for line in expected + dump):
+    if any(TRAILER.search(line) for line in expected + full):
         return "R"
-    if any(line.lstrip().startswith('atom ":="') for line in expected) or any("ASSIGN" in line for line in dump):
+    if any(line.lstrip().startswith('atom ":="') for line in expected) or any("ASSIGN" in line for line in full):
         return "A"
-    if any(PREFIX_HEAD.search(line) for line in dump) and any(BARE_PREFIX_HEAD.search(line) for line in expected):
+    if any(PREFIX_HEAD.search(line) for line in full) and any(BARE_PREFIX_HEAD.search(line) for line in expected):
         return "P"
-    if any('atom "@"' in line for line in dump) and any('head="@"' in line for line in expected):
+    if any('atom "@"' in line for line in full) and any('head="@"' in line for line in expected):
         return "B"
     return "U"
 
@@ -158,17 +177,19 @@ def judge(record, root, dump, code):
         return "W", {"W"}, first_pair
     if dump["rc"]:
         return "V", {"V"}, first_pair
-    exp_lines = expected_normal(expected).splitlines()
-    dump_lines = dump["tree"].splitlines()
-    if exp_lines == dump_lines:
+    flags = carries_flags(expected)
+    exp_lines = expected_lines(expected, flags)
+    full = dump["tree"].splitlines()
+    comparison = tree_lines(dump["tree"], flags)
+    if exp_lines == comparison:
         return "equal", labels, first_pair
-    matcher = difflib.SequenceMatcher(a=exp_lines, b=dump_lines, autojunk=False)
+    matcher = difflib.SequenceMatcher(a=exp_lines, b=comparison, autojunk=False)
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         if tag == "equal":
             continue
         if not first_pair:
-            first_pair = f"{exp_lines[i1:i2][:1]} | {dump_lines[j1:j2][:1]}"
-        labels.add(block_category(exp_lines[i1:i2], dump_lines[j1:j2]))
+            first_pair = f"{exp_lines[i1:i2][:1]} | {comparison[j1:j2][:1]}"
+        labels.add(block_category(exp_lines[i1:i2], comparison[j1:j2], full[j1:j2]))
     if "P" in labels:
         # the lowered name's atom (atom "int" under head "@int") is removed too: a consequence of P
         labels = {"P" if label == "U" else label for label in labels}
@@ -197,9 +218,12 @@ def main(exe, root, out_dir):
     lists = {"comma": [], "former": [], "unexplained": [], "tails": [], "not-p0": []}
     for number, record in enumerate(records):
         path = record["path"]
-        kind = kind_of(read_expected(root, record))
+        expected = read_expected(root, record)
+        kind = kind_of(expected)
+        summary = "yes" if any(line.startswith(SUMMARY) for line in expected.splitlines()) else ""
+        flags = "yes" if carries_flags(expected) else ""
         if path not in dumps:
-            rows.append([path, number, record["exit"], kind, "outside-set", "", "", "", ""])
+            rows.append([path, number, record["exit"], kind, "outside-set", "", "", "", "", summary, flags])
             counts["outside-set"] = counts.get("outside-set", 0) + 1
             continue
         dump = dumps[path]
@@ -207,10 +231,8 @@ def main(exe, root, out_dir):
         counts[comparison] = counts.get(comparison, 0) + 1
         shown = labels - {"N"}
         label_text = "+".join(sorted(shown)) if shown else ("N" if labels else "")
-        summary = any(line.startswith(SUMMARY) for line in read_expected(root, record).splitlines())
         rows.append([path, number, record["exit"], kind, comparison, label_text, first_pair,
-                     source[path][0], hashlib.sha256(dump["tree"].encode("utf-8")).hexdigest(),
-                     "yes" if summary else ""])
+                     source[path][0], hashlib.sha256(dump["tree"].encode("utf-8")).hexdigest(), summary, flags])
         item = [path, number, label_text, first_pair]
         if comparison == "not-p0":
             lists["not-p0"].append([path, number, kind])
@@ -240,7 +262,7 @@ def main(exe, root, out_dir):
                          f"{hashlib.sha256(tree.encode('utf-8')).hexdigest()}\t{records_of}\n")
     with open(out / "index.tsv", "w", encoding="utf-8", newline="\n") as handle:
         handle.write("path\trecord\texit\tkind\tcomparison\tcategories\tfirst_pair\tsource_sha256\ttree_sha256\t"
-                     "summary_lines_removed\n")
+                     "summary_lines_removed\tcarries_flags\n")
         for row in rows:
             handle.write("\t".join(str(cell) for cell in row) + "\n")
     files = {"comma": "comma-grouping-waiting-author.tsv", "former": "former-p0-vs-grammar.tsv",

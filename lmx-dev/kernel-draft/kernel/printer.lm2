@@ -323,7 +323,7 @@ Printer:
                 Printer\state_text\push(state ":")
                 Printer\state_name_column\written(state name column)
                 return
-            # a square is written by its name, which ends with its [; of ][, )[ and }[ the bracket before is already written
+            # a square is written by its name, which ends with its [; of ][ and )[ the bracket before is already written
             if: kind = Printer\field\square || kind = Printer\field\disabled_square
                 Printer\state_text\push(state "]")
                 Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
@@ -924,8 +924,8 @@ Printer:
             if: count = 1U && bytes[0] = '.'
                 return: Printer\field\depth
             return: Printer\field\frame
-        # a field glued after a closing bracket: a [...] named ][, )[ or }[, or one whose composite head starts with such
-        # a [...], as f(x)[0]: y
+        # a field glued after a closing bracket: a [...] named ][ or )[, or one whose composite head starts with such a
+        # [...], as f(x)[0]: y
         closing:
             @lmx: name Names\arena_slot\lookup(arena place)
             if: name != 0 && Printer\arena_name\composite(arena name) != 0
@@ -933,7 +933,7 @@ Printer:
             if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) != 2U
                 return: 0
             char: first \(cast: (@char) name\storage)
-            return: first = ']' || first = ')' || first = '}'
+            return: first = ']' || first = ')'
         # an operator, which keeps its neighbours on its line: a sign atom
         operator:
             if: field() != Printer\field\atom

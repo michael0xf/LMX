@@ -76,7 +76,7 @@ FIXTURE_EXPECTATIONS = {
     "data_forward_explicit_path": {"value": 7},
     "ready_source_snapshot": {"frame": 1, "graph": 2},
     "grouped_address": {"frame": 9, "graph": 5},
-    "source_method_pointer_refresh": {"active": 1, "fresh": 2},
+    "static_reference_read": {"from_named": 7},
     "string_array_length": {"count": 3},
     "named_current_then_positional": {"value": 12},
     "helper_tree_active_owner": {"value": 7},
@@ -658,6 +658,17 @@ class BootstrapTests(unittest.TestCase):
         refused = self.translate([FIXTURES / "source_pointer_refresh.lm2"], output)
         self.assertNotEqual(refused.returncode, 0, "a graph write into a pointer declared with a value was accepted")
         self.assertIn("graph access requires a ready terminal value", refused.stderr)
+        self.assertFalse(output.exists(), "Failed translation published a C file")
+
+    def test_source_method_pointer_refresh_is_a_constant_with_no_graph_place(self):
+        # PORT.md decision 7 and RECORD-OR-TREE: `@Signature: selected @methods\one` is a static reference, a constant of
+        # its type that is not a {type value} record, so a graph write into it has no writable place. The former
+        # record-form expectation {"active": 1, "fresh": 2} is withdrawn; reading and calling the reference still work
+        # (test_p08_typed_reference, test_typed_api_roundtrip_through_native_pointer_cell).
+        output = self.work / "method_refresh.c"
+        refused = self.translate([FIXTURES / "source_method_pointer_refresh.lm2"], output)
+        self.assertNotEqual(refused.returncode, 0, "a graph write into a static method reference was accepted")
+        self.assertIn("assignment requires a writable place", refused.stderr)
         self.assertFalse(output.exists(), "Failed translation published a C file")
 
 

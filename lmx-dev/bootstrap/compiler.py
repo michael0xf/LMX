@@ -403,18 +403,18 @@ class Backend:
         return f"(-{bare(node.args[0]).value})" if node.kind == "unary" else node.value
 
     def terminal(self, field: Field) -> bool:
-        """The field is a {type value} record of the graph: no value, a literal value or a static reference to a
-        Structure.  A value given to a pointer is an address checked by satisfies and the conversion table (PORT.md
-        decision 7, the author's order of 2 December: a number is an ADDRESS), so that declaration is a tree like any
-        computed initializer; the written literal cannot be restored from the address
-        (semantics #primitive-declaration-is-the-element)."""
+        """The field is a {type value} record of the graph: no value, or a literal value of a scalar or a C field.  A
+        pointer declaration with a value is a tree in every form, as PORT.md decision 7 and RECORD-OR-TREE state: a
+        number is an ADDRESS checked by satisfies and the conversion table, a name of a Structure or an address-of
+        expression is a reference (the author's revision of 2 December writes it `@name`), and a value that is not a
+        literal is a tree."""
         if field.type.kind not in ("scalar", "pointer", "c"):
             return False
         init = None if field.init is None else bare(field.init)
         if init is None:
             return True
         if field.type.kind == "pointer":
-            return self.static_pointer_target(field) is not None
+            return False
         return bool(literal_value(init)) and init.kind != "string"
 
     def static_pointer_target(self, field: Field) -> Scope | None:
@@ -702,7 +702,10 @@ class Backend:
                 elif field.type.kind == "array":
                     value = emitter.make_array(field.type, field.init, self.scope_ref(scope))
                 else:
-                    value = emitter.expression(field.init, field.type)
+                    # a pointer whose value names a Structure or a method takes that reference, as the instance code does
+                    target = self.static_pointer_target(field)
+                    value = (Value(self.scope_ref(target), field.type) if target is not None
+                             else emitter.expression(field.init, field.type))
                 emitter.line(f"c0->{fname} = {self.convert(field.type, value, field.node.tokens[0])};")
                 emitter.line(f"c0->ready_{fname} = 1;")
                 emitter.line(f"return &c0->{fname};")
@@ -800,6 +803,7 @@ class Backend:
         """A Backend that only answers the analysis: no layout, so no check of the emission runs early."""
         backend = cls.__new__(cls)
         backend.program, backend.abi = program, abi
+        backend.record_models = record_model_scopes(program)
         return backend
 
     def type_program(self) -> None:
@@ -946,6 +950,20 @@ def structure(scope: Scope) -> Result:
     return Result(Type("record", scope.name, scope), scope=scope)
 
 
+def record_model_scopes(program: Program) -> list:
+    """The Structures that are the TYPE of a record field, and the Structures of the record fields inside them: the
+    record models whose instances are built as records (the set Backend.require_record_model collects)."""
+    models: list = []
+    pending = [field.type.target for field in program.fields_by_node.values() if field.type.kind == "record"]
+    while pending:
+        scope = pending.pop()
+        if scope in models:
+            continue
+        models.append(scope)
+        pending.extend(field.type.target for field in scope.fields.values() if field.type.kind == "record")
+    return models
+
+
 def ensure_typed(program: Program) -> None:
     """The one analysis of the program (Backend.type_program), once, before its first reader."""
     if not program.typed:
@@ -1017,6 +1035,8 @@ class Typing:
                 return refused("path does not select a runtime value", expr.token)
             if target.type.const:
                 return refused(CONST_FIELD_PATH, expr.token)
+            if target.init is not None and target.scope not in self.b.record_models and self.b.static_pointer_target(target) is not None:
+                return Result(target.type)   # a static reference of a group is a constant of its type: no graph place
             if not self.b.terminal(target) or target.init is None:
                 return refused("graph access requires a ready terminal value; an uninitialized or computed declaration has no such place", target.node.tokens[0])
             return Result(target.type, place=True)
@@ -1032,6 +1052,12 @@ class Typing:
             return refused(CONST_FIELD_PATH, expr.token)
         if field.init is None and field.type.kind not in ("record", "array"):
             return refused("record field has no graph payload", expr.token)
+        if field.type.kind in ("scalar", "pointer", "c") and not self.b.terminal(field) and record not in self.b.record_models:
+            # a field of a group is a graph node: a static reference is its constant, any other computed value is refused;
+            # a field of a record model is built into each instance as a record, so it stays a place
+            if self.b.static_pointer_target(field) is None:
+                return refused("graph access requires a ready terminal value; an uninitialized or computed declaration has no such place", expr.token)
+            return Result(field.type)
         return Result(field.type, place=field.type.kind not in ("record", "array"))
 
     def callee(self, expr: Expr) -> Callee | None:
@@ -1340,11 +1366,18 @@ class Body:
                           or base.scope.signatures.get(expr.value))
                 if isinstance(target, Scope):
                     return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
+                if (isinstance(target, Field) and target.scope not in self.b.record_models
+                        and self.b.static_pointer_target(target) is not None):
+                    return Value(self.b.scope_ref(self.b.static_pointer_target(target)), target.type)
                 return self.field(target, graph=True)
-            field = member_owner(base.type).fields[expr.value]
+            owner = member_owner(base.type)
+            field = owner.fields[expr.value]
             base = self.saved(base)
             if field.type.kind in ("record", "array"):
                 return Value(f"((Lmx *)({base.code})->storage[{field.index}])", field.type)
+            if (field.type.kind == "pointer" and owner not in self.b.record_models
+                    and self.b.static_pointer_target(field) is not None):
+                return Value(self.b.scope_ref(self.b.static_pointer_target(field)), field.type)
             pointer = f"(({self.b.ctype(field.type)} *)({base.code})->storage[{field.index}])"
             return Value(f"*{pointer}", field.type, pointer)
         if expr.kind == "index":

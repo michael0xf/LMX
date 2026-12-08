@@ -310,13 +310,11 @@ class GraphEmitter:
                 self.line(f'{target} = lm_record(e, {absent}, 0, 1, NULL);')
             else:
                 native = self.backend.ctype(typ)
-                static_target = self.backend.static_pointer_target(field)
-                if typ.kind == 'pointer' and static_target is None:
-                    # Backend.terminal admits a pointer with a value only as a static reference (PORT.md decision 7)
+                if typ.kind == 'pointer':
+                    # Backend.terminal admits no pointer with a value: every such declaration is a tree (PORT.md decision 7)
                     raise BootstrapError('a value given to a pointer is an address: the declaration is a tree',
                                          field.node.tokens[0])
-                value = (self.backend.scope_ref(static_target) if static_target is not None
-                         else self.backend.literal_expr(field.init))
+                value = self.backend.literal_expr(field.init)
                 if value is None:
                     raise BootstrapError('terminal graph field needs a literal', field.node.tokens[0])
                 var = self.temp('field')

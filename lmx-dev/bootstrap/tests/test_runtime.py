@@ -491,16 +491,19 @@ class RuntimeRequirements(unittest.TestCase):
 
     def test_a_value_given_to_a_pointer_is_a_tree_and_a_bare_pointer_is_a_record(self):
         # PORT.md decision 7 (the author's order of 2 December: a number given to a pointer is an ADDRESS checked by
-        # satisfies and the conversion table): a pointer declared with a numeric value is a computed declaration, a
-        # tree, and the same kind of pointer without a value stays an uninitialized {type value} record
-        # (RECORD-OR-TREE: a value that is not a literal is a tree).
+        # satisfies and the conversion table) and the same rule for a reference: a pointer declared with a value, a
+        # number, a Structure reference `@A` or an address-of expression, is a computed declaration, a tree; the same
+        # kind of pointer without a value stays an uninitialized {type value} record (RECORD-OR-TREE).
         from compiler import Backend
         from model import analyze
 
         program = analyze([('pointers.lm2', '''P:
+    A:
+        int: x 7
     @int: p 0
     @: q 16384
     @int: r
+    @A: named @A
     return: int
     run:
         return: 0
@@ -509,6 +512,7 @@ class RuntimeRequirements(unittest.TestCase):
         package = program.roots[0]
         self.assertFalse(backend.terminal(package.fields['p']))
         self.assertFalse(backend.terminal(package.fields['q']))
+        self.assertFalse(backend.terminal(package.fields['named']))
         self.assertTrue(backend.terminal(package.fields['r']))
         self.assertNotIn('uintptr_t', GraphEmitter(program, backend).emit(),
                          'a value given to a pointer went into the graph as a record')

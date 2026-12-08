@@ -3665,5 +3665,12 @@
     "authority": "DERIVED, not an author record: record 267 without its refused line 6 (`a .(0): f()`; the refusal is record 267, 6@6:7). Expectations written from the grammar with the `.(E)` decision of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; html/LMX_grammar.en.md section 5.6): each `.(E)` is its own field, a Frame headed by `.` whose body is E, and the operation after it is an ordinary field; the composite name `Lib\\op` in an ordinary field is printed as its flat atoms (design/stage-2-parser/PORT.md line 202). Opus, 8 December: placed at step 4.",
     "flags": true,
     "stdout_exact": "structure fields=30 ##\n  atom \"a\" ##\n  atom \"`.operator`\" ##\n  atom \"b\" ##\n  atom \"a\" ##\n  atom \"+\" ##\n  frame head=\"c.field\" body=structure fields=1 ## {COMPACT}\n    atom \"b\" ##\n  frame head=\"@(N)c.FILE\" body=structure fields=1 ## {COLON INLINE}\n    atom \"p\" ##\n  atom \"1\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"+\" ##\n  atom \"3\" ##\n  atom \"1\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"+\" ##\n  atom \"3\" ##\n  atom \"a\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    frame head=\"probe\" body=structure fields=4 ## {COMPACT}\n      atom \"j\" ##\n      atom \"[\" ##\n      atom \"0\" ##\n      atom \"]\" ##\n  atom \"Lib\" ##\n  atom \"\\\" ##\n  atom \"op\" ##\n  atom \"b\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n"
+  },
+  {
+    "path": "tests/parser/current/percent_glued_composite_name.lmx",
+    "exit": 0,
+    "authority": "DERIVED by hand, not run (the translator is not yet fixed). Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). The composite name a\\b is one head text, printed with one backslash as in blank_01_factory.tree (product\\read). Printer form as stated by Sonnet.",
+    "history": "added by Opus, 8 Dec, rule b5b193f56",
+    "stdout_exact": "structure fields=1\n  frame head=\"%a\\b\" body=structure fields=1\n    atom \"1\"\n"
   }
 ]

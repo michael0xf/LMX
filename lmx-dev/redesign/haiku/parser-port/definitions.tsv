@@ -268,7 +268,7 @@ p0_parser	7796	7819	fn	lm_p0_parse_end	3.9. Вход, поток и диагно
 p0_parser	7823	7827	fn	lm_p0_parse_read	3.9. Вход, поток и диагностика	3	carried	208
 p0_parser	7829	7831	fn	lm_p0_parse_bytes	3.9. Вход, поток и диагностика	3	carried	208
 p0_parser	7836	7859	fn	lm_p0_parse_bytes_observed	3.9. Вход, поток и диагностика	-	deleted	212
-p0_parser	7864	7904	fn	lm_p0_type_head	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	7864	7904	fn	lm_p0_type_head	3.4. Квадратные мини-подпарсеры	4	rewritten	129
 p0_parser	7916	7941	fn	lm_p0_parse_begin	3.9. Вход, поток и диагностика	3	carried	208
 p0_parser	7948	7982	fn	lm_p0_parse_append	3.9. Вход, поток и диагностика	3	carried	208
 p0_parser	7986	7996	fn	lm_p0_parse_finish	3.9. Вход, поток и диагностика	3	carried	208

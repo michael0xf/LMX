@@ -29,7 +29,7 @@
 | Компоненты | Написанный механизм |
 | --- | --- |
 | `layout`, `arena`, `records` | Именованные физические views из LMX-фактов, стабильные чанки, один writer/restorer, TypeRef перед value, Header и настоящие slots; страничный индекс чанков, по которому пользователь арены спрашивает принадлежность. |
-| `types` | Конечное начальное связывание 13 первичных описаний; family как адрес первичного описания; pointer/Array/uninit interning общего canonical context без блокировок: затвора в ядре нет. Тип — адрес общего описания; его создаёт только транслятор/интерпретатор (в черновике это `Types\arena_family_bytes_alignment_target_shape_requirements\intern` и тесты, которые играют транслятор). Четыре типа, известные ядру заранее, создаёт начальное связывание вместе с первичными: `@Thread`, `@Message`, `uninit:@` и Array указателей с одной неуказанной осью (`Types\arena_to_ref_lmx\thread_pointer`, `message_pointer`, `absent_pointer`, `pointer_array`). Пространство системных TYPE — одна namespace-Structure (блок `system`): каждое описание названо строкой своего слота; имена и семейства литералов (`name`, `decimal`, `hex`, `octal`, `quoted`) — первичные описания; запись без полезной нагрузки (отсутствие, атом имени) одна на описание в арене и интернируется. |
+| `types` | Конечное начальное связывание 13 первичных описаний; family как адрес первичного описания; pointer/Array/uninit interning общего canonical context без блокировок: затвора в ядре нет. Тип — адрес общего описания; его создаёт только транслятор/интерпретатор (в черновике это `Types\arena_family_bytes_alignment_target_shape_requirements\intern` и тесты, которые играют транслятор). Четыре типа, известные ядру заранее, создаёт начальное связывание вместе с первичными: `@Thread`, `@Message`, `uninit:@` и Array указателей с одной неуказанной осью (`Types\arena_to_ref_lmx\thread_pointer`, `message_pointer`, `absent_pointer`, `pointer_array`). Пространство системных TYPE — одна namespace-Structure (блок `system`): каждое описание названо строкой своего слота; имена и семейства литералов (`name`, `decimal`, `hex`, `octal`, `quoted`) — первичные описания; запись без полезной нагрузки (отсутствие, атом имени) одна на описание в арене и интернируется. Числовые классы: корни `roots\signed_class`, `roots\unsigned_class`, `roots\logical_class`, `roots\floating_class` (`kernel/types.lm2`) и поле `KernelTypeFields.numeric` (`kernel/layout.lm2`). |
 | `names`, `graph`, `tables`, `arrays` | Канонические имена: строка слота хранит каноническую строку либо Structure частей составного имени; slot → name и Structure → declaration-slot, native associations, плотные scalar/pointer Arrays, оси, reserve/resize и assignment. |
 | `message`, `thread`, `child`, `schedule`, `turn` | Четыре поля Message, полный префикс Thread, единственный children Array, prepared publication, ход, расписание, stop/deadline и общий parent handshake. |
 | `post`, `thread_mail`, `service`, `deliver` | Inbox/outbox/staged, target/donor pair, monitor/snapshot/cursor, selective receive, стабильный реестр и доставка через произвольный Thread. |
@@ -39,6 +39,7 @@
 | `memory`, `platform`, `clock`, `thread_tls`, `calls`, `process_deadline` | Двери C только в телах переиспользуемых методов: `Memory` — память, строки, атомарный доступ и счётчики выделений и поисков, `Platform` — процесс, вывод, файлы и ветви `os` (`win:` — Win32, `default:` — POSIX); TLS/callback двери, прямой вызов тела хода, монотонное время и ограничение общего закрытия; политика остаётся в LMX. |
 | `executor`, `executor_mail` | R0 под обычной структурной заглушкой, стандартное создание ребёнка, [цикл хоста](#host-loop), host settings через письмо и конечный typed exit consumer. |
 | `text`, `scan` | Лексер шага 1 порта P0 (`kernel/text.lm2`, `kernel/scan.lm2`): знаки и разделители строки, числа, кавычки, C-префиксы и компактные атомы; не читает байта за концом среза и отвечает, где кончается токен. Единственное отличие от прежнего P0 — `==` не лексема. Два вспомогательных метода (`signs_sign`, `mark`) не имеют прямого имени в прежнем P0. |
+| `literal`, `parser` | Выходной слой P0 шага 2 (`kernel/literal.lm2`, `kernel/parser.lm2`): литералы как записи графа (числа `{decimal T}`, `{hex T}`, `{octal T}`, символы и строки) и построение чистого графа при чтении. Открытое тело ждёт поля в рабочей арене разбора, закрытое становится Structure графа. Записи `P0Document`, `P0Field`, `P0Body` — в `kernel/layout.lm2`. |
 
 Файлы находятся в [kernel/](kernel/). Таблица фиксирует наличие реализаций; результаты
 исполняемых проверок и оставшиеся границы описаны отдельно в VERIFICATION и PORTING.
@@ -226,9 +227,10 @@ LMX-программы или C-компилятор. Общий catalogue ис�
 | `executor_mail` / `ExecutorMailCheck\run` | Settings в inbox R0, typed exit, отказы неверного sender/type, точные байты stdout/stderr и receipt. |
 | `deadline_expiry` / `RunningCheck\expired` | Отдельный процесс завершается ожидаемым SIGABRT с диагностикой watchdog. |
 | `lexer` / `LexerCheck\run` | Имена, числа, знаки и кавычки; каждое положение файлов автора сравнивается с ответами прежнего P0 (`tests/lexer-reference.txt`). Единственное отличие — `==` не лексема. |
+| `parser_output` / `ParserOutputCheck\run` | Образцы выходного слоя P0 печатаются прежним форматом дампа и сравниваются с `tests/parser-output-reference.txt`; записи, имена и отказы проверяются на самом графе. |
 
 Для одной области используется `--case`, например `--case memory`; параметр повторяемый.
-Полное замыкание переводится и при адресном выборе. В полном прогоне 14 случаев завершаются exit 0, а
+Полное замыкание переводится и при адресном выборе. В полном прогоне до добавления `parser_output` 14 случаев завершаются exit 0, а
 `deadline_expiry` — ожидаемым SIGABRT (на Windows — exit 3) с проверенной диагностикой.
 Точные verdict, hashes и ограничения sanitizers находятся в VERIFICATION.
 
@@ -244,9 +246,11 @@ LMX-программы или C-компилятор. Общий catalogue ис�
 разбираются без имитации исполнения. Двери `c.*`/`py.*` являются атомами, native field после
 места LMX записывается `p\field`.
 
+Выходной слой P0 шага 2 строит граф при чтении (`kernel/parser.lm2`); печать `tests/graph_dump.lm2` выдаёт прежний дамп для сравнения. Шаги 3–5 P0 (уровни, заборы, пустая строка, запятая, `%`, Mix, марки строк) пока не перенесены.
+
 ## Граница результата
 
-Полные модели TYPE, directed satisfies/implements и conversions, source parser/codec,
+Полные модели TYPE, directed satisfies/implements и conversions, source parser (шаги 3–5 P0; выходной слой шага 2 есть) и codec,
 общий binding, интерпретатор, собственный translator и build consumer остаются открытыми.
 Физический GraphTransfer не подменяет языковой copy или полный semantic merge. Внутренние
 операции исходят из своего явного допуска; поддержанная physical форма не доказывает

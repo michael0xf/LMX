@@ -126,12 +126,12 @@
     ],
     "base_stage_verified_locators": 36,
     "transfer": {
-      "OPEN": 47,
-      "PARTIAL": 32
+      "OPEN": 46,
+      "PARTIAL": 33
     },
     "mapping": {
-      "NEEDS_MAP": 43,
-      "MAPPED": 36
+      "NEEDS_MAP": 42,
+      "MAPPED": 37
     }
   },
   "historical_build_scope": {
@@ -3275,14 +3275,34 @@
     {
       "source": "dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2",
       "source_blob": "a5b7de9d23f5b5ecb85699d56c30ad6bb471ec40",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
         "parser"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "old_symbols": [
+        "lm_p0_document_init_owners",
+        "lm_p0_pointer_source_offset",
+        "lm_p0_offset_from_line_column",
+        "lm_p0_node_kind_class_name",
+        "lm_p0_new_text",
+        "lm_p0_new_structure",
+        "lm_p0_new_frame",
+        "lm_p0_new_node",
+        "lm_p0_append_field",
+        "lm_p0_append_atom_slice"
+      ],
+      "draft_apis": [
+        "Parser\\document",
+        "Parser\\document_pointer_out_offset\\pointer_source_offset",
+        "Parser\\text_byte_count_line_column\\offset_from_line_column",
+        "Parser\\document_code_line_column_message\\set_diagnostic",
+        "Parser\\document_payload_document_payload_offset\\copy_payload_diagnostic",
+        "Parser\\document_body",
+        "Parser\\document_body_value_name",
+        "GraphDump\\arena_structure"
+      ],
+      "note": "Шаг 2 P0 перенесён: сессия разбора и диагностика, позиции и смещения в kernel/parser.lm2 (`Parser\\document` и соседние методы), открытое тело и выходной слой (`Parser\\document_body*`), литералы в kernel/literal.lm2, печать прежним дампом в tests/graph_dump.lm2 (`GraphDump`; одиннадцать функций `lm_p0_dump_*` в old_symbols не перечислены). В old_symbols перечислены определения, найденные в прежнем файле под своими именами. Имена set_diagnostic, copy_payload_diagnostic и document_destroy_owners с префиксом lm_p0_ в этом файле не найдены (уточняет Соннет); имена выходного слоя по группам плана (шаг 2, раздел 1) в новом коде названы иначе. Шаги 3–5 P0 не перенесены.",
       "module": "p0_parser.lm2",
       "tree_path": "src/l2src/p0_parser.lm2",
       "source_sha256": "7a17e118e6ae63ba2d24dca16ec0d9242ae8e88a0c9c211c7954baa45e3f468d",

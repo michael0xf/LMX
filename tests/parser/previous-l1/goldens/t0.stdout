@@ -1,4 +1,4 @@
-structure fields=5
+structure fields=6
   MIX structure fields=1
     frame head="style" body=structure fields=1
       atom "system"
@@ -97,8 +97,8 @@ structure fields=5
     MIX structure fields=1
       frame head="end" body=structure fields=1
         atom "green"
-    Tail cutter trailer spelling="end" fields=1
-      atom "harvest"
+  frame head="end" body=structure fields=1
+    atom "harvest"
   MIX structure fields=1
     frame head="end" body=structure fields=1
       atom "system"

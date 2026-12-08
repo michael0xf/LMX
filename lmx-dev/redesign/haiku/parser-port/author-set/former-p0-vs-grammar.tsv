@@ -5,6 +5,24 @@ tests/parser/current/vertical_call_then_value_return.lmx	29	R	['structure fields
 tests/parser/current/empty_end_f.lmx	38	R	['structure fields=2'] | ['structure fields=1']
 tests/parser/current/empty_end_nested.lmx	39	R	['  frame head="outer" body=structure fields=2'] | ['  frame head="outer" body=structure fields=1']
 tests/parser/current/empty_end_other_target.lmx	40	R	['structure fields=2'] | ['structure fields=1']
+tests/parser/current/parenthesis_end_closes_block.lmx	42	R	['    structure fields=3'] | ['    structure fields=2']
+tests/parser/current/parenthesis_end_closes_empty_block.lmx	43	R	['    structure fields=3'] | ['    structure fields=2']
+tests/parser/current/parenthesis_end_closes_nested_block.lmx	44	R	['    structure fields=2'] | ['    structure fields=1']
+tests/parser/current/parenthesis_end_closes_two_blocks.lmx	45	R	['    structure fields=4'] | ['    structure fields=2']
+tests/parser/current/parenthesis_bare_return_closes_block.lmx	52	R	['    structure fields=3'] | ['    structure fields=2']
+tests/parser/current/parenthesis_until_closes_loop.lmx	53	R	['    structure fields=3'] | ['    structure fields=2']
+tests/parser/current/group_two_level_drop_refused.lmx	54	V	
+tests/parser/current/group_bracket_two_level_drop_refused.lmx	55	V	
+tests/parser/current/group_bracket_end_closes_block.lmx	56	R	['    Square structure fields=3'] | ['    Square structure fields=2']
+tests/parser/current/group_index_end_closes_block.lmx	57	R	['  frame head="D" body=structure fields=6'] | ['  frame head="D" body=structure fields=5']
+tests/parser/current/group_call_end_closes_block.lmx	58	R	['  frame head="f" body=structure fields=3'] | ['  frame head="f" body=structure fields=2']
+tests/parser/current/group_nested_groups.lmx	67	R	['      frame head="f" body=structure fields=3'] | ['      frame head="f" body=structure fields=2']
+tests/parser/current/group_in_mark.lmx	68	R	['      structure fields=3'] | ['      structure fields=2']
+tests/parser/current/string_mark_block.lmx	116	R	['structure fields=2'] | ['structure fields=1']
+tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmx	126	R	['structure fields=2'] | ['structure fields=1']
+tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx	127	R	['structure fields=2'] | ['structure fields=1']
+tests/parser/imported/01-old-worked/tests/t0.lmx	128	R	['structure fields=6'] | ['structure fields=5']
+tests/parser/imported/01-old-worked/tests/test4.lmx	129	R	['structure fields=5'] | ['structure fields=4']
 tests/parser/imported/01-old-worked/tests/test3.lmx	130	V	
 tests/parser/current/blank_01_factory.lmx	132	A	['      frame head="small" body=structure fields=6'] | ['      frame head="small" body=structure fields=2']
 tests/parser/current/blank_08a_blank_inside_block_text.lmx	145	R	['structure fields=3'] | ['structure fields=2']
@@ -12,6 +30,7 @@ tests/parser/current/blank_16_level_jump_without_blank.lmx	157	V
 tests/parser/current/double_colon_assign_kept.lmx	168	A	['structure fields=6'] | ['structure fields=4']
 tests/parser/current/value_return_second_is_item.lmx	169	R	['structure fields=3'] | ['structure fields=2']
 tests/parser/current/value_return_after_end_is_item.lmx	174	R	['structure fields=3'] | ['structure fields=2']
+tests/parser/current/value_return_in_group_closes_block.lmx	177	R	['    structure fields=3'] | ['    structure fields=2']
 tests/parser/current/value_return_after_end_inside_named.lmx	178	R	['  frame head="prepared" body=structure fields=3'] | ['  frame head="prepared" body=structure fields=2']
 tests/parser/current/value_return_closes_nested_named.lmx	179	R	['  frame head="D" body=structure fields=3'] | ['  frame head="D" body=structure fields=2']
 tests/parser/current/value_return_two_level_drop.lmx	182	V	
@@ -24,6 +43,7 @@ tests/parser/current/exact_name_value_return_closes_declaration.lmx	199	R	['  fr
 tests/parser/current/t237_a03_flags_assign.lmx	262	A	['structure fields=3'] | ['structure fields=1']
 tests/parser/current/operand_depth_designators.lmx	267	W	
 tests/parser/current/operand_depth_missing_designator.lmx	268	V	
+tests/parser/current/slice_dotted_document.lmx	281	R	['  frame head="D" body=structure fields=6'] | ['  frame head="D" body=structure fields=5']
 tests/parser/current/prefix_type_and_index_roles.lmx	295	A	['structure fields=10'] | ['structure fields=5']
 tests/parser/current/depth_kept_explicit_custom_operand.lmx	383	D+U	['    frame head="." body=structure fields=1 ## {INLINE DEPTH}'] | ['    frame head="myFunc" body=structure fields=1 ## {INLINE DEPTH}']
 tests/parser/current/depth_kept_explicit_after_number.lmx	384	D+U	['  frame head="x" body=structure fields=7'] | ['  frame head="x" body=structure fields=5']
@@ -39,6 +59,9 @@ tests/parser/current/depth_line_exact_with_spaces.lmx	416	D+U	['  frame head="x"
 tests/parser/current/depth_line_custom_operand_kept.lmx	417	D+U	['    frame head="." body=structure fields=1 ## {INLINE DEPTH}'] | ['    frame head="myFunc" body=structure fields=1 ## {INLINE DEPTH}']
 tests/parser/current/depth_line_next_line_kept.lmx	419	D+U	['  frame head="x" body=structure fields=5'] | ['  frame head="x" body=structure fields=4']
 tests/parser/current/depth_line_bracket_group_kept.lmx	425	V	
+tests/parser/current/parts_constructs.lmx	426	R	['structure fields=8'] | ['structure fields=7']
+tests/parser/current/parts_constructs.lmx	427	R	['structure fields=8'] | ['structure fields=7']
+tests/parser/current/parts_constructs.lmx	428	R	['structure fields=8'] | ['structure fields=7']
 tests/parser/current/quotes_block_n3.lmx	548	R	['structure fields=2'] | ['structure fields=1']
 tests/parser/current/quotes_block_n4.lmx	549	R	['structure fields=2'] | ['structure fields=1']
 tests/parser/current/quotes_block_n80.lmx	550	R	['structure fields=2'] | ['structure fields=1']

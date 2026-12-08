@@ -315,49 +315,51 @@ Scan:
         # where the trailing comment of the last line starts: a comment # outside quoted tokens and closed marks whose
         # physical line runs to end_index; end_index where none does
         comment_start:
+            const: @char: source text
+            size_t: end end_index
             size_t: i start
-            while: i < end_index
-                if: Text\text_byte_count_index\starts_python_string(text end_index i) != 0
+            while: i < end
+                if: Text\text_byte_count_index\starts_python_string(source end i) != 0
                     size_t: after 0U
-                    if: Scan\text_end_index_start_out_end\find_python_string_end(text end_index i @after) = 0
-                        return: end_index
+                    if: Scan\text_end_index_start_out_end\find_python_string_end(source end i @after) = 0
+                        return: end
                     i := after
                     continue
-                size_t: prefixed Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(text end_index i)
+                size_t: prefixed Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(source end i)
                 if: prefixed > i
                     i := prefixed
                     continue
-                char: here text[i]
+                char: here source[i]
                 if: here = '\''
-                    i := Scan\text_end_index_start_to_size_t\scan_c_char_token(text end_index i)
+                    i := Scan\text_end_index_start_to_size_t\scan_c_char_token(source end i)
                     continue
                 if: here = '"' || here = '`'
                     i := i + 1U
-                    while: i < end_index
-                        if: here = '"' && text[i] = '\\'
+                    while: i < end
+                        if: here = '"' && source[i] = '\\'
                             i := i + 2U
                             continue
-                        if: here = '`' && text[i] = '`' && i + 1U < end_index && text[i + 1U] = '`'
+                        if: here = '`' && source[i] = '`' && i + 1U < end && source[i + 1U] = '`'
                             i := i + 2U
                             continue
                         i := i + 1U
-                        if: text[i - 1U] = here
+                        if: source[i - 1U] = here
                             break
                         ---
                     continue
                 # a # inside a mark is the mark's own comment
                 if: here = '{'
-                    size_t: past Scan\text_end_index_start_to_size_t\mark_end(text end_index i)
+                    size_t: past Scan\text_end_index_start_to_size_t\mark_end(source end i)
                     if: past != 0U
                         i := past
                         continue
                     ---
-                if: here = '#' && Scan\text_end_index_start_to_int\comment_at(text end_index i) != 0
-                    if: Scan\text_end_index_start_to_size_t\find_physical_line_end(text end_index i) = end_index
+                if: here = '#' && Scan\text_end_index_start_to_int\comment_at(source end i) != 0
+                    if: Scan\text_end_index_start_to_size_t\find_physical_line_end(source end i) = end
                         return: i
-                    return: end_index
+                    return: end
                 i := i + 1U
-            return: end_index
+            return: end
         ---
     text_end_index_start_to_int:
         const: @char: text

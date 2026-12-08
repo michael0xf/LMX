@@ -537,7 +537,7 @@ print: count # current count
 # a comment-only line is not a blank line
 ```
 
-`%` after indentation disables an item and its vertical body while retaining them in the graph. Space after `%` is optional. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules.
+`%` after indentation disables the structure it precedes, together with its vertical body, while retaining them in the graph. The `%` becomes part of that structure's name: `% Draft:` gives a Frame named `%Draft`, which the translator ignores. Space after `%` is optional. `%` applies only to a structure: a line such as `% a b` has no structure to disable. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules.
 
 ```lmx
 % Draft:

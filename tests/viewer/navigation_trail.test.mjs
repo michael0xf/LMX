@@ -75,7 +75,14 @@ test('The fixed project link restores the hidden introduction edition/position a
   assert.equal(projectDocumentsLink(clipped,options),fixed);
   const returned=move(c,fixed,'file.c');
   assert.deepEqual(readNavigationTrail(returned,options),[]);
-  assert.equal(projectDocumentsLink(returned,{...options,positionHash:'#page-12-line-99'}),intro+'#page-12-line-99');
+  assert.equal(projectDocumentsLink(returned,{...options,positionHash:'#page-12-line-99'}),intro+'#line-31');
+  for(const language of ['ru','en']){
+    const current=initializeCurrentArrival(intro.replace('lang=ru','lang='+language),
+      {...options,title:language==='ru'?'Введение':'Introduction',initialHash:'#page-4-line-22'});
+    const fixedHere=new URL(projectDocumentsLink(current,{...options,positionHash:'#page-12-line-99'}));
+    assert.equal(fixedHere.hash,'#line-31');assert.equal(fixedHere.searchParams.get('lang'),language);
+    assert.equal(currentPageLink(current,options),null);
+  }
   const renewed=move(returned,B,'Документы проекта LMX','#page-12-line-99');
   assert.equal(projectDocumentsLink(renewed,options),intro+'#page-12-line-99');
   assert.equal(projectDocumentsLink(B,options),intro);

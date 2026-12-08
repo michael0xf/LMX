@@ -7,7 +7,7 @@ document opens. Results arrive progressively, one entry per matching file, with
 an occurrence count, a matching excerpt and a link to its location. The page
 shows 50 results at a time and can be cancelled.
 
-## Ancestor links (viewer v47)
+## Ancestor links
 
 The fixed **Back** and **Project documents LMX** links are followed by the
 pages visited along the current route and the current page as the last document
@@ -30,8 +30,8 @@ a direct visit uses the loaded document title and initial anchor. Scrolling
 does not change the current link's arrival position. On a deeper departure,
 that item becomes an ancestor with the same title and the latest departure
 position. Ancestor refs never contain `arrival`, so neither parameter nests.
-Source-file links use the same rule, and the current introduction is displayed
-even though its saved bookmark is hidden from the ancestor list.
+Source-file links use the same rule. Introduction is represented only by the
+fixed **Project documents LMX** link, without a second current-page link.
 The **all** search, dynamic search results and source cards use the same rule.
 Restoring a search position waits for its results and yields to user interaction.
 The validated `shown` query value preserves batches revealed with **Show next
@@ -43,9 +43,11 @@ aliases and paired Markdown editions identify the same page; an unrelated
 unsuffixed document remains distinct. Explicit source revisions and different
 search queries identify different pages. Leaving introduction stores its edition
 and departure position as the first tuple of the same trail. This bookmark is
-hidden from the dynamic links; the fixed **Project documents LMX** link restores
-it and clears the route. A direct visit without a saved introduction position
-uses the start of that document. Historical catalog links followed inside the
+hidden from the dynamic links; from another document, the fixed **Project
+documents LMX** link restores it and clears the route. On introduction itself,
+that link jumps to numbered paragraph 31 (`#line-31`) in either language.
+Without a saved introduction position, a return from another document uses
+the start of introduction. Historical catalog links followed inside the
 viewer and the `read.html?doc=catalog` alias resolve to introduction; there is no
 separate catalog page or server redirect for the removed file. Local file-picker documents are
 not stored as recoverable ancestors. Raw Source/Git links, other sites and bare

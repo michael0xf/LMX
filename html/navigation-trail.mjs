@@ -306,12 +306,12 @@ export function currentPageLink(currentUrl, options = {}) {
   return {title:arrival.title, href:destination.href, current:true};
 }
 
-/** The fixed landing link restores its hidden bookmark without duplicating it. */
+/** Jump to paragraph 31 on introduction; elsewhere restore its saved departure. */
 export function projectDocumentsLink(currentUrl, options = {}) {
   const config = configuration(options.htmlDir), current = viewerUrl(currentUrl, config);
   const from = current && canonicalViewerReference(current, options);
   let bookmark;
-  if (from?.fixedRoot) bookmark = {...from, position:position(options.positionHash ?? current.hash)};
+  if (from?.fixedRoot) bookmark = {...from, position:'line-31'};
   else bookmark = readNavigationTrail(currentUrl, options).find(entry => entry.fixedRoot);
   const fallback = entryReference('introduction', edition(current || new URL(config.html), options.language), config);
   const destination = new URL((bookmark || fallback).ref, config.site);

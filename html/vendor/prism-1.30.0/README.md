@@ -130,10 +130,10 @@ missing semantic information.
 | --- | --- |
 | Numbers | `#FF5555` |
 | Functions, including function-like macro names | `#55FFFF` |
-| Ordinary names | `#AAAAFF` |
-| Operators | `#FFFF55` |
-| Punctuation | `#FFFFFF` |
-| Recognized symbolic constants, literal values and object-like macro names | `#FF55FF` |
+| Ordinary names | `#FFFF55` |
+| Operators | `#FFFFFF` |
+| Punctuation | `#FF55FF` |
+| Recognized symbolic constants, literal values and object-like macro names | `#AAAAFF` |
 | Keywords | `#55AAFF` |
 | Types | `#55FF55` |
 | Comments | `#AAAAAA` |
@@ -155,13 +155,13 @@ calls, numbers, strings, comments, operators and punctuation:
 
 | LMX role | Meaning recognized by the existing display lexer | Colour |
 | --- | --- | --- |
-| `name` | Ordinary name | `#AAAAFF` |
+| `name` | Ordinary name | `#FFFF55` |
 | `call` | Name followed by `(` on the same line, with optional horizontal whitespace | `#55FFFF` |
 | `number` | Numeric literal | `#FF5555` |
 | `string` | String or character literal | `#FFAA00` |
 | `comment` | Comment text | `#AAAAAA` |
-| `operator` | Operator spelling | `#FFFF55` |
-| `punctuation` | Structural punctuation | `#FFFFFF` |
+| `operator` | Operator spelling | `#FFFFFF` |
+| `punctuation` | Structural punctuation | `#FF55FF` |
 | `head` | Name followed by a single `:` on the same line, with optional horizontal whitespace | `#55FF55` |
 | `door` | Qualified foreign spelling starting with `c.` or `py.` | `#AA55FF` |
 

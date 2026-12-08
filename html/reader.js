@@ -148,7 +148,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=49", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=49-intro31", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();

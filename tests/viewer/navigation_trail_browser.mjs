@@ -59,7 +59,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const htmlDir=new URL(origin+'/LMX/html/');
-const checks=[],errors=[];
+const checks=[],errors=[],introductionAnchors=[];
 let browser;
 const ready=async page=>{await page.locator('.doc-page[aria-busy="false"]').waitFor();await page.waitForTimeout(180);};
 const ancestors=page=>page.locator('.navigation-ancestor-link');
@@ -80,7 +80,30 @@ try{
   page.on('pageerror',error=>errors.push(error.message));
   let savedIndexHash=null,searchPosition=null,searchReturn=null,introductionPosition=null;
   if(!paginationOnly){
-  await page.goto(origin+'/LMX/html/introduction.html?lang=ru');await ready(page);
+  for(const language of ['en','ru']){
+    await page.goto(origin+'/LMX/html/introduction.html?lang='+language);await ready(page);
+    const arrival=new URL(page.url()).searchParams.get('arrival');
+    assert(arrival,'The loaded introduction must exercise a URL with its arrival descriptor');
+    for(let repeat=0;repeat<2;repeat++){
+      await page.evaluate(()=>window.scrollTo(0,0));
+      const fixed=page.locator('.project-documents-link');
+      assert.equal(new URL(await fixed.getAttribute('href')).hash,'#line-31');
+      await fixed.click();await ready(page);
+      const row=page.locator('.doc-page .line-row[data-line="31"]');
+      assert.equal(await row.count(),1);
+      const bounds=await row.boundingBox();
+      const headerBottom=await page.locator('.toolbar-row').evaluate(element=>element.getBoundingClientRect().bottom);
+      assert(bounds && bounds.y>=headerBottom-2 && bounds.y<headerBottom+12,
+        language+' introduction click '+(repeat+1)+' must align numbered row31 below the header');
+      assert(bounds.y+bounds.height<=420,'Numbered introduction row31 remains visible');
+      assert.match(await page.evaluate(()=>window.captureReaderPosition()),/-line-31$/);
+      assert.equal(new URL(page.url()).searchParams.get('lang'),language);
+      assert.equal(new URL(page.url()).searchParams.get('arrival'),arrival);
+      assert.equal(await fixed.count(),1);assert.equal(await currentLink(page).count(),0);
+      introductionAnchors.push({language,repeat:repeat+1,row:31,top:bounds.y,height:bounds.height,headerBottom,
+        text:await row.locator('.line-content').innerText()});
+    }
+  }
   assert.equal(await ancestors(page).count(),0);
   assert.equal(await currentLink(page).count(),0);
   assert.equal(await page.locator('.project-documents-link').count(),1);
@@ -116,7 +139,7 @@ try{
   assert.equal(await ancestors(page).count(),0);
   assert.equal(await currentLink(page).count(),0);
   assert.equal(new URL(page.url()).searchParams.has('trail'),false);
-  checks.push('The fixed introduction link restores its hidden RU departure position after a deeper route, edition change and reload');
+  checks.push('On introduction the fixed link repeatedly aligns numbered row31 in RU/EN despite arrival context, without a duplicate current link; from a deeper route it restores the hidden RU departure position after an edition change and reload');
 
   await page.goto(origin+'/LMX/html/operators.html?lang=ru');await ready(page);
   assert.equal(await ancestors(page).count(),0);
@@ -284,7 +307,7 @@ try{
   for(const path of inputs)assert.equal(sha(await readFile(join(sourceRoot,path))),inputHashes[path],path+' changed during browser acceptance');
   assert.deepEqual(errors,[]);
   const report={result:'PASS',engine,browser:await browser.version(),sourceRoot,input_sha256:inputHashes,
-    checks,introductionPosition,savedIndexHash,searchPosition,searchReturn:searchReturn?new URL(searchReturn).pathname+new URL(searchReturn).search+new URL(searchReturn).hash:null,
+    checks,introductionAnchors,introductionPosition,savedIndexHash,searchPosition,searchReturn:searchReturn?new URL(searchReturn).pathname+new URL(searchReturn).search+new URL(searchReturn).hash:null,
     pagination:{results:70,shown:100,position:expandedPosition,controlledCorpus:true},
     pageErrors:errors};
   await writeFile(join(output,engine+(paginationOnly?'-pagination':'')+'.json'),JSON.stringify(report,null,2)+'\n');

@@ -44,7 +44,6 @@
       "declarations",
       "native",
       "reserves",
-      "comments",
       "absents",
       "retained",
       "execution_roots",
@@ -1496,7 +1495,7 @@
         "Tables\\arena_key\\native",
         "Tables\\arena_key_value\\native"
       ],
-      "note": "Именованная ассоциативная основа native/comment; native signatures, общий вызов sys/native и GC ключей остаются OPEN.",
+      "note": "Именованная ассоциативная основа native; комментарии — поля `#` в графе (PORT, шаг 2, решение 5), таблицы комментариев нет; native signatures, общий вызов sys/native и GC ключей остаются OPEN.",
       "module": "lmx_call.lm2",
       "tree_path": "src/l2src/lmx_call.lm2",
       "source_sha256": "7f2b762321b42068145dc3dce71e5ac982c63b6901893bb9ac5b2e733200208e",

@@ -35,6 +35,9 @@ MemoryCheck:
         result := canonical_to_int\index(canonical)
         if: result != 0
             return: result
+        result := canonical_to_int\scalars(canonical)
+        if: result != 0
+            return: result
         result := canonical_to_int\strings(canonical)
         if: result != 0
             return: result
@@ -126,15 +129,52 @@ MemoryCheck:
             @KernelArena: scratch Message\canonical_chunk_size\open(canonical 1024U)
             if: scratch = 0 || Message\arena_graph\plain(scratch scratch\root) = 0 || Retention\scratch_owner_branch\collect(scratch arena graph) = 0
                 return: 102
-            # a collection judges the record's own pointer; the plain one into the characters leaves the graph first, as a
-            # collection takes every pointer's target for a record
-            if: Graph\arena_owner_index_value\put(arena graph 1U record) != 0 || Collection\arena_thread\collect(arena 0) != 0
+            # the plain pointer into the characters stays in the graph: a collection keeps the chunk of a scalar it points to
+            if: Collection\arena_thread\collect(arena 0) != 0
                 return: 103
             bytes := (cast: (@byte) characters)
             if: Arena\arena_address\held_address(arena bytes) != 1 || bytes[0] != 'q' || bytes[2999] != 'q' || bytes[3000] != 0
                 return: 104
             if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(other) != 0 || Ownership\arena\release(arena) != 0
                 return: 105
+            return: 0
+        ---
+        # A plain pointer to a scalar addresses dense storage, whose elements carry no TYPE. A collection keeps the chunk its
+        # target lies in by the TYPE the pointer carries, never by a TYPE it reads from the target, and releases that chunk
+        # once no root reaches it
+        scalars:
+            @KernelArena: arena Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0
+                return: 106
+            @lmx: graph Graph\arena_parent_count\create(arena 0 2U)
+            if: Message\arena_graph\plain(arena graph) = 0
+                return: 107
+            @byte: raw Arena\arena_count_alignment\allocate(arena 3000U sys\alignof(byte))
+            if: raw = 0
+                return: 108
+            @char: text (cast: (@char) raw)
+            Memory\destination_value_count\fill(text 'q' 3000U)
+            @lmx: pointer Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+            if: pointer = 0
+                return: 109
+            @byte: inner (cast: (@byte) raw) + 1000U
+            @byte: element Records\arena_description_source\write(arena pointer @inner)
+            @byte: copy Records\arena_description_source\write(arena pointer @raw)
+            if: element = 0 || copy = 0 || Graph\arena_owner_index_value\put(arena graph 0U element) != 0 || Graph\arena_owner_index_value\put(arena graph 1U copy) != 0
+                return: 110
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 111
+            if: Arena\arena_address\owns_address(arena raw) = 0 || inner[0] != 'q' || raw[2999] != 'q'
+                return: 112
+            @lmx: spare Graph\arena_parent_count\create(arena 0 0U)
+            if: spare = 0 || Graph\arena_owner_index_value\put(arena graph 0U (cast: (@byte) spare)) != 0 || Graph\arena_owner_index_value\put(arena graph 1U (cast: (@byte) spare)) != 0
+                return: 113
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 114
+            if: Arena\arena_address\owns_address(arena raw) != 0
+                return: 115
+            if: Ownership\arena\release(arena) != 0
+                return: 116
             return: 0
         ---
     canonical_arena_scratch_graph:

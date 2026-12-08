@@ -1,0 +1,228 @@
+include: "<stddef.h>"
+
+# The parser in a Thread of its own (design/stage-2-parser/PARSER-THREAD.md; the author, 8 December). R0 starts it, an
+# ordinary child of its own on its own lane. A request goes into its mailbox and the reply into the asker's: the mail is
+# the only synchronization. It writes nothing shared: the spellings it reads stay in the reply's own arena, which the
+# asker attaches, interns and builds into the clean graph.
+ParserService:
+    # a request is {number, text}
+    request_fields:
+        size_t: number 0U
+        size_t: text 1U
+        size_t: count 2U
+    # a reply is {parser, number, graph} of a source read, or {parser, number, code, line, column, message} of a refused
+    # one
+    reply_fields:
+        size_t: parser 0U
+        size_t: number 1U
+        size_t: graph 2U
+        size_t: code 2U
+        size_t: line 3U
+        size_t: column 4U
+        size_t: message 5U
+        size_t: read_count 3U
+        size_t: refused_count 6U
+    arena_thread:
+        @KernelArena: arena
+        @lmx: thread
+        return: int
+        # the parser of arena's context, a child of thread on its own lane from now on
+        start:
+            @KernelArena: own Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: own = 0
+                return: 1
+            @lmx: graph Graph\arena_parent_count\create(own 0 0U)
+            # a service has no time of its own to run out: its asker bounds the wait, the close of R0 the tree
+            @lmx: service Thread\arena_graph_limit\create(own, graph, (cast: (ulong) -1))
+            if: service = 0
+                Ownership\arena\release(own)
+                return: 1
+            if: Calls\arena_graph_body\put(own graph @ParserService\arena_lexical_result\serve) != 0 || Thread\arena_parent_child\add(arena thread service) != Thread\status\ok
+                ThreadMail\arena_item\close(own service)
+                Ownership\arena\release(own)
+                return: 1
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            \roots\parser := service
+            @lmx: schedule Thread\item_to_ref_lmx\schedule(service)
+            if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
+                return: 1
+            return: RunningLane\arena_schedule\start(own schedule)
+        ---
+    arena_lexical_result:
+        @KernelArena: arena
+        @lmx: lexical
+        @int: result
+        return: int
+        # a turn of the parser: every request in its mailbox gets its reply
+        serve:
+            @lmx: service Thread\ref_lmx\current()
+            while: 1
+                @lmx: letter ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
+                if: letter = 0
+                    break
+                ParserService\arena_service_letter\answer(arena service letter)
+            \result := 0
+            return: 0
+        ---
+    arena_service_letter:
+        @KernelArena: arena
+        @lmx: service
+        @lmx: letter
+        return: int
+        # the source of a request read in an arena of its own, which the reply takes to the asker; without memory for
+        # it the asker gets none and its wait ends
+        answer:
+            @lmx: asker Deliver\letter\read(letter)
+            if: asker = 0
+                return: 1
+            @MessageFields: message Message\item_to_ref_MessageFields\fields(letter)
+            @lmx: envelope (cast: (@lmx) \message\graph)
+            @lmx: request (cast: (@lmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+            @KernelArena: donor Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: donor = 0
+                return: 1
+            @lmx: reply ParserService\arena_service_request\reply(donor service request)
+            @lmx: answered 0
+            if: reply != 0
+                answered := Deliver\arena_destination_payload\create(donor asker reply)
+            if: answered = 0 || Deliver\arena_postman_letter_destination_donor\send(arena service answered asker donor) != Deliver\status\ok
+                Ownership\arena\release(donor)
+                return: 1
+            return: 0
+        ---
+    arena_service_request:
+        @KernelArena: arena
+        @lmx: service
+        @lmx: request
+        return: @lmx
+        # the payload of the reply, in arena: the graph read from the source of the request, or its refusal
+        reply:
+            @@: asked (cast: (@@) request\storage)
+            @lmx: text (cast: (@lmx) asked[ParserService\request_fields\text])
+            if: Names\arena\own_spellings(arena) != 0
+                return: 0
+            @P0Document: document Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
+            if: document = 0
+                return: 0
+            size_t: count ParserService\reply_fields\read_count
+            if: document\code != 0
+                count := ParserService\reply_fields\refused_count
+            @lmx: payload Graph\arena_parent_count\create(arena 0 count)
+            if: payload = 0
+                Parser\document\close(document)
+                return: 0
+            @@: slots (cast: (@@) payload\storage)
+            slots[ParserService\reply_fields\parser] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\thread_pointer(arena), @service)
+            slots[ParserService\reply_fields\number] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\size(arena), asked[ParserService\request_fields\number])
+            if: document\code = 0
+                slots[ParserService\reply_fields\graph] := document\root
+            else:
+                @lmx: size Types\arena_to_ref_lmx\size(arena)
+                int: code document\code
+                size_t: line document\line
+                size_t: column document\column
+                slots[ParserService\reply_fields\code] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @code)
+                slots[ParserService\reply_fields\line] := Records\arena_description_source\write(arena size @line)
+                slots[ParserService\reply_fields\column] := Records\arena_description_source\write(arena size @column)
+                slots[ParserService\reply_fields\message] := Literal\arena_bytes_count\text(arena, document\message, Memory\text\measure(document\message))
+            Parser\document\close(document)
+            size_t: i 0U
+            while: i < count
+                if: slots[i] = 0
+                    return: 0
+                i := i + 1U
+            return: payload
+        ---
+    arena_text_count:
+        @KernelArena: arena
+        const: @char: text
+        size_t: count
+        return: @lmx
+        # the clean graph of a source, read by the parser of arena's context for the current Thread: the request, the
+        # wait for its reply for the Thread's turn limit at most, then the spellings of the context and value or tree.
+        # 0 where no parser serves, the source is refused, the Thread is stopped or the limit passes
+        read:
+            @lmx: reply asked()
+            if: reply = 0 || length(reply) != ParserService\reply_fields\read_count
+                return: 0
+            @@: slots (cast: (@@) reply\storage)
+            @lmx: graph (cast: (@lmx) slots[ParserService\reply_fields\graph])
+            if: Builder\arena_root\graph(arena graph) != 0
+                return: 0
+            return: graph
+        # the reply of the parser for the source, attached to arena, or 0
+        asked:
+            @lmx: asker Thread\ref_lmx\current()
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(asker)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: service (cast: (@lmx) \roots\parser)
+            if: fields = 0 || service = 0
+                return: 0
+            \fields\requests += 1U
+            size_t: number \fields\requests
+            @KernelArena: donor Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: donor = 0
+                return: 0
+            @lmx: request Graph\arena_parent_count\create(donor 0 ParserService\request_fields\count)
+            @byte: written Literal\arena_bytes_count\text(donor text count)
+            @byte: numbered Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @number)
+            @lmx: letter 0
+            if: request != 0 && written != 0 && numbered != 0
+                @@: slots (cast: (@@) request\storage)
+                slots[ParserService\request_fields\number] := numbered
+                slots[ParserService\request_fields\text] := written
+                letter := Deliver\arena_destination_payload\create(donor asker request)
+            if: letter = 0 || ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(service), service, letter, donor, Post\lane\inbox) != Post\status\ok
+                Ownership\arena\release(donor)
+                return: 0
+            return: ParserService\arena_asker_service_number\awaited(arena asker service number)
+        ---
+    arena_asker_service_number:
+        @KernelArena: arena
+        @lmx: asker
+        @lmx: service
+        size_t: number
+        return: @lmx
+        # waits for the reply numbered number in the mailbox of asker, a millisecond at a time, for the asker's turn
+        # limit at most; a late reply to an earlier request is taken and dropped
+        awaited:
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(asker)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(asker))
+            @lmx: cursor Post\arena_box_to_ref_lmx\open(arena, (cast: (@lmx) \fields\mail))
+            if: cursor = 0 || slot = 0
+                return: 0
+            ulong: started Clock\ulong\now()
+            @lmx: reply 0
+            while: reply = 0
+                @lmx: letter Post\cursor_to_ref_lmx\next(cursor)
+                if: letter != 0
+                    @lmx: payload ParserService\letter_asker_service\payload(letter asker service)
+                    if: payload != 0 && Post\arena_cursor\take(arena cursor) != 0
+                        @@: slots (cast: (@@) payload\storage)
+                        if: \(cast: (@size_t) slots[ParserService\reply_fields\number]) = number
+                            reply := payload
+                        ---
+                    continue
+                if: Thread\item_to_int\running(asker) = 0 || Clock\stamp_now\read(started, Clock\ulong\now()) >= \slot\limit
+                    break
+                Platform\ms\milliseconds(1U)
+            Post\cursor_to_int\close(cursor)
+            return: reply
+        ---
+    letter_asker_service:
+        @lmx: letter
+        @lmx: asker
+        @lmx: service
+        return: @lmx
+        # the payload of letter where it is a reply of service to asker, else 0
+        payload:
+            if: Deliver\letter\read(letter) != asker
+                return: 0
+            @MessageFields: message Message\item_to_ref_MessageFields\fields(letter)
+            @lmx: envelope (cast: (@lmx) \message\graph)
+            @lmx: payload (cast: (@lmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+            if: payload = 0 || length(payload) < ParserService\reply_fields\read_count
+                return: 0
+            if: Deliver\record_to_ref_lmx\thread((cast: (@byte) Records\owner_index_to_ref\read(payload ParserService\reply_fields\parser))) != service
+                return: 0
+            return: payload

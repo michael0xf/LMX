@@ -17,6 +17,11 @@ Names:
             @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
             if: canonical = 0
                 return: 0
+            # an arena a parse of the service fills keeps its own spellings (Names\arena\own_spellings)
+            @KernelRootFields: held (cast: (@KernelRootFields) arena\root\storage)
+            @KernelRootFields: shared (cast: (@KernelRootFields) canonical\root\storage)
+            if: held\names != shared\names
+                return: arena_to_ref_lmx\intern(arena)
             return: arena_to_ref_lmx\intern(canonical)
         arena_to_ref_lmx:
             @KernelArena: arena
@@ -46,6 +51,19 @@ Names:
                 if: Names\arena_head_index_key_value\add(arena roots\names roots\name_index 0 (cast: (@) spelling)) != 0
                     return: 0
                 return: spelling
+    ---
+    # an arena of one parse of the service keeps the spellings it reads itself, so that the parser writes nothing shared;
+    # the receiver of its graph interns them in its context (Builder)
+    arena:
+        @KernelArena: arena
+        return: int
+        own_spellings:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @: empty 0
+            @lmx: cell Types\arena_to_ref_lmx\pointer(arena)
+            roots\names := (cast: (@@) Records\arena_description_source\write(arena cell @empty))
+            roots\name_index := (cast: (@@) Records\arena_description_source\write(arena cell @empty))
+            return: roots\names = 0 || roots\name_index = 0
     ---
     arena_slot:
         @KernelArena: arena

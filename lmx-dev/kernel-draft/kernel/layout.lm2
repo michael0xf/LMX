@@ -63,6 +63,8 @@ layout:
         # the head and the index of the conversion table's rows, keyed by the descriptor of their from
         @@: conversion_head
         @@: conversion_index
+        # the Thread of the context's parser service, which sys\fromLmx asks: set before its lane starts
+        @@: parser
     KernelLinkFields:
         @lmx: value
         @@: next
@@ -423,6 +425,8 @@ layout:
         @@: manager
         @@: api
         @@: mail_api
+        # the requests this Thread has sent to the parser service, which number their replies
+        @size_t: requests
     ScheduleFields:
         @@: owner
         @@: arena

@@ -104,17 +104,23 @@ Deliver:
             @lmx: graph (cast: (@lmx) \fields\graph)
             if: graph = 0 || length(graph) < envelope_fields\count || graph\storage = 0
                 return: 0
-            @byte: value (cast: (@byte) Records\owner_index_to_ref\read(graph envelope_fields\address))
-            if: value = 0
+            return: Deliver\record_to_ref_lmx\thread((cast: (@byte) Records\owner_index_to_ref\read(graph envelope_fields\address)))
+        ---
+    record_to_ref_lmx:
+        @byte: record
+        return: @lmx
+        # the Thread a record of a pointer to a Thread names, else 0
+        thread:
+            if: record = 0
                 return: 0
-            @lmx: description Records\value\type_of(value)
+            @lmx: description Records\value\type_of(record)
             if: description = 0 || parent(description) = 0
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) parent(description)\storage)
             @KernelTypeFields: type (cast: (@KernelTypeFields) description\storage)
             if: type\family != roots\pointer || \type\target != roots\thread_type
                 return: 0
-            @@: pointer (cast: (@@) value)
+            @@: pointer (cast: (@@) record)
             @lmx: result (cast: (@lmx) \pointer)
             if: Message\item_to_int\is_thread(result) = 0
                 return: 0

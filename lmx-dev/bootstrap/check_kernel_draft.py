@@ -49,6 +49,7 @@ CASES = {
     "parser_output": "ParserOutputCheck\\run",
     "parser_stream": "ParserStreamCheck\\run",
     "parser_set": "ParserSetCheck\\run",
+    "parser_service": "ParserServiceCheck\\run",
     "printer": "PrinterCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",

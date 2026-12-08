@@ -309,10 +309,7 @@ Literal:
                 ---
             @byte: result 0
             if: failed = 0
-                # [] of wchar_t, its one axis unwritten as that of []char
-                @KernelTypeFields: character_fields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
-                @lmx: description Types\arena_element_axes\intern(arena, Literal\arena_spelled\system(arena "wchar_t"), (cast: (@lmx) \character_fields\axes))
-                @lmx: array Records\arena_description_parent_count\create(arena description 0 made)
+                @lmx: array Records\arena_description_parent_count\create(arena, Literal\arena_to_ref_lmx\wide_characters(arena), 0, made)
                 if: array != 0
                     if: made != 0U
                         Memory\destination_source_count\copy(array\storage units made * sizeof(wchar_t))
@@ -351,8 +348,42 @@ Literal:
         @KernelArena: arena
         @char: spelled
         return: @lmx
+        # a system TYPE is named in the canonical context, whatever arena asks
         system:
-            return: Types\arena_spelling\system(arena, Names\arena_bytes_count\intern(arena spelled Memory\text\measure(spelled)))
+            return: Types\arena_spelled_description\get(Types\arena_to_ref_KernelArena\canonical(arena) spelled)
+    ---
+    arena_to_ref_lmx:
+        @KernelArena: arena
+        return: @lmx
+        # [] of wchar_t, its one axis unwritten as that of []char
+        wide_characters:
+            @KernelTypeFields: character_fields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
+            return: Types\arena_element_axes\intern(arena, Literal\arena_spelled\system(arena "wchar_t"), (cast: (@lmx) \character_fields\axes))
+    ---
+    # every TYPE a literal takes, made with the canonical context: a parse in a Thread of its own finds each one and
+    # writes nothing shared
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        descriptors:
+            []@char: integers ["int" "uint" "long" "ulong" "longlong" "ulonglong"]
+            []@char: floats ["float" "double" "ldouble"]
+            @lmx: decimal Types\arena_to_ref_lmx\decimal(arena)
+            @lmx: hex Types\arena_to_ref_lmx\hex(arena)
+            @lmx: octal Types\arena_to_ref_lmx\octal(arena)
+            @lmx: quoted Types\arena_to_ref_lmx\quoted(arena)
+            int: missing 0
+            size_t: i 0U
+            while: i < length(integers)
+                @lmx: whole Literal\arena_spelled\system(arena integers[i])
+                missing := missing || Types\arena_family_target\literal(arena decimal whole) = 0 || Types\arena_family_target\literal(arena hex whole) = 0 || Types\arena_family_target\literal(arena octal whole) = 0
+                i := i + 1U
+            i := 0U
+            while: i < length(floats)
+                @lmx: floating Literal\arena_spelled\system(arena floats[i])
+                missing := missing || Types\arena_family_target\literal(arena decimal floating) = 0 || Types\arena_family_target\literal(arena hex floating) = 0
+                i := i + 1U
+            return: missing || Types\arena_family_target\literal(arena, quoted, Types\arena_to_ref_lmx\character(arena)) = 0 || Types\arena_family_target\literal(arena, quoted, Literal\arena_spelled\system(arena "wchar_t")) = 0 || Literal\arena_to_ref_lmx\wide_characters(arena) = 0
     ---
     character_to_int:
         char: character

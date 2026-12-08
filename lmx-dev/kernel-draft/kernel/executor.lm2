@@ -113,6 +113,10 @@ Executor:
             \parent_roots\opened := 1
             \roots\opened := 1
             \fields\state := state\opened
+            # R0 starts its parser, a child on its own lane that sys\fromLmx asks
+            if: ParserService\arena_thread\start(arena thread) != 0
+                Executor\item_to_int\close(item)
+                return: 0
             return: item
         ---
     item_entry_ticks_now:

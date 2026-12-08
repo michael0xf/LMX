@@ -1,0 +1,91 @@
+include: "<stddef.h>"
+
+# The parser in its own Thread (design/stage-2-parser/PARSER-THREAD.md): R0 starts it, its only child, on its own lane.
+# One turn of R0 reads sources through it: each graph is that of the parser called in place and built, its names those of
+# the context; a refused source gives 0 and its reply the place of the refusal; many requests are answered in turn. The
+# close takes the parser with the tree.
+ParserServiceCheck:
+    Host :: @lexical
+    bindings:
+        @Host: asking @ParserServiceCheck\lexical\asking
+    return: int
+    run:
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 10000U 10000U)
+        if: launch = 0
+            return: 1
+        @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
+        @KernelArena: arena (cast: (@KernelArena) \fields\arena)
+        @lmx: item (cast: (@lmx) \fields\thread)
+        @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+        @lmx: service (cast: (@lmx) \roots\parser)
+        if: service = 0 || Thread\item_to_size_t\count(item) != 1U || Thread\item_index\at(item 0U) != service || Thread\item_to_int\lane_ended(service) != 0
+            return: 2
+        # the collection that ends R0's turn takes the arenas of the replies as R0's own
+        if: Executor\item_entry\run(launch ParserServiceCheck\bindings\asking) != Executor\status\ok
+            return: 3
+        if: Executor\item_to_int\close(launch) != 0
+            return: 4
+        Platform\text\line("kernel parser service: PASS")
+        return: 0
+    lexical:
+        @lmx: lexical
+        return: int
+        asking:
+            @lmx: item Thread\ref_lmx\current()
+            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(item)
+            []@char: sources ["int: x 5\nA [*] B\nr: f(a, b)\n[2]int: y [1 -2]\n" "@(2)int: p\n#Draft:\n    a: 1\nb: {mark} c\\d\n" "f(1.5f 0x1FU 017 100L 'a' L'w' \"s\" L\"w\\u0436\")\n" ""]
+            size_t: i 0U
+            while: i < length(sources)
+                if: ParserServiceCheck\arena_source\same(arena sources[i]) = 0
+                    Platform\code\exit(10 + (cast: (int) i))
+                i := i + 1U
+            @lmx: graph sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, sources[0], Memory\text\measure(sources[0]))))
+            if: graph = 0 || length(graph) != 6U
+                Platform\code\exit(20)
+            @@: slots (cast: (@@) graph\storage)
+            if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_slot\lookup(arena @slots[4]) != Names\arena_bytes_count\intern(arena "r" 1U)
+                Platform\code\exit(21)
+            ParserServiceCheck\arena_source\refused(arena "r: (flag ? values[2:6]")
+            size_t: round 0U
+            while: round < 64U
+                if: sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena "a b" 3U))) = 0
+                    Platform\code\exit(22)
+                round := round + 1U
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
+            Memory\flag_value\store(fields\success 1)
+            return: 0
+        ---
+    arena_source:
+        @KernelArena: arena
+        @char: source
+        return: int
+        # the graph the service gives equals that of the parser called in place and built
+        same:
+            size_t: count Memory\text\measure(source)
+            @lmx: served sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena source count)))
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            if: document = 0
+                return: 0
+            int: equal 0
+            if: served != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                @char: one GraphDump\arena_structure\print(arena served)
+                @char: other GraphDump\arena_structure\print(arena document\root)
+                equal := one != 0 && other != 0 && Memory\left_right\compare(one other) = 0
+                Memory\address\free(one)
+                Memory\address\free(other)
+            Parser\document\close(document)
+            return: equal
+        # 0 from sys\fromLmx, and a reply that names the refusal where the parser called in place finds it
+        refused:
+            size_t: count Memory\text\measure(source)
+            if: sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena source count))) != 0
+                Platform\code\exit(30)
+            @lmx: reply ParserService\arena_text_count\asked(arena source count)
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            if: reply = 0 || length(reply) != ParserService\reply_fields\refused_count || document = 0 || document\code = 0
+                Platform\code\exit(31)
+            @@: slots (cast: (@@) reply\storage)
+            if: \(cast: (@int) slots[ParserService\reply_fields\code]) != document\code || \(cast: (@size_t) slots[ParserService\reply_fields\line]) != document\line || \(cast: (@size_t) slots[ParserService\reply_fields\column]) != document\column
+                Platform\code\exit(32)
+            Parser\document\close(document)
+            return: 0

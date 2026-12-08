@@ -56,9 +56,9 @@ ExecutorCheck:
         @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
         if: \roots\owner != item || \roots\thread != item || \roots\opened != 1
             Platform\code\exit(206)
-        # R0 was published as any child is: the stub's registry of its children lists it, and R0 has no children yet and no registry
+        # R0 was published as any child is: the stub's registry of its children lists it; R0's own lists its parser alone
         @lmx: service Thread\item_to_ref_lmx\service(parent)
-        if: service = 0 || Service\service_address_to_ref_lmx\find(service item) != item || \thread\service != 0 || Service\service_to_size_t\count(service) != 1U
+        if: service = 0 || Service\service_address_to_ref_lmx\find(service item) != item || Service\service_to_size_t\count(Thread\item_to_ref_lmx\service(item)) != 1U || Service\service_to_size_t\count(service) != 1U
             Platform\code\exit(240)
         @@: result RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
         @lmx: token ExecutionRoots\arena_value\retain(arena, (cast: (@byte) result))
@@ -66,28 +66,28 @@ ExecutorCheck:
             Platform\code\exit(207)
         @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 8192U)
         @lmx: child Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(item arena child_arena result graph 0 1000U)
-        if: child = 0 || Thread\item_to_size_t\count(item) != 0U || \result != 0
+        if: child = 0 || Thread\item_to_size_t\count(item) != 1U || \result != 0
             Platform\code\exit(208)
         if: Thread\item_to_int\leave(item) != 0 || Turn\item_now_body_status\finish(item, base + 10U, 0) != 0
             Platform\code\exit(209)
-        if: Thread\item_to_size_t\count(item) != 1U || \result != child || Thread\item_to_ref_lmx\parent(child) != item
+        if: Thread\item_to_size_t\count(item) != 2U || \result != child || Thread\item_to_ref_lmx\parent(child) != item
             Platform\code\exit(210)
         @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
         @lmx: child_graph (cast: (@lmx) \child_fields\graph)
         if: child_graph = graph || child_graph\parent != 0 || length(graph) != 0U || length(child_graph) != 0U
             Platform\code\exit(211)
-        # a published child is listed in its parent's registry of its own children, made at this first publication; none is inherited
+        # a published child is listed in its parent's registry of its own children, which holds the parser too; none is inherited
         @lmx: own Thread\item_to_ref_lmx\service(item)
-        if: own = 0 || Service\service_address_to_ref_lmx\find(own child) != child || Service\service_to_size_t\count(own) != 1U || Service\service_address_to_ref_lmx\find(service child) != 0 || Service\service_to_size_t\count(service) != 1U || \child_fields\service != 0
+        if: own = 0 || Service\service_address_to_ref_lmx\find(own child) != child || Service\service_to_size_t\count(own) != 2U || Service\service_address_to_ref_lmx\find(service child) != 0 || Service\service_to_size_t\count(service) != 1U || \child_fields\service != 0
             Platform\code\exit(241)
         if: Thread\item_to_int\enter(child) != 0
             Platform\code\exit(212)
         Memory\flag_value\store(child_fields\success 1)
         if: Thread\item_to_int\leave(child) != 0 || Turn\item_now_body_status\finish(child, base + 11U, 0) != 0
             Platform\code\exit(213)
-        if: Settle\item_arena_now\children(item, arena, base + 12U) != 0 || Thread\item_to_size_t\count(item) != 0U || \result != 0
+        if: Settle\item_arena_now\children(item, arena, base + 12U) != 0 || Thread\item_to_size_t\count(item) != 1U || \result != 0
             Platform\code\exit(214)
-        if: Service\service_to_size_t\count(own) != 0U || Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
+        if: Service\service_to_size_t\count(own) != 1U || Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
             Platform\code\exit(242)
         if: Thread\item_to_int\enter(item) != 0
             Platform\code\exit(215)
@@ -101,9 +101,9 @@ ExecutorCheck:
         Memory\flag_value\store(child_fields\running 0)
         if: Thread\item_to_int\leave(child) != 0 || Turn\item_now_body_status\finish(child, base + 21U, 17) != 0
             Platform\code\exit(218)
-        if: Settle\item_arena_now\children(item, arena, base + 22U) != 0 || Thread\item_to_size_t\count(item) != 0U || \result != child
+        if: Settle\item_arena_now\children(item, arena, base + 22U) != 0 || Thread\item_to_size_t\count(item) != 1U || \result != child
             Platform\code\exit(219)
-        if: Service\service_to_size_t\count(own) != 0U || Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
+        if: Service\service_to_size_t\count(own) != 1U || Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service item) != item
             Platform\code\exit(243)
         if: Arena\arena_address\owns_value(arena, (cast: (@byte) child)) = 0 || Thread\item_to_ref_KernelArena\arena(child) != 0
             Platform\code\exit(220)
@@ -186,7 +186,7 @@ ExecutorCheck:
             Platform\code\exit(107)
         if: Thread\item_entry\bind(grandchild ThreadCheck\bindings\success) != 0
             Platform\code\exit(108)
-        if: Executor\item_entry_ticks_now\step(launch 0 1U base + 4U) != 0 || Thread\item_to_size_t\count(child) != 0U || \grand_result != 0 || Thread\item_to_size_t\count(item) != 1U
+        if: Executor\item_entry_ticks_now\step(launch 0 1U base + 4U) != 0 || Thread\item_to_size_t\count(child) != 0U || \grand_result != 0 || Thread\item_to_size_t\count(item) != 2U
             Platform\code\exit(109)
         if: Executor\item_to_int\close(launch) != 0
             Platform\code\exit(110)

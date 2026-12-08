@@ -68,7 +68,7 @@ ExecutorMailCheck:
         # the settings go through the stub's registry of its children, which lists R0 since its publication:
         # with R0 not listed the registry does not find it, releases the letter's arena and the post is refused
         @lmx: service Thread\item_to_ref_lmx\service(parent)
-        if: service = 0 || Service\service_address_to_ref_lmx\find(service thread) != thread || \r0\service != 0
+        if: service = 0 || Service\service_address_to_ref_lmx\find(service thread) != thread || Service\service_to_size_t\count(Thread\item_to_ref_lmx\service(thread)) != 1U
             return: 28
         @@char: lost_argv (cast: (@@char) Memory\count_size\allocate(1U sizeof(@)))
         if: lost_argv = 0

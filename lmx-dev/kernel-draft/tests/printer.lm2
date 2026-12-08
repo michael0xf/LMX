@@ -22,6 +22,9 @@ PrinterCheck:
         @lmx: unread PrinterCheck\arena_text\made(arena "A [*] B")
         if: unread = 0 || sys\fromLmx(unread) != 0 || sys\toLmx(arena\root) != 0
             return: 15
+        # sys\fromLmx reads through the parser of the thread's context, here a child of the thread
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 4
         Thread\item\make_current(thread)
         int: result PrinterCheck\arena_root\from_lmx(arena root)
         if: result != 0
@@ -36,7 +39,7 @@ PrinterCheck:
         Thread\item\make_current(0)
         if: result != 0
             return: result
-        if: ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 16
         Platform\text\line("kernel printer: PASS")
         return: 0

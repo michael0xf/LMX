@@ -1,9 +1,9 @@
 include: "<stddef.h>"
 
-# The pass of sys\fromLmx over the graph the parser read: value or tree. The builder of the clean graph analyses the
-# primitive types, arrays of primitives included (the author, 8 December): a Frame whose head writes a system TYPE and
-# whose body that TYPE admits becomes the record of its value under the declared name, and every other named Structure
-# is registered with its slot. The parser itself knows no TYPE.
+# The pass of sys\fromLmx over the graph the parser read: the context's spellings, then value or tree. The builder of
+# the clean graph analyses the primitive types, arrays of primitives included (the author, 8 December): a Frame whose
+# head writes a system TYPE and whose body that TYPE admits becomes the record of its value under the declared name, and
+# every other named Structure is registered with its slot. The parser itself knows no TYPE.
 Builder:
     arena_root:
         @KernelArena: arena
@@ -39,10 +39,18 @@ Builder:
                         capacity := 2U * capacity
                     ---
                     @lmx: name Names\arena_slot\lookup(arena slot)
-                    if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
-                        steps[count]\structure := name
-                        steps[count]\next := 0U
-                        count := count + 1U
+                    if: name != 0
+                        if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+                            steps[count]\structure := name
+                            steps[count]\next := 0U
+                            count := count + 1U
+                        else:
+                            # a spelling the parser service read is this context's from here on
+                            @lmx: spelled Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage), length(name))
+                            if: spelled = 0 || (spelled != name && Names\arena_slot_record\rename(arena slot spelled) != 0)
+                                failed := 1
+                            ---
+                        ---
                     if: Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\structure(arena)
                         steps[count]\structure := (cast: (@lmx) \slot)
                         steps[count]\next := 0U

@@ -116,6 +116,9 @@ Types:
                 roots\conversion_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\conversion_index = 0
                     return: 0
+                roots\parser := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\parser = 0
+                    return: 0
                 roots\reserves := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\reserves = 0
                     return: 0
@@ -354,7 +357,7 @@ Types:
             # the conversion table is read once the spellings and classes above exist
             if: ConversionTable\build\authored(arena) != 0
                 return: 1
-            return: 0
+            return: Literal\arena_to_int\descriptors(arena)
         words_numeric:
             []@char: words
             @lmx: numeric

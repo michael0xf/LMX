@@ -4,7 +4,8 @@ include: "<stddef.h>"
 # (lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py) names a source of tests/parser; it is parsed and its graph
 # printed as the former P0 printed trees, or its refusal as `REFUSED code line:column` -- read whole, in every split of
 # parts, or waiting at the written place. Every failing source is printed with its record number and its entry of the
-# no-space catalogue if it has one, the first three with what was read; then a[i] and a [i] are one graph, and the comma
+# no-space catalogue if it has one, the first three with what was read. Then the whole set goes through the parser
+# service, each graph that of the parser called in place and built; then a[i] and a [i] are one graph, and the comma
 # rule, .(E), the squares and heads give theirs.
 ParserSetCheck:
     return: int
@@ -20,6 +21,8 @@ ParserSetCheck:
         if: reference = 0
             return: 3
         int: result arena_root_reference_count\cases(arena root reference count)
+        if: result = 0
+            result := arena_root_reference_count\served(arena root reference count)
         Memory\address\free(reference)
         if: result != 0
             return: result
@@ -87,6 +90,46 @@ ParserSetCheck:
                 Platform\text_code\line("failed cases:" (cast: (int) failed))
                 return: 7
             return: 0
+        # each source read by the parser service of a context of its own, until three differ
+        served:
+            @KernelArena: canonical Message\chunk_size\open(4096U)
+            @KernelArena: asking Message\canonical_chunk_size\open(canonical 4096U)
+            if: asking = 0
+                return: 60
+            @lmx: thread Thread\arena_graph_limit\create(asking, Graph\arena_parent_count\create(asking 0 0U), 10000U)
+            if: thread = 0 || ParserService\arena_thread\start(asking thread) != 0
+                return: 61
+            Thread\item\make_current(thread)
+            size_t: at 0U
+            size_t: failed 0U
+            while: at < count && failed < 3U
+                size_t: cursor at + 3U
+                size_t: record place\number(@cursor)
+                size_t: path_bytes place\number(@cursor)
+                size_t: expected_bytes place\number(@cursor)
+                size_t: skipped 0U
+                while: skipped < 6U
+                    place\number(@cursor)
+                    skipped := skipped + 1U
+                @char: path (cast: (@char) Memory\count_size\allocate(path_bytes + 1U, 1U))
+                if: path = 0
+                    return: 62
+                Memory\destination_source_count\copy(path, reference + cursor, path_bytes)
+                path[path_bytes] := 0
+                size_t: size 0U
+                @char: source TestFile\root_path_out_count\read(root path @size)
+                if: source = 0 || ParserSetCheck\arena_source_count\served(asking source size) = 0
+                    Platform\text_code\line(path (cast: (int) record))
+                    failed := failed + 1U
+                Memory\address\free(source)
+                Memory\address\free(path)
+                at := cursor + path_bytes + expected_bytes
+            Thread\item\make_current(0)
+            if: Settle\item_arena_deadline\one_level(thread, asking, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(asking thread) != 0 || Ownership\arena\release(asking) != 0 || Ownership\arena\release(canonical) != 0
+                return: 63
+            if: failed != 0U
+                return: 64
+            return: 0
         place:
             @size_t: cursor
             return: size_t
@@ -97,6 +140,31 @@ ParserSetCheck:
                     \cursor := \cursor + 1U
                 \cursor := \cursor + 1U
                 return: value
+    ---
+    arena_source_count:
+        @KernelArena: arena
+        @char: source
+        size_t: count
+        return: int
+        # the service gives the graph of the parser called in place and built, or 0 where that refuses the source
+        served:
+            @byte: text Literal\arena_bytes_count\text(arena source count)
+            if: text = 0
+                return: 0
+            @lmx: read sys\fromLmx((cast: (@lmx) text))
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            if: document = 0
+                return: 0
+            int: built document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+            int: same read = 0 && built = 0
+            if: read != 0 && built != 0
+                @char: one GraphDump\arena_structure\print(arena read)
+                @char: other GraphDump\arena_structure\print(arena document\root)
+                same := one != 0 && other != 0 && Memory\left_right\compare(one other) = 0
+                Memory\address\free(one)
+                Memory\address\free(other)
+            Parser\document\close(document)
+            return: same
     ---
     source_size_expected_bytes_splits:
         @char: source

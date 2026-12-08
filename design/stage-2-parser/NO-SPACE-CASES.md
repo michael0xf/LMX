@@ -579,3 +579,19 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (html/L
 - Rule: the double minus is one token between two words.
 - Meaning: **data grammar**.
 - Status: **derived (8 Dec).**
+
+### NS-45 — a `#` before a closing parenthesis against a comment in a Mix
+
+- A: `x: a {#)} b` — refused, code 6 at the `#` (kept: `mark_comment_ends_at_brace`; in a call, `x: f(a {#)} b)`,
+  `mark_comment_in_call`).
+- B: `x: a {# )} b` — the `#` followed by a space starts a comment inside the Mix: the atom `a`, a Mix with no fields and
+  the atom `b` (kept: `mark_comment_spaced_at_brace`, `mark_comment_spaced_in_call`).
+- Rule: html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source" (a `#` followed by a space starts a comment;
+  written immediately before a structure it disables it; `)` starts no structure).
+- Meaning: **data grammar**.
+- Status: **today's parse kept until the author's review.**
+
+## What the check holds
+
+`parser_set_samples.py` writes no reference and fails while records of the set that differ only in spaces read
+differently and one of them names no entry here, or a record names an entry that is not here.

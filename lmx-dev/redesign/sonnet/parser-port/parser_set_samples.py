@@ -16,7 +16,8 @@ tree. The former tool's counts of its parts and its partial trees are its own an
 from a run of the port. OUT_FILE is tests/parser-set-reference.txt: for each case a line
 `== record path-bytes expected-bytes mode split offset line phase catalogue` (mode 0 whole, 1 every split, 2 waiting;
 catalogue the number of its entry NS-n in design/stage-2-parser/NO-SPACE-CASES.md, 0 for none), then the source path
-and the expected text.
+and the expected text.  Nothing is written, and the run fails, while the catalogue is not complete: records that differ
+only in spaces and read differently each name an entry of it.
 """
 import csv
 import json
@@ -172,11 +173,52 @@ def tree(text: str) -> str:
     return "".join(line + "\n" for line in detached(declared(lines))).replace("\0", "\\0")
 
 
+PIECE = re.compile(r'(?P<quoted>={3,}[ \t]*\n.*?\n={3,}|"{3,}.*?"{3,}|\'{3,}.*?\'{3,}|"(?:\\.|[^"\\\n])*"'
+                   r"|'(?:\\.|[^'\\\n])*'|`[^`\n]*`)|\n(?P<indent>[ \t]*)(?=[^ \t\n])|(?P<space>[ \t]+)|(?P<rest>.)",
+                   re.DOTALL)
+ENTRY = re.compile(r"^### (NS-\d+) ", re.MULTILINE)
+
+
+def unspaced(source: str) -> str:
+    """A source without the spaces between its tokens: each indent as its depth, each quoted token as it is."""
+    widths, pieces = [0], []
+    for found in PIECE.finditer("\n" + source.replace("\r", "")):
+        if found["indent"] is not None:
+            width = len(found["indent"])
+            while width < widths[-1]:
+                widths.pop()
+            if width > widths[-1]:
+                widths.append(width)
+            pieces.append(f"\n{len(widths) - 1}:")
+        elif found["space"] is None:
+            pieces.append(found[0])
+    return "".join(pieces)
+
+
+def uncatalogued(root: pathlib.Path, expectations: list[dict], read: dict[int, str]) -> list[str]:
+    """What the no-space catalogue misses (work plan, stage 2, point 4): a record of one of those that differ only in
+    spaces and do not all read alike that names no entry, and an entry a record names that the catalogue does not hold.
+    A refusal is compared by its code, as the spaces move its place."""
+    entries = set(ENTRY.findall((root / "design/stage-2-parser/NO-SPACE-CASES.md").read_text(encoding="utf-8")))
+    alike: dict[tuple, list[int]] = {}
+    for number in read:
+        record = expectations[number]
+        source = (root / record["path"]).read_bytes().decode("utf-8", "surrogateescape")
+        alike.setdefault((unspaced(source), record.get("parts"), str(record.get("flags"))), []).append(number)
+    missing = [f"{number} {expectations[number]['path']}: {expectations[number]['catalogue']} is not in the catalogue"
+               for number in read if "catalogue" in expectations[number] and expectations[number]["catalogue"] not in entries]
+    for numbers in alike.values():
+        if len({re.sub(r"^(REFUSED \d+) .*", r"\1", read[number]) for number in numbers}) > 1:
+            missing += [f"{number} {expectations[number]['path']}: reads unlike {numbers} and names no entry"
+                        for number in numbers if "catalogue" not in expectations[number]]
+    return missing
+
+
 def main(argv: list[str]) -> None:
     root, out = pathlib.Path(argv[0]), pathlib.Path(argv[1])
     expectations = json.loads((root / "tests/parser/current/expectations.json").read_text(encoding="utf-8"))
     table = root / "lmx-dev/redesign/haiku/parser-port/author-set/steps.tsv"
-    parts, left = [], {}
+    parts, left, read = [], {}, {}
     with table.open(encoding="utf-8") as handle:
         rows = {int(row["record"]): row for row in csv.DictReader(handle, delimiter="\t")}
     for number, record in enumerate(expectations):
@@ -210,6 +252,10 @@ def main(argv: list[str]) -> None:
         catalogue = int(record.get("catalogue", "NS-0").removeprefix("NS-"))
         head = f"== {number} {len(path)} {len(data)} {mode} {split} {wait[0]} {wait[1]} {wait[2]} {catalogue}\n"
         parts.append(head.encode("ascii") + path + data)
+        read[number] = expected
+    missing = uncatalogued(root, expectations, read)
+    if missing:
+        sys.exit("\n".join(["the no-space catalogue is not complete:"] + missing))
     out.write_bytes(b"".join(parts))
     skips = "".join(f"{number}\t{expectations[number]['path']}\t{left[number]}\n" for number in sorted(left))
     out.with_name("parser-set-skips.tsv").write_text("record\tsource\treason\n" + skips, encoding="utf-8", newline="\n")

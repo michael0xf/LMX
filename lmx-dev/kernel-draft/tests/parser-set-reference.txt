@@ -603,9 +603,9 @@ tests/parser/current/disabled_balanced_forms.lmxstructure fields=2
           atom "c"
     Square structure fields=1
       atom "d"
-== 89 51 14 0 0 0 0 0 0
+== 89 51 14 0 0 0 0 0 45
 tests/parser/current/mark_comment_ends_at_brace.lmxREFUSED 6 1:7
-== 90 45 14 0 0 0 0 0 0
+== 90 45 14 0 0 0 0 0 45
 tests/parser/current/mark_comment_in_call.lmxREFUSED 6 1:9
 == 91 47 200 0 0 0 0 0 0
 tests/parser/current/mark_comment_multiline.lmxstructure fields=2
@@ -1948,7 +1948,7 @@ tests/parser/current/t233_e05_index_copy.lmxstructure fields=1
     frame head="a[" body=structure fields=1
       frame head="copy" body=structure fields=1
         atom "empty"
-== 232 44 119 0 0 0 0 0 0
+== 232 44 119 0 0 0 0 0 7
 tests/parser/current/t233_e06_index_name.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="a[" body=structure fields=1
@@ -3171,7 +3171,7 @@ tests/parser/current/depth_short_square_group_refused.lmxstructure fields=1
       atom "b"
     atom "."
     atom "+"
-== 350 50 75 0 0 0 0 0 0
+== 350 50 75 0 0 0 0 0 16
 tests/parser/current/depth_joined_name_refused.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "a.b"
@@ -3226,7 +3226,7 @@ tests/parser/current/depth_joined_hex_tail_refused.lmxstructure fields=1
     atom "4."
     atom "."
     atom "foo"
-== 360 56 99 0 0 0 0 0 0
+== 360 56 99 0 0 0 0 0 16
 tests/parser/current/depth_joined_left_space_refused.lmxstructure fields=1
   frame head="x" body=structure fields=3
     atom "a"
@@ -3269,7 +3269,7 @@ tests/parser/current/depth_kept_c_surface_chain.lmxstructure fields=1
 tests/parser/current/depth_kept_lone_dot_end.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "a."
-== 369 50 87 0 0 0 0 0 0
+== 369 50 87 0 0 0 0 0 16
 tests/parser/current/depth_kept_dot_then_space.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom "a."
@@ -3288,7 +3288,7 @@ tests/parser/current/depth_kept_dot_in_group.lmxstructure fields=1
   frame head="x" body=structure fields=1
     structure fields=1
       atom "a."
-== 373 51 99 0 0 0 0 0 0
+== 373 51 99 0 0 0 0 0 16
 tests/parser/current/depth_kept_dot_with_spaces.lmxstructure fields=1
   frame head="x" body=structure fields=3
     atom "a"
@@ -3558,7 +3558,7 @@ tests/parser/current/assign_kept_index_group_assign.lmxstructure fields=1
   frame head="x[" body=structure fields=1
     frame head="(a := b)" body=structure fields=1
       atom "c"
-== 415 57 142 0 0 0 0 0 0
+== 415 57 142 0 0 0 0 0 3
 tests/parser/current/assign_colon_space_equal_refused.lmxstructure fields=4
   structure fields=3
     atom "a"
@@ -4235,19 +4235,19 @@ tests/parser/current/foreign_empty_index_py.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="py.[" body=structure fields=1
       atom "1"
-== 463 46 131 0 0 0 0 0 0
+== 463 46 131 0 0 0 0 0 11
 tests/parser/current/foreign_empty_paren_c.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom "c"
     frame head="." body=structure fields=1
       atom "1"
-== 464 47 132 0 0 0 0 0 0
+== 464 47 132 0 0 0 0 0 11
 tests/parser/current/foreign_empty_paren_py.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom "py"
     frame head="." body=structure fields=1
       atom "1"
-== 465 46 112 0 0 0 0 0 0
+== 465 46 112 0 0 0 0 0 11
 tests/parser/current/foreign_empty_space_c.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom "c."
@@ -4273,7 +4273,7 @@ tests/parser/current/foreign_empty_space_dot_py.lmxstructure fields=2
       atom "7"
   frame head="y" body=structure fields=1
     atom "2"
-== 468 47 113 0 0 0 0 0 0
+== 468 47 113 0 0 0 0 0 11
 tests/parser/current/foreign_empty_space_py.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom "py."
@@ -5202,13 +5202,13 @@ tests/parser/current/remainder_percent_group.lmxstructure fields=3
     atom "y"
     atom "+"
     atom "1"
-== 570 53 113 0 0 0 0 0 0
+== 570 53 113 0 0 0 0 0 45
 tests/parser/current/mark_comment_spaced_at_brace.lmxstructure fields=1
   frame head="x" body=structure fields=3
     atom "a"
     MIX structure fields=0
     atom "b"
-== 571 52 162 0 0 0 0 0 0
+== 571 52 162 0 0 0 0 0 45
 tests/parser/current/mark_comment_spaced_in_call.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="f" body=structure fields=3
@@ -6310,11 +6310,11 @@ tests/parser/current/spacing4_paths_4.lmxstructure fields=3
   atom "a"
   atom "\"
   atom "b"
-== 762 38 74 0 0 0 0 0 0
+== 762 38 74 0 0 0 0 0 22
 tests/parser/current/spacing5_at_1.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "@x"
-== 763 38 86 0 0 0 0 0 0
+== 763 38 86 0 0 0 0 0 22
 tests/parser/current/spacing5_at_2.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom "@"
@@ -6340,12 +6340,12 @@ tests/parser/current/spacing5_at_7.lmxstructure fields=3
   atom "a"
   atom "\"
   atom "@b"
-== 769 38 121 0 0 0 0 0 0
+== 769 38 121 0 0 0 0 0 7
 tests/parser/current/spacing5_sq_1.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="arr[" body=structure fields=1
       atom "i"
-== 770 38 120 0 0 0 0 0 0
+== 770 38 120 0 0 0 0 0 7
 tests/parser/current/spacing5_sq_2.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom "arr"
@@ -6388,11 +6388,11 @@ tests/parser/current/spacing5_sq_8.lmxstructure fields=2
   frame head="#a[" body=structure fields=1
     atom "i"
   atom "y"
-== 777 38 78 0 0 0 0 0 0
+== 777 38 78 0 0 0 0 0 31
 tests/parser/current/spacing5_sq_9.lmxstructure fields=1
   frame head="[3]int" body=structure fields=1
     atom "x"
-== 778 39 116 0 0 0 0 0 0
+== 778 39 116 0 0 0 0 0 31
 tests/parser/current/spacing5_sq_10.lmxstructure fields=2
   Square structure fields=1
     atom "3"
@@ -6450,21 +6450,21 @@ tests/parser/current/spacing5_path_8.lmxstructure fields=3
   atom "a"
   atom "\"
   atom "`x y`"
-== 788 40 144 0 0 0 0 0 0
+== 788 40 144 0 0 0 0 0 37
 tests/parser/current/spacing5_cond_1.lmxstructure fields=1
   frame head="x" body=structure fields=3
     atom "a"
     atom "?"
     frame head="b" body=structure fields=1
       atom "c"
-== 789 40 144 0 0 0 0 0 0
+== 789 40 144 0 0 0 0 0 37
 tests/parser/current/spacing5_cond_2.lmxstructure fields=1
   frame head="x" body=structure fields=3
     atom "a"
     atom "?"
     frame head="b" body=structure fields=1
       atom "c"
-== 790 40 125 0 0 0 0 0 0
+== 790 40 125 0 0 0 0 0 37
 tests/parser/current/spacing5_cond_3.lmxstructure fields=1
   frame head="x" body=structure fields=5
     atom "a"

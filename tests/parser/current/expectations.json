@@ -558,13 +558,15 @@
     "authority": "x: a {#)} b: Rule 2c3a040b9 (commit 2c3a040b9, grammar 2.7; Opus, 8 Dec): a # followed by a non-space, here #), is neither a comment nor a disabling sign, so it is refused as an unexpected character in a field list (code 6, the diagnostic table DIAGNOSTICS.md, D066) at the #. Code 6 is the closest existing code; to confirm with Opus. The former expectation read the glued # as a comment. Column 7 is the #.",
     "diagnostic": "6@1:7",
     "exit": 1,
-    "path": "tests/parser/current/mark_comment_ends_at_brace.lmx"
+    "path": "tests/parser/current/mark_comment_ends_at_brace.lmx",
+    "catalogue": "NS-45"
   },
   {
     "authority": "x: f(a {#)} b): Rule 2c3a040b9 (commit 2c3a040b9, grammar 2.7; Opus, 8 Dec): a # followed by a non-space, here #), is neither a comment nor a disabling sign, so it is refused as an unexpected character in a field list (code 6, the diagnostic table DIAGNOSTICS.md, D066) at the #. Code 6 is the closest existing code; to confirm with Opus. The former expectation read the glued # as a comment. Column 9 is the #.",
     "diagnostic": "6@1:9",
     "exit": 1,
-    "path": "tests/parser/current/mark_comment_in_call.lmx"
+    "path": "tests/parser/current/mark_comment_in_call.lmx",
+    "catalogue": "NS-45"
   },
   {
     "path": "tests/parser/current/mark_comment_multiline.lmx",
@@ -1448,7 +1450,8 @@
     "exit": 0,
     "authority": "Square after a name (the author's rule of 7220d6611; NS-07): a glued [ is glued to its head, so a[i] is the Structure named a[ with the body i; a spaced [ is a free [. Derived by hand, not run; Sonnet's set run is the check of the printed head form.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"a[\" body=structure fields=1\n      atom \"i\"\n",
-    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is a head"
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is a head",
+    "catalogue": "NS-07"
   },
   {
     "path": "tests/parser/current/t233_e09_separate_arrays_path.lmx",
@@ -2283,7 +2286,8 @@
     "exit": 0,
     "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.b\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec",
+    "catalogue": "NS-16"
   },
   {
     "path": "tests/parser/current/depth_joined_path_refused.lmx",
@@ -2353,7 +2357,8 @@
     "exit": 0,
     "authority": "Leading dot rule (grammar 14, NS-15; Opus 8 Dec): a dot that starts a token is the ordinary atom '.', and the name after it is its own atom. Derived by hand, not run.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \".\"\n    atom \"b\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec; the leading dot is the atom '.' (grammar 14, NS-15; Haiku, 8 Dec)"
+    "history": "refusal moved to compile semantics, Opus 8 Dec; the leading dot is the atom '.' (grammar 14, NS-15; Haiku, 8 Dec)",
+    "catalogue": "NS-16"
   },
   {
     "path": "tests/parser/current/depth_joined_lib_path_refused.lmx",
@@ -2418,7 +2423,8 @@
     "exit": 0,
     "authority": "Trailing dot (Sonnet's set run after C9, 09c285fdb; grammar 1038): a. is one dotted word, as the bare door c. was; the square and the spaces separate fields as usual. Derived by hand, not run.",
     "stdout_file": "tests/parser/current/depth_kept_dot_then_space.tree",
-    "history": "after C9 (09c285fdb): a trailing dot stays in the word (Haiku, 8 Dec)"
+    "history": "after C9 (09c285fdb): a trailing dot stays in the word (Haiku, 8 Dec)",
+    "catalogue": "NS-16"
   },
   {
     "path": "tests/parser/current/depth_kept_dot_then_digit.lmx",
@@ -2449,7 +2455,8 @@
     "flags": true,
     "exit": 0,
     "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
-    "stdout_file": "tests/parser/current/depth_kept_dot_with_spaces.tree"
+    "stdout_file": "tests/parser/current/depth_kept_dot_with_spaces.tree",
+    "catalogue": "NS-16"
   },
   {
     "path": "tests/parser/current/depth_kept_two_dots.lmx",
@@ -2751,7 +2758,8 @@
     "exit": 0,
     "history": "former: exit 1, diagnostic 6@1:9 (former P0 refusal; superseded by rule A, 8 Dec)",
     "path": "tests/parser/current/assign_colon_space_equal_refused.lmx",
-    "stdout_exact": "structure fields=4\n  structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n  atom \":\"\n  atom \"=\"\n  frame head=\"f\" body=structure fields=0\n"
+    "stdout_exact": "structure fields=4\n  structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n  atom \":\"\n  atom \"=\"\n  frame head=\"f\" body=structure fields=0\n",
+    "catalogue": "NS-03"
   },
   {
     "path": "tests/parser/current/depth_line_exact_with_spaces.lmx",
@@ -3107,21 +3115,24 @@
     "exit": 0,
     "authority": "Depth rule (grammar 14 and 5.6, Opus 8 Dec): an immediate .( is recognized first as the depth modifier, a Frame headed by . whose body is the expression; the word before it is its own field and the modifier is never refused by the parser. Derived by hand, not run.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c\"\n    frame head=\".\" body=structure fields=1\n      atom \"1\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec",
+    "catalogue": "NS-11"
   },
   {
     "path": "tests/parser/current/foreign_empty_paren_py.lmx",
     "exit": 0,
     "authority": "Depth rule (grammar 14 and 5.6, Opus 8 Dec): an immediate .( is recognized first as the depth modifier, a Frame headed by . whose body is the expression; the word before it is its own field and the modifier is never refused by the parser. Derived by hand, not run.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"py\"\n    frame head=\".\" body=structure fields=1\n      atom \"1\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec",
+    "catalogue": "NS-11"
   },
   {
     "path": "tests/parser/current/foreign_empty_space_c.lmx",
     "exit": 0,
     "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.\"\n    structure fields=1\n      atom \"1\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec",
+    "catalogue": "NS-11"
   },
   {
     "path": "tests/parser/current/foreign_empty_space_dot_c.lmx",
@@ -3142,7 +3153,8 @@
     "exit": 0,
     "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"py.\"\n    structure fields=1\n      atom \"1\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec",
+    "catalogue": "NS-11"
   },
   {
     "path": "tests/parser/current/foreign_mixed_c.lmx",
@@ -3843,14 +3855,16 @@
     "exit": 0,
     "history": "rule 2c3a040b9",
     "path": "tests/parser/current/mark_comment_spaced_at_brace.lmx",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    MIX structure fields=0\n    atom \"b\"\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    MIX structure fields=0\n    atom \"b\"\n",
+    "catalogue": "NS-45"
   },
   {
     "authority": "DERIVED by hand, not run. Rule 2c3a040b9 (html/LMX_grammar.en.md:554, section 2.7): the closing } of the Mix document ends the comment, so { # )} is valid. The former tree of record 90 is kept.",
     "exit": 0,
     "history": "rule 2c3a040b9",
     "path": "tests/parser/current/mark_comment_spaced_in_call.lmx",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=3\n      atom \"a\"\n      MIX structure fields=0\n      atom \"b\"\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=3\n      atom \"a\"\n      MIX structure fields=0\n      atom \"b\"\n",
+    "catalogue": "NS-45"
   },
   {
     "path": "tests/parser/current/spacing_comma_1.lmx",
@@ -5207,14 +5221,16 @@
     "exit": 0,
     "authority": "Word character (the author, 8 Dec): @ is no longer forbidden for atoms; @x, @@x and x@y are one atom each, and @ x is two atoms. Derived from the grammar; Sonnet's set run is the check. Source: x: @x.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"@x\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-22"
   },
   {
     "path": "tests/parser/current/spacing5_at_2.lmx",
     "exit": 0,
     "authority": "Word character (the author, 8 Dec): @ is no longer forbidden for atoms; @x, @@x and x@y are one atom each, and @ x is two atoms. Derived from the grammar; Sonnet's set run is the check. Source: x: @ x.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"@\"\n    atom \"x\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-22"
   },
   {
     "path": "tests/parser/current/spacing5_at_3.lmx",
@@ -5256,14 +5272,16 @@
     "exit": 0,
     "authority": "Squares (7220d6611): a square glued after a word is the head word[; a spaced square is free; a square glued before a name is its prefix; #a is a word. Derived from the grammar; Sonnet's set run is the check. Source: x: arr[i].",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"arr[\" body=structure fields=1\n      atom \"i\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-07"
   },
   {
     "path": "tests/parser/current/spacing5_sq_2.lmx",
     "exit": 0,
     "authority": "Squares (7220d6611): a square glued after a word is the head word[; a spaced square is free; a square glued before a name is its prefix; #a is a word. Derived from the grammar; Sonnet's set run is the check. Source: x: arr [i].",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"arr\"\n    Square structure fields=1\n      atom \"i\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-07"
   },
   {
     "path": "tests/parser/current/spacing5_sq_3.lmx",
@@ -5312,14 +5330,16 @@
     "exit": 0,
     "authority": "Squares (7220d6611): a square glued after a word is the head word[; a spaced square is free; a square glued before a name is its prefix; #a is a word. Derived from the grammar; Sonnet's set run is the check. Source: [3]int: x.",
     "stdout_exact": "structure fields=1\n  frame head=\"[3]int\" body=structure fields=1\n    atom \"x\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-31"
   },
   {
     "path": "tests/parser/current/spacing5_sq_10.lmx",
     "exit": 0,
     "authority": "Squares (7220d6611): a square glued after a word is the head word[; a spaced square is free; a square glued before a name is its prefix; #a is a word. Derived from the grammar; Sonnet's set run is the check. Source: [3] int: x.",
     "stdout_exact": "structure fields=2\n  Square structure fields=1\n    atom \"3\"\n  frame head=\"int\" body=structure fields=1\n    atom \"x\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-31"
   },
   {
     "path": "tests/parser/current/spacing5_sq_11.lmx",
@@ -5389,21 +5409,24 @@
     "exit": 0,
     "authority": "Conditionals without pairing (grammar 3.5, f57f91719): a spaced colon is an atom; a colon directly after a name heads a Frame, also after ?. Derived from the grammar; Sonnet's set run is the check. Source: x: a?b:c.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"?\"\n    frame head=\"b\" body=structure fields=1\n      atom \"c\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-37"
   },
   {
     "path": "tests/parser/current/spacing5_cond_2.lmx",
     "exit": 0,
     "authority": "Conditionals without pairing (grammar 3.5, f57f91719): a spaced colon is an atom; a colon directly after a name heads a Frame, also after ?. Derived from the grammar; Sonnet's set run is the check. Source: x: a ? b: c.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"?\"\n    frame head=\"b\" body=structure fields=1\n      atom \"c\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-37"
   },
   {
     "path": "tests/parser/current/spacing5_cond_3.lmx",
     "exit": 0,
     "authority": "Conditionals without pairing (grammar 3.5, f57f91719): a spaced colon is an atom; a colon directly after a name heads a Frame, also after ?. Derived from the grammar; Sonnet's set run is the check. Source: x: a ?b :c.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-37"
   },
   {
     "path": "tests/parser/current/spacing5_cond_4.lmx",

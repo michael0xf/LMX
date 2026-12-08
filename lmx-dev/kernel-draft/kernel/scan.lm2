@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# The compact tokens of a slice [start, end_index) of a source (grammar 1.2-1.4 and 3.2): names, numbers, quoted
+# The compact tokens of a slice [start, end_index) of a source (html/LMX_grammar.en.md#identifiers, "1.2 Names"; html/LMX_grammar.en.md#numbers, "1.3 Numbers"; html/LMX_grammar.en.md#c-strings, "1.4 Text and character values"; html/LMX_grammar.en.md#operators, "3.2 Operator tokens"): names, numbers, quoted
 # characters and the signs of the data grammar. A scanner reads no byte at or past end_index and
 # answers where its token ends; an answer at start is no token.
 Scan:
@@ -21,7 +21,7 @@ Scan:
         size_t: end_index
         size_t: start
         return: size_t
-        # one operator or punctuation sign: := :: .: ** -> and the compound assignments are read whole (grammar 3.2);
+        # one operator or punctuation sign: := :: .: ** -> and the compound assignments are read whole (html/LMX_grammar.en.md#operators, "3.2 Operator tokens");
         # == is no operator, so it is no token
         scan_registry_compact_atom_piece:
             if: start >= end_index
@@ -308,7 +308,7 @@ Scan:
                     return: 0
                 i := i + 1U
             return: 1
-        # a # opens a comment where a space, a tab, a line break or the end follows it (grammar 2.7)
+        # a # opens a comment where a space, a tab, a line break or the end follows it (html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source")
         comment_at:
             if: start >= end_index || text[start] != '#'
                 return: 0
@@ -325,7 +325,7 @@ Scan:
                 return: 0
             return: Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text end_index start) = start + 2U
         # a dot of the word before it: any but one before (, : or a sign, so that a.b is one word while .(E) and .: stand
-        # apart (grammar, names; the author, 8 December: a dot path is a check of compilation)
+        # apart (html/LMX_grammar.en.md#foreign, "7.3 Dots inside a word"; the author, 8 December: a dot path is a check of compilation)
         inner_dot:
             if: start >= end_index || text[start] != '.'
                 return: 0

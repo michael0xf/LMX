@@ -5,7 +5,7 @@ include: "<stddef.h>"
 # of head:, a bounded group, call or [...] -- or a run, the compact pieces of a head or of an atom; when one ends, the
 # one under it takes what it built. A bounded form of several lines and a Mix mark wait for the stream to read them
 # (stream\nested). A comma is read in one place (separator) and never reaches the graph; := is an atom, and so is a :
-# with no head before it. Every [...] is read alike; what it means the builder of the clean graph decides.
+# with no head before it. Every [...] is read alike; its meaning is read at compilation or interpretation (html/LMX_grammar.en.md#array-rank-and-values, "5. Square regions and modifiers").
 Fields:
     kind:
         int: item 0
@@ -34,7 +34,7 @@ Fields:
         # a part of a run glued to the next one as its prefix
         int: prefix 16
         int: blank 32
-        # a comment, a Mix mark or a % block, which no reading of the fields counts
+        # a comment, a Mix mark or a block disabled by #, which no reading of the fields counts
         int: inactive 64
     document_body_level_text_count_line_column_to_int:
         @P0Document: document
@@ -233,7 +233,7 @@ Fields:
                     return: square()
                 ---
             return: head()
-        # a # (grammar 2.7): a comment, or glued to a Structure it disables it; before anything else it is refused
+        # a # (html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source"): a comment, or glued to a Structure it disables it; before anything else it is refused
         hash:
             size_t: from 0U
             if: Parser\document_pointer_out_offset\pointer_source_offset(document, context\slice\text, @from) = 0
@@ -266,7 +266,7 @@ Fields:
                 return: past < context\end && text[past] = '['
             # a [...] the field reader reads as one, not a bare prefix of a head
             return: text[i] = '[' && Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, context\end, i, 1) = 0
-        # A separator (grammar 2.3). The graph never holds the comma: a part between commas that holds a sign becomes a
+        # A separator (html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions"). The graph never holds the comma: a part between commas that holds a sign becomes a
         # group (PORT, the comma rule), and one without stays as its fields. A ; also closes a short form or a
         # headless group, and parts the segments of a body.
         separator:
@@ -850,7 +850,7 @@ Fields:
                     off\flags := Fields\flag\inactive
                 below\expect_field := 0
                 return: 0
-            # .(E) is a field of its own, a Frame headed by . whose body is E; it attaches to nothing (grammar 5.6)
+            # .(E) is a field of its own, a Frame headed by . whose body is E; it attaches to nothing (html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier")
             if: child\kind = Fields\kind\depth
                 if: Parser\document_body_head_inner\frame(document below\body document\stream\modifier child\body) != 0
                     return: Parser\document_to_int\out_of_memory(document)
@@ -956,7 +956,7 @@ Fields:
         @P0Document: document
         @P0Body: body
         return: int
-        # the % of a disabled Frame goes into the first word of its head, or into its first part where none is a word
+        # the # of a disabled Frame goes into the first word of its head, or into its first part where none is a word
         disable_head:
             size_t: i 0U
             while: i < body\count && Fields\document_field_to_int\word(document, body\fields + i) = 0
@@ -1031,7 +1031,7 @@ Fields:
         @P0Document: document
         @P0Body: body
         return: @P0Body
-        # The body with the segments a ; parts grouped as Structures (grammar 2.3); a blank line bounds the segments. The
+        # The body with the segments a ; parts grouped as Structures (html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions"); a blank line bounds the segments. The
         # body itself where no ; parts any two of its fields.
         segmented:
             int: parted 0
@@ -1117,7 +1117,7 @@ Fields:
         size_t: stop
         @P0Body: made
         return: int
-        # the fields [first, stop) into made, each segment between its ; a Structure; a comment, mark or % block before
+        # the fields [first, stop) into made, each segment between its ; a Structure; a comment, mark or #-disabled block before
         # the first field of a segment or after its last stays outside it
         grouped:
             int: parted 0

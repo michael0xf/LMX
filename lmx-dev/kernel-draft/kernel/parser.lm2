@@ -95,7 +95,7 @@ Parser:
         @P0Document: document
         size_t: position
         return: int
-        # whether the # at position of the source opens a comment (grammar 2.7); in a Mix mark its } ends the document
+        # whether the # at position of the source opens a comment (html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source"); in a Mix mark its } ends the document
         comment_at:
             @char: source document\source
             if: Scan\text_end_index_start_to_int\comment_at(source document\source_length position) != 0
@@ -108,7 +108,7 @@ Parser:
         @size_t: out_start
         @size_t: out_stop
         return: int
-        # the content of a string word whose marks are read (grammar 2.8.3): of "...", L"...", a series of quotes or a
+        # the content of a string word whose marks are read (html/LMX_grammar.en.md#mix-overlay, "2.8.3 Marks inside strings"): of "...", L"...", a series of quotes or a
         # block text; 0 where the word is no string
         string_content:
             if: count < 2U
@@ -149,7 +149,7 @@ Parser:
         size_t: stop
         @P0Body: body
         return: int
-        # The marks of the string atom slice[start, stop), just added to body, are read next (grammar 2.8.3): the { of its
+        # The marks of the string atom slice[start, stop), just added to body, are read next (html/LMX_grammar.en.md#mix-overlay, "2.8.3 Marks inside strings"): the { of its
         # content that find no } are text and are kept first, and each other one starts a mark. 0, or 1 without memory.
         quote_marks:
             size_t: from 0U
@@ -506,7 +506,7 @@ Parser:
         @P0Document: document
         @lmx: head
         return: @lmx
-        # The name a # gives the Structure it disables: #name, or # where it has none (grammar 2.7). The translator
+        # The name a # gives the Structure it disables: #name, or # where it has none (html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source"). The translator
         # ignores a Structure so named.
         disabled:
             if: head = 0
@@ -739,7 +739,7 @@ Parser:
             if: document\stream\under = 0
                 return: status
             return: ascend()
-        # a failure inside a mark of a string gives that mark no tree and no diagnostic (grammar 2.8.3): the stream that
+        # a failure inside a mark of a string gives that mark no tree and no diagnostic (html/LMX_grammar.en.md#mix-overlay, "2.8.3 Marks inside strings"): the stream that
         # holds the string goes on
         forgive:
             @P0Stream: reading document\stream
@@ -1040,7 +1040,7 @@ Parser:
                 return: out_of_memory()
             return: 0
         # no line follows the waiting delimiter at a level, the waiting comments and marks go by their own lines, and
-        # every level closes to the root; at the end of a stream a mark stays in the block of the last line (grammar 2.8)
+        # every level closes to the root; at the end of a stream a mark stays in the block of the last line (html/LMX_grammar.en.md#mix, "2.8 Mix markup")
         boundary:
             if: Parser\document_next_level_to_int\resolve_pending_delimiter(document, (cast: (size_t) -1)) != 0
                 return: 1
@@ -1213,7 +1213,7 @@ Parser:
             if: stream\under = 0 && stream\line = 1U && stop - p >= 3U && (cast: (uchar) source[p]) = 239U && (cast: (uchar) source[p + 1U]) = 187U && (cast: (uchar) source[p + 2U]) = 191U
                 p := p + 3U
             # the rest of the line a group or a mark opens on is not indented: spaces after its ( [ or { are no
-            # indentation (grammar 2.8.1: levels inside braces begin at zero)
+            # indentation (html/LMX_grammar.en.md#mix, "2.8.1 Local source and attachment": levels inside braces begin at zero)
             int: opening stream\under != 0 && line_start = stream\start
             if: opening != 0
                 while: p < stop && Text\value\is_horizontal_space(source[p]) != 0
@@ -1525,7 +1525,7 @@ Parser:
         size_t: level
         return: @P0Body
         # the body the fields of a later line at level join: a Frame with a tail on its line takes them as one Structure
-        # (the down and up transition keeps a field boundary, grammar 10)
+        # (the down and up transition keeps a field boundary, html/LMX_grammar.en.md#frames, "2.1 Compact, short and vertical forms")
         items_body:
             @P0Level: entry document\stream\levels + level
             if: entry\tail = 0

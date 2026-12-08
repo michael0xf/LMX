@@ -1,6 +1,6 @@
 include: "<string.h>"
 
-# The canonical text of the fields of a Structure (grammar 2; design stage-2-parser, PORT, the printer), which
+# The canonical text of the fields of a Structure (html/LMX_grammar.en.md#source-forms, "2. Writing structures"; design stage-2-parser, PORT, the printer), which
 # sys\fromLmx reads into an equal Structure. A field stands on a line of its own, but an operator keeps its neighbours
 # on its line and a Mix mark the field before it. A Frame that ends its line is a short form, with a block where its
 # body holds Frames, records or comments; elsewhere it is a call. Groups, squares, marks and what a # disables are written

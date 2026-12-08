@@ -2,7 +2,7 @@ include: "<stddef.h>"
 include: "<stdint.h>"
 
 # The literals of a source as records of the graph: a number {decimal T}, {hex T} or {octal T} with T by its suffix and
-# magnitude, a character constant {quoted char} or {quoted wchar_t}, and the Array of a string (grammar 5-8; kernel 2.0,
+# magnitude, a character constant {quoted char} or {quoted wchar_t}, and the Array of a string (html/LMX_grammar.en.md#numbers, "1.3 Numbers"; html/LMX_grammar.en.md#c-strings, "1.4 Text and character values"; kernel 2.0,
 # kind 2: the type of a number in an expression tells how it is written). 0 where the word is no such literal.
 Literal:
     arena_text_count:

@@ -209,8 +209,11 @@ class SourceHeads(unittest.TestCase):
                 self.assertEqual([shape(item) for item in _items(lex(source))], fields)
         block = parse_source('Block:\n    1;\n    2\n')[0]
         self.assertEqual(lines(block.children), ['Group[1]', 'Group[2]'])
-        with self.assertRaisesRegex(BootstrapError, 'a segment over several lines'):
-            parse_source('Block:\n    1;\n    2\n    3\n')
+        # a blank line closes the division; the former P0 reads b as one atom after it
+        self.assertEqual(lines(parse_source('a;\n\nb\n')), ['Group[a]', 'b'])
+        for source in ('Block:\n    1;\n    2\n    3\n', 'a;\n# note\nb\nc\n'):
+            with self.subTest(source=source), self.assertRaisesRegex(BootstrapError, 'a segment over several lines'):
+                parse_source(source)
         with self.assertRaisesRegex(BootstrapError, 'skipped source fields'):
             parse_source('x: a;;b\n')
 

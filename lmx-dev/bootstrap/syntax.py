@@ -577,19 +577,21 @@ def _canonical_statements(statements: list[Statement]) -> list[Statement]:
     """One statement for each field of the written lines: spellings leave no record (grammar 2.3, 7.2.1).
 
     A line of several segments gives one statement each, and the block belongs to the form the last one opens.  A `;`
-    that closes no short form divides the whole body; the bootstrap then takes one segment a line.  The spellings of a
-    declaration become TYPE: name value.
+    that closes no short form divides the lines of its body up to a blank one; the bootstrap then takes one segment a
+    line.  The spellings of a declaration become TYPE: name value.
     """
-    divided = any(divides(statement.tokens) for statement in statements)
+    divided = {statement.block for statement in statements if divides(statement.tokens)}
     result: list[Statement] = []
     for position, statement in enumerate(statements):
         statement.children = _canonical_statements(statement.children)
-        if divided and position + 1 < len(statements) and statement.tokens[-1].text != ";":
+        here = statement.block in divided
+        following = statements[position + 1:position + 2]
+        if here and following and following[0].block == statement.block and statement.tokens[-1].text != ";":
             raise BootstrapError("a segment over several lines is outside the bootstrap subset", statement.tokens[0])
-        parts = region_segments(statement.tokens, divided, line=True)
+        parts = region_segments(statement.tokens, here, line=True)
         if any(not part for part, _ in parts):
             raise BootstrapError("skipped source fields are outside the bootstrap subset", statement.tokens[0])
-        if statement.children and (divided or len(parts) > 1 and head_colon(parts[-1][0]) is None):
+        if statement.children and (here or len(parts) > 1 and head_colon(parts[-1][0]) is None):
             raise BootstrapError("a block under this line is outside the bootstrap subset", statement.tokens[0])
         if len(parts) == 1:
             statement.tokens, statement.grouped = parts[0]

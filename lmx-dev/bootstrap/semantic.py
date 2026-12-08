@@ -32,8 +32,8 @@ from typing import Callable
 from arrays import extent_count, string_length
 from ctables import C_CONSTANTS, CHAR, FOREIGN_MEMBERS, INT, SIZE, VOID
 from layout import Undecided, literal_size, member_offset, size_align
-from model import (Field, Program, Scope, Type, c_member_base, match_actuals, method_parameters, pointer_signature,
-                   unqualified)
+from model import (Field, Program, Scope, Type, c_member_base, match_actuals, method_parameters, pointer_depth_message,
+                   pointer_signature, unqualified)
 from numeric import (NumericABI, StaticError, arithmetic_type, literal_type, static_binary, static_convert,
                      static_unary)
 from syntax import (ASSIGNMENT_OPERATORS, BootstrapError, Expr, Token, bare, destination_root, expr_path,
@@ -869,4 +869,4 @@ class Constants:
         return UNKNOWN
 
     def admits(self, expected, result):
-        return None
+        return pointer_depth_message(expected, result.type)

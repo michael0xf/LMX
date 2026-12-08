@@ -15,7 +15,7 @@ import time
 from compiler import ensure_typed
 from ctables import SIZE, STRUCTURE_REFERENCE
 from model import (Field, Program, Scope, Signature, Type, c_member_base, member_owner, method_parameters,
-                   parse_type, resolve, string_pointer_record)
+                   parse_type, pointer_depth_message, resolve, string_pointer_record)
 from semantic import ASSIGNMENTS, LOGICAL
 from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination, literal_value
 
@@ -1053,6 +1053,9 @@ class _Analysis:
                          else self.expression(expression, replace(caller, receivers=places), state))
                 if parameter is None:
                     continue
+                message = pointer_depth_message(parameter.type, value.type)
+                if message:
+                    raise BootstrapError(message, expression.token)
                 self._touch_owner(parameter.scope, state)
                 self.write(Place("data", parameter, state.active[parameter.scope]), value, state, expression)
             context = self.context(target, state)

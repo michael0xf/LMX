@@ -85,6 +85,7 @@ FIXTURE_EXPECTATIONS = {
     "array_literal_record": {"total": 2},
     "string_pointer_record": {"total": 98},
     "string_pointer_write": {"total": 120},
+    "pointer_depth_formal": {"total": 9},
     "named_current_then_positional": {"value": 12},
     "helper_tree_active_owner": {"value": 7},
 }
@@ -193,6 +194,17 @@ class BootstrapTests(unittest.TestCase):
 
     def test_a_type_size_and_the_same_code_expression_have_one_value(self):
         self.native([FIXTURES / "static_size_code.lm2"], {"from_size": 1, "from_code": 1, "from_type": 1})
+
+    def test_pointer_depth_refusal_names_both_depths(self):
+        # semantics 11.4 (html/LMX_semantics.en.md:1710): another pointer holding the desired address is supplied by its
+        # value; adding `@` to it takes the address of its own cell. 12.1.6 (:1651): `@link` is not a pointer to a pointer.
+        # The author, 8 December (reading A): `@here\left` is `@@Node`, the address of the field's cell, as `&here->left` in C.
+        # So a `@@Node` actual is refused for a `@Node` formal at the call site, before the place chain of the recursion grows.
+        for stem in ("pointer_depth_recursive_actual", "pointer_depth_outside_actual"):
+            with self.subTest(stem):
+                rejected = self.translate([FIXTURES / f"{stem}.lm2"], self.work / f"{stem}.c")
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn("cannot supply @@Node to @Node", rejected.stderr)
 
     def assert_rejected(self, source):
         output = self.work / "rejected.c"
@@ -704,7 +716,7 @@ for _name in ("uninitialized_graph_write", "uninitialized_read", "wrong_actual_t
               "helper_tree_uninitialized", "helper_tree_known_alias", "helper_tree_free_lexical",
               "fixed_string_extent_mismatch", "unknown_array_coordinates", "named_noncurrent_then_positional",
               "data_forward_atom", "compact_pointer_declaration", "recursive_flags_uninitialized",
-              "array_mixed_tree"):
+              "array_mixed_tree", "pointer_depth_recursive_actual", "pointer_depth_outside_actual"):
     setattr(BootstrapTests, f"test_reject_{_name}", rejected_fixture_test(_name))
 for _name, _source in UNSUPPORTED_SOURCES.items():
     setattr(BootstrapTests, f"test_reject_unsupported_{_name}", unsupported_test(_name, _source))

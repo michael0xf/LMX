@@ -12,8 +12,8 @@ import json
 import re
 
 from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
-                   member_owner, method_parameters, parse_type, pointer_signature, resolve, string_pointer_record,
-                   unqualified)
+                   member_owner, method_parameters, parse_type, pointer_depth, pointer_signature, record_pointee,
+                   record_through, resolve, string_pointer_record, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
 from runtime import PRELUDE
 from numeric import NumericABI, guard_c, literal_exact
@@ -577,9 +577,10 @@ class Backend:
                         or isinstance(expected.target, Type) and expected.target.kind == "void"
                         or isinstance(got.target, Type) and got.target.kind == "void"
                         or expected.target == got.target
-                        or record_scope(expected) is not None and record_scope(expected) is record_scope(got)):
+                        or record_through(expected) is not None and record_through(expected) is record_through(got)
+                        and pointer_depth(expected) == pointer_depth(got)):
                     return
-            if got.kind == "record" and record_scope(expected) is record_scope(got):
+            if got.kind == "record" and record_pointee(expected) is not None and record_pointee(expected) is record_scope(got):
                 return
             if got.kind == "scalar" and got.name not in ("float", "double", "ldouble"):
                 # Native L2 numeric addresses have the ordinary address interpretation.

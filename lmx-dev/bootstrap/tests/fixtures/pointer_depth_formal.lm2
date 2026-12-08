@@ -1,0 +1,18 @@
+probe:
+    Node:
+        @Node: left 0
+        @Node: right 0
+    tree:
+        item:
+            @@Node: item
+            return: int
+            depth:
+                return: 9
+    ---
+    Node: n1
+    Node: n2
+    Seen:
+        int: total 0
+    run:
+        n1\left := @n2
+        Seen\total := tree\item\depth(@n1\left)

@@ -32,6 +32,43 @@ def unqualified(type_: Type | None) -> Type | None:
     return replace(type_, const=False) if type_ is not None and type_.const else type_
 
 
+def record_pointee(typ: Type | None) -> Scope | None:
+    """The Structure that a pointer TYPE points at directly. A deeper pointer (@@Node) points at a pointer and has none."""
+    if typ is not None and typ.kind == "pointer" and isinstance(typ.target, Type) and typ.target.kind == "record":
+        return typ.target.target
+    return None
+
+
+def record_through(typ: Type | None) -> Scope | None:
+    """The Structure at the end of any pointer levels, or None: `@Node` and `@@Node` both reach `Node`."""
+    while typ is not None and typ.kind == "pointer" and isinstance(typ.target, Type):
+        typ = typ.target
+    if typ is not None and typ.kind == "record":
+        return typ.target
+    return None
+
+
+def pointer_depth(typ: Type) -> int:
+    """The number of pointer levels of a TYPE: part of the TYPE (semantics 11.4 and 12.1.6)."""
+    depth = 0
+    while typ.kind == "pointer" and isinstance(typ.target, Type):
+        depth += 1
+        typ = typ.target
+    return depth
+
+
+def pointer_depth_message(expected: Type, got: Type | None) -> str | None:
+    r"""Why a pointer to a record at another depth is not the expected pointer. `@here\left` is the address of the field's
+    own cell, a @@Node (semantics 11.4; the author, 8 December), so it is not supplied to a @Node formal, and conversely.
+    None when the depths agree or the two pointers do not reach the same Structure."""
+    if got is None or expected.kind != "pointer" or got.kind != "pointer":
+        return None
+    wanted = record_through(expected)
+    if wanted is None or record_through(got) is not wanted or pointer_depth(expected) == pointer_depth(got):
+        return None
+    return f"cannot supply {'@' * pointer_depth(got)}{wanted.name} to {'@' * pointer_depth(expected)}{wanted.name}"
+
+
 @dataclass(eq=False)
 class Scope:
     name: str

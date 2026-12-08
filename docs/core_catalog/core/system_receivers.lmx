@@ -237,7 +237,7 @@ SystemReceivers:
         []char: target "copy"
         []char: signature "copy(source)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2609
+        int: sourceLine 2608
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -247,7 +247,7 @@ SystemReceivers:
         []char: target "merge"
         []char: signature "merge(first second ...)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2609
+        int: sourceLine 2608
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -257,7 +257,7 @@ SystemReceivers:
         []char: target "import"
         []char: signature "import(source ...)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2735
+        int: sourceLine 2734
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -267,7 +267,7 @@ SystemReceivers:
         []char: target "call"
         []char: signature "call(code) / call(args code)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 1189
+        int: sourceLine 1285
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -287,7 +287,7 @@ SystemReceivers:
         []char: target "post"
         []char: signature "post(exchangeDescription)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2908
+        int: sourceLine 2837
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -297,7 +297,7 @@ SystemReceivers:
         []char: target "send"
         []char: signature "send(public transport form)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2908
+        int: sourceLine 2837
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -307,7 +307,7 @@ SystemReceivers:
         []char: target "receive"
         []char: signature "receive(public transport form)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2908
+        int: sourceLine 2837
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0

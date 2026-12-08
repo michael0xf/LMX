@@ -346,7 +346,7 @@
             "FxSeqRead\\read",
             "FxSeqStore\\write"
           ],
-          "source_sha256": "eaefe6011fc9e68e5a01ca85498e7e2ac4822d66c52ac4d78db34a0433640ef2",
+          "source_sha256": "6865d0c0ecae950ee09cb3ab5a251fc2490542975599b6c05b4bc67ec8b2a31a",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 485,
@@ -767,7 +767,7 @@
           "low_level_operations": [
             "FxSeqPush\\append"
           ],
-          "source_sha256": "67f5bd39b1255094995f18a4845c80c28fe8c0f9954122f930ab1057c7e16a13",
+          "source_sha256": "9cad11e51f982b290b38420a8400190d321902d149d87bd08a8f9c12bdc9c3ca",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 245,
@@ -786,7 +786,7 @@
             "compress"
           ],
           "low_level_operations": [],
-          "source_sha256": "def0d8f944366473b3bc8b59987f212728216687776d12c554c6241065fcc2c0",
+          "source_sha256": "e713f3e34c243bcdb35a014a00c33f2f94e17a66ce9deb5ee534986e7def4b0a",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 112,
@@ -931,7 +931,7 @@
             "record"
           ],
           "low_level_operations": [],
-          "source_sha256": "1329661215e0dccfe8fc952bbf6a3a7c87b0ca04e375af7da14dafa3856b0478",
+          "source_sha256": "de56151bc107168afccfb8b1f2de67f0e0d8323a7fced1cc15311160ab19afd0",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 230,
@@ -1062,7 +1062,7 @@
           "low_level_operations": [
             "FxSeqPush\\append"
           ],
-          "source_sha256": "f9d2ee7d900e3b5b6dcff2383cddbb1e37d84046c6e013dd4b341d9a7af5ec14",
+          "source_sha256": "7ac09d23308f92869b759ae86f409ae9cb1e3c4b9cc54be1765957ab53d51ee6",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 227,
@@ -1082,7 +1082,7 @@
             "record"
           ],
           "low_level_operations": [],
-          "source_sha256": "c45fa349abb1ca40a4534ebb5900751b890e5a7d8f99e4b7522e7f1c9729600b",
+          "source_sha256": "1ea9248d1f0810d29ae216fe7efc62c71ede20bd43b41974bd49f633f7b9c2e0",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 211,
@@ -1244,7 +1244,7 @@
             "zip"
           ],
           "low_level_operations": [],
-          "source_sha256": "608d3ef6c4f63e16ba1b8fbe24f09fb5fd9b884139586e4a0eb9a71eefcae1c4",
+          "source_sha256": "4b8b22607f519f17f697840a16618e56839b68f44b99a03c83963a1cc98b4d7a",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 237,
@@ -1392,7 +1392,7 @@
           "low_level_operations": [
             "sys\\resize"
           ],
-          "source_sha256": "7a9e610243c1c79890fd8f8aeefa6c41e20c230b943550c623cdf076e5554953",
+          "source_sha256": "315d786d281e6a3a82be28f557ebaec997f553d7c6d4903b69f62787ea248adb",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 306,
@@ -1409,7 +1409,7 @@
           "runtime_execution": "NOT_RUN",
           "core_functions": [],
           "low_level_operations": [],
-          "source_sha256": "0a4e90c6ac2562d8c2850d549cc184bfb12b5c19b0efe979ebe3d759a847a13a",
+          "source_sha256": "4a2fc08e5d21ecc2f5482110e9d52b74bc45c2ee90a62b6654d40f6c50288fe4",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 228,
@@ -1556,7 +1556,7 @@
           "core_families": {
             "bind": "Array"
           },
-          "source_sha256": "ebb785c544fe656a23d4601fe661375f92d0116afa16b25b067e1b8fc66b4e24",
+          "source_sha256": "5d93cedf1f7ba6c8651bf01937b137a0fbb72d823c0d699e95e1d574c98f5332",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 299,
@@ -1578,7 +1578,7 @@
           "core_families": {
             "bind": "Array"
           },
-          "source_sha256": "3ab67164a38f467daecf643543ba6655d1fdd81b471ecb53f49be91cb0f69d7b",
+          "source_sha256": "493a7fc95ec2154a7f4cb4b91d709d0966cee416b85995664b0257025578a58b",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 282,
@@ -1710,7 +1710,7 @@
           "low_level_operations": [
             "FxSeqPush\\append"
           ],
-          "source_sha256": "e4051f0aa28da01cd1a0019756c4aefc92b1806cb5da218f4b6b6934d48f0137",
+          "source_sha256": "c202cf66475478f3829e2306bafcb40b60ebfb5c50cdaaad1d4bf983a4aaf8e8",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 414,
@@ -1729,7 +1729,7 @@
             "groupBy"
           ],
           "low_level_operations": [],
-          "source_sha256": "5ae9be9a770201a6d8b39220b99c1c58713a54cc200f9a2130f1889ea476737c",
+          "source_sha256": "8a92647c886ce27af2c2d23f6569fd58f1f76e04a013526d43160c7ac3b22bb7",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 161,
@@ -1892,7 +1892,7 @@
             "any"
           ],
           "low_level_operations": [],
-          "source_sha256": "81e43d50be20b084c4507b91bb9adf1bb41ecde647dc8b383aa2eb6e1349c81a",
+          "source_sha256": "a9cebedb9556d4bfbc8b2f8d66dc8e55d8cd876168748a11cd6daa403cce3846",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 273,
@@ -2052,7 +2052,7 @@
             "all"
           ],
           "low_level_operations": [],
-          "source_sha256": "34c9fb66e25472c897016b2c4c168874bbffb9fdb6e8b7f21127fc6d9f029a82",
+          "source_sha256": "66282edb18c03c9477d750665d7ac57fc309b6e028f6339a141f1013d5e7f2ec",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 359,
@@ -2499,7 +2499,7 @@
             "FxSeqSize\\sum",
             "sys\\resize"
           ],
-          "source_sha256": "5ff08b51903a3aa253f5526e1970356e5c464a249da510be2a4a70f0bbeae568",
+          "source_sha256": "8259d6058e2a0627bf15b991ac1729fe9a7587a1476b7884b890bb88ad605427",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 740,
@@ -2518,7 +2518,7 @@
             "append"
           ],
           "low_level_operations": [],
-          "source_sha256": "7f523c38d4e85394833a011f3547459f5cb890676c7f3bc66db7fa45f9b96c66",
+          "source_sha256": "869dbd1652f39e871c73e93c7f775ca3c3e18151d9be765551a301d31b9c56f9",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 192,
@@ -2835,7 +2835,7 @@
             "FxSeqRead\\read",
             "sys\\resize"
           ],
-          "source_sha256": "ef0b7a130b553659a436817007a0dd81f450bbb95d0b040e949c2f53808bdcfc",
+          "source_sha256": "82b38ca4d4fd2096e0d3ac5eb13893a35d1ee3617a8f03317a3f6ede689592ed",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 522,
@@ -2854,7 +2854,7 @@
             "transpose"
           ],
           "low_level_operations": [],
-          "source_sha256": "979d92a3adb79dfd8c40e308544f5fcb6f661d915008cbd2923540b586d0e3f0",
+          "source_sha256": "017314b22421b6d368fd77cc00f67271dd44a5d386598457e7c3cc843404e820",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 321,
@@ -3053,7 +3053,7 @@
             "FxSeqRead\\read",
             "FxSeqStore\\write"
           ],
-          "source_sha256": "6e2fe7894c34c1ee14be87fd8683ca03cfaebbe8054f81daf01a196e24ef78fe",
+          "source_sha256": "691c4e5c907f10d8b620dc2863c0062d039b9799baaef426df0c6f5eee42ad29",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 568,
@@ -3072,7 +3072,7 @@
             "sort"
           ],
           "low_level_operations": [],
-          "source_sha256": "c2ae57d6a4841b483d902a89e5b03a37c006d3414ff4a7411c633458e94a648e",
+          "source_sha256": "702a3c2b639869d6b2b615fe5538624a4de8786dfd7f1db72b2bf00bfd96773a",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 292,
@@ -3244,7 +3244,7 @@
           "low_level_operations": [
             "FxSeqPush\\append"
           ],
-          "source_sha256": "e137a5ef72039708e4d91057da2799f0b361ff6bd4a5b7a93bfcb8d322199963",
+          "source_sha256": "24a61a97f36dad41d77cb003fb779ba5dd3ff4962c9bb965095d63b8a7a25bbd",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 867,
@@ -3385,7 +3385,7 @@
           "low_level_operations": [
             "FxSeqPush\\append"
           ],
-          "source_sha256": "edc0f168966e03ea9220a9d87383468b9d1f2dd103a3ee8b640ae7ac35281afc",
+          "source_sha256": "305a480b6d706c21afb4589859a8bf93c11ec3d715001b1d55d0827db39e3f86",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 317,
@@ -3404,7 +3404,7 @@
             "compress"
           ],
           "low_level_operations": [],
-          "source_sha256": "3d58b335097ec3d83f26b7c5b5b1496d701c777ba958ef7997c2b6c5ebab4d41",
+          "source_sha256": "6620d9d99aa3b07c0cf2552a01b9cf9b517d07890cbb670a5d61b7ef3ab72c7e",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 156,
@@ -3552,7 +3552,7 @@
             "FxSeqStore\\write",
             "sys\\resize"
           ],
-          "source_sha256": "f864b72414cf633df11420d2e964315d069462c379746fe624c0e51af9718cec",
+          "source_sha256": "2a56a388e91d74d2961bc053dbcbf95f21d7f0b632a7500e4de6e10d54b0f5fd",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 730,
@@ -3766,7 +3766,7 @@
           "core_families": {
             "bind": "Array"
           },
-          "source_sha256": "90f80826f840a22464caaf2c9fac3045d89e23efcfb07edc9b58350b8d843e20",
+          "source_sha256": "735261c32b31b8fd3009c1f07438426a8f4b7638e69e7d5e36b5a20822a3876e",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 263,
@@ -3789,7 +3789,7 @@
           "core_families": {
             "bind": "Array"
           },
-          "source_sha256": "6eff57f6307cafa045eb311828cc4ae87dd3d5d5cffe40b6e74c861f6cc65ce6",
+          "source_sha256": "bbf403458d11eb68d4658a088e16a0cefddc3270fb83b269ae12bfbca66394b6",
           "parser_execution": "NOT_RUN",
           "metrics": {
             "characters": 404,
@@ -3976,7 +3976,7 @@
             "sha256": "be98e04b04eb1f1cac7c9fa02c2abace5aed3f8435061ef94048cd7d3a55a778"
           },
           "parser_execution": "NOT_RUN",
-          "source_sha256": "fb8829bf9dcd7b34e7ebb34bcd5f5ef2b363d370f97aee7dd25dc05d4cc54958"
+          "source_sha256": "be98e04b04eb1f1cac7c9fa02c2abace5aed3f8435061ef94048cd7d3a55a778"
         },
         "functional": {
           "code": "Example:\n    @: xs\n    @: gain\n    @: bias\n    @: limit\n    return: @\n    run:\n        throws: copy(@fuse\\throws) copy(@`*`\\throws) copy(@`+`\\throws) copy(@`>=`\\throws) copy(@compress\\throws)\n        @: calibrated fuse(gain * xs + bias)\n        return: compress(calibrated, calibrated >= limit)\n",
@@ -3991,7 +3991,7 @@
             "sha256": "8e6a627df46320b7fa857e39fc3f096de70e34df1d3b7e0c4e7f17dc244a7b04"
           },
           "parser_execution": "NOT_RUN",
-          "source_sha256": "4f3b860b4d3e790e02b388fd0d551b7fc7eb0875cf759678c4e447ed06c89d3f"
+          "source_sha256": "8e6a627df46320b7fa857e39fc3f096de70e34df1d3b7e0c4e7f17dc244a7b04"
         }
       },
       "lmx_comparison_variants": [
@@ -4138,7 +4138,7 @@
             "sha256": "e70eecd7d28e31ddf5d9957792e6cdb9d6d216578272d4ee970121a567ee8605"
           },
           "parser_execution": "NOT_RUN",
-          "source_sha256": "e7261f2c10224595282e956b1099050599d45b983375c77f1f702694368f1bf0"
+          "source_sha256": "e70eecd7d28e31ddf5d9957792e6cdb9d6d216578272d4ee970121a567ee8605"
         },
         "functional": {
           "code": "Example:\n    @: values\n    int: count\n    int: newestFirst\n    return: @\n    run:\n        throws: copy(@slice\\throws) ReceiverIndex\n        if: count < 0\n            throw: ReceiverIndex()\n        @: window count = 0 ? values[:0] : values[-count:]\n        return: newestFirst ? window[::-1] : window\n",
@@ -4336,7 +4336,7 @@
             "sha256": "0dfa97f986d32e0f40f439531ee58876b6a17e5844c24f7692dc9491546e9134"
           },
           "parser_execution": "NOT_RUN",
-          "source_sha256": "95b6c9bb2e224c9f6336f79efa55cda12fa1fef5bf1e25ecb5d9621f322f5194"
+          "source_sha256": "0dfa97f986d32e0f40f439531ee58876b6a17e5844c24f7692dc9491546e9134"
         },
         "functional": {
           "code": "Example:\n    @: values\n    @: next\n    return: @\n    run:\n        throws: copy(@slice\\throws) copy(@`.:`\\throws) copy(@`:=`\\throws) copy(@`=`\\throws)\n        @: before values[:]\n        values[1:] .: values[:-1]\n        if: length(values) > 0\n            values[0] := next\n        return: values = before\n",

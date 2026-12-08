@@ -83,10 +83,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 3809,
-          "characters_without_whitespace": 2425,
+          "characters_with_whitespace": 3797,
+          "characters_without_whitespace": 2413,
           "nonblank_lines": 122,
-          "utf8_bytes": 3809
+          "utf8_bytes": 3797
         },
         "Common Lisp": {
           "characters_with_whitespace": 1912,
@@ -186,10 +186,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 2221,
-          "characters_without_whitespace": 1409,
+          "characters_with_whitespace": 2218,
+          "characters_without_whitespace": 1406,
           "nonblank_lines": 82,
-          "utf8_bytes": 2221
+          "utf8_bytes": 2218
         },
         "Common Lisp": {
           "characters_with_whitespace": 843,
@@ -266,10 +266,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 3122,
-          "characters_without_whitespace": 1621,
+          "characters_with_whitespace": 3104,
+          "characters_without_whitespace": 1603,
           "nonblank_lines": 89,
-          "utf8_bytes": 3122
+          "utf8_bytes": 3104
         },
         "Common Lisp": {
           "characters_with_whitespace": 1845,
@@ -330,10 +330,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 2611,
-          "characters_without_whitespace": 1720,
+          "characters_with_whitespace": 2598,
+          "characters_without_whitespace": 1707,
           "nonblank_lines": 61,
-          "utf8_bytes": 2611
+          "utf8_bytes": 2598
         },
         "Common Lisp": {
           "characters_with_whitespace": 1732,
@@ -429,10 +429,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 682,
-          "characters_without_whitespace": 500,
+          "characters_with_whitespace": 679,
+          "characters_without_whitespace": 497,
           "nonblank_lines": 18,
-          "utf8_bytes": 682
+          "utf8_bytes": 679
         },
         "Common Lisp": {
           "characters_with_whitespace": 573,
@@ -547,10 +547,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 1617,
-          "characters_without_whitespace": 1134,
+          "characters_with_whitespace": 1613,
+          "characters_without_whitespace": 1130,
           "nonblank_lines": 48,
-          "utf8_bytes": 1617
+          "utf8_bytes": 1613
         },
         "Common Lisp": {
           "characters_with_whitespace": 680,

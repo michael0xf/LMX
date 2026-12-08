@@ -7153,7 +7153,7 @@
     {
       "path": "patterns/examples/SBCL_comparison/implementation_data.json",
       "bytes": 52408,
-      "sha256": "6f9972b1171f435576305c1e0d33522c7f220c1ba0c34749032ce02882e7b9df"
+      "sha256": "0019549fe37ff4278a7d7142b02cfb30dfca8a355a79e08a4731ec5ba4bbeeec"
     },
     {
       "path": "patterns/examples/SBCL_comparison/library_comparisons/README.md",
@@ -7983,7 +7983,7 @@
     {
       "path": "patterns/examples/haskell_comparision/comparison_index.json",
       "bytes": 159577,
-      "sha256": "f47bdcfa49807c550a51a2ad80c5183f76c245a884cba06255b41e126f85748b"
+      "sha256": "0c0030952ece084ee4a80e3174bd0d13635be4f529eaed873e8ac35e885680c1"
     },
     {
       "path": "patterns/examples/haskell_comparision/library_comparisons/graphCopy.md",
@@ -8468,7 +8468,7 @@
     {
       "path": "patterns/examples/julia_comparison/examples.json",
       "bytes": 240091,
-      "sha256": "d28be23c73a815c4143e7503f8740db79d4d0ad562ac55c704c07e4b03267df6"
+      "sha256": "cb7b9a5e039c6b3fea2c72e42e4aa9d7192476ecd73c930082b592eddc62143a"
     },
     {
       "path": "patterns/examples/julia_comparison/library_comparisons/JI01.lmx",
@@ -10048,7 +10048,7 @@
     {
       "path": "patterns/examples/variants.json",
       "bytes": 168760,
-      "sha256": "001f360e22a463ff16e6f7beb512b0201f49125702255cc2bf6824c39959c7a5"
+      "sha256": "f855343235045a3da5e6ef3d5cf1828ffad61760072a6e21309847cba06a3075"
     },
     {
       "path": "patterns/lmx_beauty.en.md",

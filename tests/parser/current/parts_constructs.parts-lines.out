@@ -1,4 +1,4 @@
-structure fields=7
+structure fields=9
   frame head="top" body=structure fields=4
     frame head="call" body=structure fields=1
       frame head="f" body=structure fields=2
@@ -23,8 +23,8 @@ alpha {m: 1} beta
           atom "1"
       MIX at 25 structure fields=1
         atom "z"
-    Tail cutter trailer spelling="end" fields=1
-      atom "doc"
+  frame head="end" body=structure fields=1
+    atom "doc"
   frame head="a" body=structure fields=1
     atom "1"
   frame head="b" body=structure fields=1
@@ -33,7 +33,16 @@ alpha {m: 1} beta
         atom "d"
   frame head="after" body=structure fields=1
     atom "2"
-  Inactive disabled "x: f(a, [b])"
+  atom "%"
+  frame head="x" body=structure fields=2
+    frame head="f" body=structure fields=2
+      atom "a"
+      Square structure fields=1
+        atom "b"
+    structure fields=2
+      atom "%"
+      frame head="y" body=structure fields=1
+        atom "1"
   frame head="z" body=structure fields=1
     atom "1"
 PARTS parts 25 need-more 25 readings 1 equal 1 moves 6

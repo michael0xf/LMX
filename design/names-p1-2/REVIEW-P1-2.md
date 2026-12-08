@@ -53,8 +53,7 @@ referent, and an assignment to the argument changes only the activation's own pl
 two witnesses the ten rows do not give: "not retagged" and "not copied" (section 3, rows D and E). Today's code
 does not deliver the value itself to the admission, see O4.
 
-**Q3 (scope). Yes.** Formals of ordinary functions; the result position typed as an array stays with the square
-subparser. A named actual goes through the same `lmx_graph_admit_value` (`lmx_graph_run.lm2:7234`, `:7396`), so
+**Q3 (scope). Yes.** Formals of ordinary functions; the result position typed as an array stays with the square brackets, which the general parser reads and the builder resolves (the subparser was abolished on 8 Dec). A named actual goes through the same `lmx_graph_admit_value` (`lmx_graph_run.lm2:7234`, `:7396`), so
 it is inside the slice at no cost: pin one row. The norm writes a named actual as `len_int(a := Sizes\sizes)`;
 the design's `len_int(a: Sizes\sizes)` is a call of `a` (`READ.ME:978`). The boundaries to record are in
 section 4.

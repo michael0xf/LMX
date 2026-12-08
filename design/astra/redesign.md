@@ -180,7 +180,7 @@ Emitter организуется так же: внешний DATA удержив
 | I09 | Graph edit, compile и endturn — отдельные явные действия | Автоинвалидизация native, скрытые снимки программы, автоматический compile по счётчику вызовов |
 | I10 | R0 — обычный корень L3 Thread с машинным входом и локальным указателем на чистый граф, без искусственного DATA | Особая корневая семантика, глобальный graph anchor, превращение runtime-родителя Thread в лексического родителя |
 | I11 | Си-объявления и fingerprint порождаются из новых LMX-источников/фактов | Ручная вторая реализация ядра на C/L1, старые headers/RT0 внутри нового продукта |
-| I12 | Один P0 с квадратным подпарсером, один semantic grouper и общее чтение TYPE | Отдельный parser/TYPE-reader для нового consumer или bootstrap-исключения в ядре |
+| I12 | Один P0, читающий квадратные скобки, один semantic grouper и общее чтение TYPE | Отдельный parser/TYPE-reader для нового consumer или bootstrap-исключения в ядре |
 | I13 | Имена — canonical strings; выбранные операции определяются обычным графом и общим resolver | Числовые коды имени/порта как identity, opcode/selector-таблица как вторая программа |
 | I14 | Размеры таблиц, число полей/аргументов, глубина и rank следуют фактическим counts | Фиксированные смысловые лимиты и переполнение заранее заданного массива «для первого этапа» |
 
@@ -345,7 +345,7 @@ API операции должно обозначать место, фактич�
 | `kernel/types/` | Canonical TypeRef, meta-types, размер/выравнивание, требования, conversions и completed TYPE pairs | Type context → requirement → directed pair |
 | `kernel/records/` | Общие leaf writer/restorer; header, slots; fixed/dynamic Array storage и resize | Record/instance → slot/range/source → действие |
 | `kernel/names/` | Interning, slot/name и Structure/slot | Name context → token/slot/target |
-| `kernel/parser/` | Один P0 со square subparser, Mix, literals, source positions и границы | Source → scanner/parser scopes → written form |
+| `kernel/parser/` | Один P0, читающий квадратные скобки, Mix, literals, source positions и границы | Source → scanner/parser scopes → written form |
 | `kernel/graph/` | Чистый graph builder, общие с загрузчиком constructors, fromLmx/toLmx | Written form/graph → construction or codec context |
 | `kernel/expression/` | Единая группировка и потребление операндов | Written expression → occurrences → consumption |
 | `kernel/binding/` | Namespace, places, actual parent/map, shared DATA, lexical/dynamic, admission и call exits | Active owner → selected call/place → binding/admission |

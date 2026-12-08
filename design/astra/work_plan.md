@@ -215,7 +215,7 @@ Strong roots, inbox snapshot, retained proof и native execution tokens зада
 
 **Вход:** основа данных.
 
-**Результат:** один P0 с square subparser и нужным Mix-входом; source locations и canonical names; builder чистого графа; общие с загрузчиком constructors; fromLmx/toLmx для первого набора.
+**Результат:** один P0, читающий квадратные скобки, и нужный Mix-вход; source locations и canonical names; builder чистого графа; общие с загрузчиком constructors; fromLmx/toLmx для первого набора.
 
 Builder сохраняет написанные Frames, группы и границы. Он не разрешает имена за исполнитель и не исполняет initializer. Primitive terminal values имеют окончательные records; остальные формы не подменяются результатом. Добавление нового reader не создаёт отдельную грамматику.
 

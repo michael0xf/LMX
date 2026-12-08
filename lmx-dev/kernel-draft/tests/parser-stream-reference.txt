@@ -731,11 +731,14 @@ structure fields=2
     atom "c"
   frame head="y" body=structure fields=1
     atom "1"
-== string_mark_faults 19 149 0
+== string_mark_faults 19 217 0
 x: "{(}{a ?}{z}" y
 structure fields=1
   frame head="x" body=structure fields=2
     atom ""{(}{a ?}{z}""
+      MIX at 4 structure fields=2
+        atom "a"
+        atom "?"
       MIX at 9 structure fields=1
         atom "z"
     atom "y"

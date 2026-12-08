@@ -914,7 +914,7 @@ Printer:
                     return: 0
                 ---
             char: first \(cast: (@char) name\storage)
-            return: Scan\character\is_depth_operator_byte(first) != 0 || first = '?' || first = '.' || first = '@' || first = '\\' || first = ':'
+            return: Text\value\is_sign(first)
         # whether a call may head a Frame or a record: a head that ends with a word or a [...] after one, or a run of @
         callable:
             if: field() = Printer\field\record

@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 
 # The compact tokens of a slice [start, end_index) of a source (grammar 1.2-1.4 and 3.2): names, numbers, quoted
-# characters, operator signs and the atoms of the doors c. and py. A scanner reads no byte at or past end_index and
+# characters and the signs of the data grammar. A scanner reads no byte at or past end_index and
 # answers where its token ends; an answer at start is no token.
 Scan:
     character:
@@ -19,13 +19,6 @@ Scan:
         # a byte of an operator: before ( it is no call head, and a part of a comma list that holds one is a group
         is_depth_operator_byte:
             return: character = '+' || character = '-' || character = '*' || character = '/' || character = '%' || character = '=' || character = '!' || character = '<' || character = '>' || character = '&' || character = '|' || character = '^' || character = '~'
-        ---
-    value:
-        char: value
-        return: int
-        # where a door atom ends outside its own square brackets
-        is_c_surface_top_boundary:
-            return: Text\value\is_field_space(value) || Text\value\is_field_separator(value) || value = '(' || value = ')' || value = ':' || value = '#' || value = '{' || value = '}'
         ---
     text_end_index_start_to_size_t:
         const: @char: text
@@ -81,64 +74,15 @@ Scan:
             if: quoted_end > start + 2U
                 return: quoted_end
             return: start + 1U
-        # the prefix of a door head (grammar, foreign_head): c. of the C door, py. of the Python session; 0 where none
-        surface_prefix_length:
-            if: start >= end_index
-                return: 0U
-            if: text[start] = 'c' && start + 1U < end_index && text[start + 1U] = '.'
-                return: 2U
-            if: text[start] = 'p' && start + 2U < end_index && text[start + 1U] = 'y' && text[start + 2U] = '.'
-                return: 3U
-            return: 0U
-        # a door atom where a field starts: to a top boundary outside its brackets, so a head c.FILE@: p is read whole
-        scan_c_surface_atom:
-            size_t: prefix surface_prefix_length()
-            if: prefix = 0U
-                return: start
-            size_t: depth 0U
-            size_t: i start + prefix
-            while: i < end_index
-                if: Text\value\is_line_break(text[i])
-                    break
-                if: depth = 0U && Scan\value\is_c_surface_top_boundary(text[i])
-                    break
-                if: text[i] = '['
-                    depth := depth + 1U
-                else:
-                    if: text[i] = ']' && depth > 0U
-                        depth := depth - 1U
-                    ---
-                i := i + 1U
-            return: i
-        # a door atom among compact pieces: it ends before a series of @ outside its brackets, the postfix of the operand
-        # (c.FILE@), which is a piece of its own
-        scan_c_surface_piece:
-            size_t: prefix surface_prefix_length()
-            size_t: atom_end scan_c_surface_atom()
-            size_t: depth 0U
-            size_t: i start + prefix
-            while: i < atom_end
-                if: text[i] = '['
-                    depth := depth + 1U
-                else:
-                    if: text[i] = ']' && depth > 0U
-                        depth := depth - 1U
-                    ---
-                if: depth = 0U && text[i] = '@' && i > start + prefix
-                    return: i
-                i := i + 1U
-            return: atom_end
         # one compact token: a run such as @Model or p\field is split into such pieces
         scan_compact_atom_piece:
             if: start >= end_index
                 return: start
             if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index start)
                 return: scan_c_prefixed_quote_token()
-            if: Scan\text_end_index_start_to_int\starts_c_surface_atom(text end_index start)
-                return: scan_c_surface_piece()
             if: Scan\character\is_word_start_byte(text[start])
                 size_t: i start + 1U
-                while: i < end_index && Text\value\is_word_byte(text[i])
+                while: i < end_index && (Text\value\is_word_byte(text[i]) != 0 || Scan\text_end_index_start_to_int\inner_dot(text end_index i) != 0)
                     i := i + 1U
                 return: i
             # a leading sign is an operator; only an exponent takes its own sign
@@ -361,17 +305,6 @@ Scan:
         return: int
         starts_c_prefixed_quote:
             return: start + 1U < end_index && text[start] = 'L' && (text[start + 1U] = '\'' || text[start + 1U] = '"')
-        starts_c_surface_atom:
-            return: Scan\text_end_index_start_to_size_t\surface_prefix_length(text end_index start) != 0U
-        # a door prefix without a name: the end, a top boundary or a square bracket stands right after it
-        surface_tail_is_empty:
-            size_t: prefix Scan\text_end_index_start_to_size_t\surface_prefix_length(text end_index start)
-            if: prefix = 0U
-                return: 0
-            if: start + prefix >= end_index || text[start + prefix] = '['
-                return: 1
-            size_t: atom_end Scan\text_end_index_start_to_size_t\scan_c_surface_atom(text end_index start)
-            return: atom_end <= start + prefix
         # a dot of the leading zone is a level, except the immediate .( of a depth operation
         level_dot_at:
             if: start >= end_index || text[start] != '.'
@@ -400,19 +333,15 @@ Scan:
             if: start + 1U >= end_index || text[start] != '.' || text[start + 1U] != ':'
                 return: 0
             return: Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text end_index start) = start + 2U
-        # a dot that ends the text before it: the one of .(E), or one before a name, an exact name, :: or an operator, which
-        # no form of the grammar has outside a protected token
-        dot_boundary_at:
-            if: start + 1U >= end_index || text[start] != '.'
+        # a dot of the word before it: any but one before (, : or a sign, so that a.b is one word while .(E) and .: stand
+        # apart (grammar, names; the author, 8 December: a dot path is a check of compilation)
+        inner_dot:
+            if: start >= end_index || text[start] != '.'
                 return: 0
-            char: next text[start + 1U]
-            if: next = '('
-                return: 1
-            if: next = ':'
-                return: start + 2U < end_index && text[start + 2U] = ':'
-            if: next = '`' || Scan\character\is_word_start_byte(next) != 0
-                return: 1
-            return: Scan\character\is_depth_operator_byte(next)
+            return: start + 1U >= end_index || (text[start + 1U] != '(' && Text\value\is_sign(text[start + 1U]) = 0)
+        # a dot that ends the word before it
+        dot_boundary_at:
+            return: start < end_index && text[start] = '.' && inner_dot() = 0
         # a number is never a head (the author, 8 December)
         number_at:
             return: start < end_index && (Text\value\is_decimal_digit(text[start]) != 0 || (text[start] = '.' && start + 1U < end_index && Text\value\is_decimal_digit(text[start + 1U]) != 0))
@@ -430,15 +359,11 @@ Scan:
         size_t: start
         size_t: dot
         return: int
-        # whether the dot ends a piece of the span from start: a number or a door atom that runs over it keeps it
+        # whether the dot ends a piece of the span from start: a number that runs over it keeps it
         dot_ends_piece:
             size_t: i start
             while: i < dot
-                size_t: piece_end 0U
-                if: Scan\text_end_index_start_to_int\starts_c_surface_atom(text end_index i) != 0
-                    piece_end := Scan\text_end_index_start_to_size_t\scan_c_surface_atom(text end_index i)
-                else:
-                    piece_end := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text, dot + 1U, i)
+                size_t: piece_end Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text end_index i)
                 if: piece_end <= i || piece_end = dot
                     return: 1
                 if: piece_end > dot
@@ -1467,23 +1392,6 @@ Scan:
                 i := i + 1U
             return: Scan\document_slice_index_code_message_to_int\refused(document, slice, open, 5, "unclosed index bracket form")
     ---
-    document_slice_end_start_index_to_int:
-        @P0Document: document
-        @P0Slice: slice
-        size_t: end_index
-        size_t: start
-        size_t: index
-        return: int
-        # 1 with the diagnostic set where a boundary dot at index belongs to no form: .name, .+ and their like are none
-        joined_dot_refused:
-            @char: text slice\text
-            if: Scan\text_end_index_start_to_int\dot_boundary_at(text end_index index) = 0 || text[index + 1U] = '('
-                return: 0
-            if: Scan\text_end_index_start_dot_to_int\dot_ends_piece(text end_index start index) = 0
-                return: 0
-            Scan\document_slice_index_code_message_to_int\refused(document, slice, index, 6, "unexpected dot before a designator; write .(expression)op for depth")
-            return: 1
-    ---
     document_slice_end_start_out_end_to_int:
         @P0Document: document
         @P0Slice: slice
@@ -1497,14 +1405,8 @@ Scan:
             \out_end := start
             if: start < end_index && text[start] = '`'
                 return: Scan\document_slice_end_cursor_to_int\quoted(document slice end_index out_end)
-            if: Scan\text_end_index_start_to_int\surface_tail_is_empty(text end_index start) != 0
-                return: surface_tail_refused()
             \out_end := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text end_index start)
             return: 1
-        # a door prefix without a name
-        surface_tail_refused:
-            size_t: prefix Scan\text_end_index_start_to_size_t\surface_prefix_length(slice\text end_index start)
-            return: Scan\document_slice_index_code_message_to_int\refused(document, slice, start + prefix, 6, "surface head without a name after its prefix")
     ---
     document_slice_end_open_out_after_out_close_to_int:
         @P0Document: document
@@ -1565,12 +1467,6 @@ Scan:
             \out_quoted := 0
             \out_implicit := 0
             if: i >= end_index
-                return: 1
-            if: Scan\text_end_index_start_to_int\starts_c_surface_atom(text end_index i) != 0
-                if: Scan\text_end_index_start_to_int\surface_tail_is_empty(text end_index i) != 0
-                    size_t: ignored 0U
-                    return: Scan\document_slice_end_start_out_end_to_int\surface_tail_refused(document slice end_index i @ignored)
-                \cursor := Scan\text_end_index_start_to_size_t\scan_c_surface_atom(text end_index i)
                 return: 1
             if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index i) != 0
                 \out_quoted := 1
@@ -1652,9 +1548,6 @@ Scan:
                     prefix_open := 0
                 label := 0
                 i := i + 1U
-            # the head stopped before a dot of no form
-            if: i < end_index && text[i] = '.' && Scan\document_slice_end_start_index_to_int\joined_dot_refused(document slice end_index start i) != 0
-                return: 0
             if: prefix_open != 0 && text[start] = '[' && i != start && i = pointer_counted && (i >= end_index || text[i] != '(')
                 \out_implicit := 1
             \cursor := i
@@ -1671,7 +1564,8 @@ Scan:
                     return: 1
                 if: Scan\text_end_index_start_to_int\dot_operator_at(text end_index at) != 0
                     return: 1
-                return: Scan\text_end_index_start_dot_to_int\depth_stop_at(text end_index start at)
+                # a head may start at a dot, the sign of its own
+                return: at != start && Scan\text_end_index_start_dot_to_int\depth_stop_at(text end_index start at)
     ---
     document_slice_start_stop_to_size_t:
         @P0Document: document
@@ -1696,7 +1590,7 @@ Scan:
                     return: start
                 if: next <= i
                     break
-                if: Scan\character\is_depth_operator_byte(text[i]) != 0
+                if: Scan\character\is_depth_operator_byte(text[i]) != 0 || (text[i] = '.' && next = i + 1U)
                     if: next >= stop
                         return: i
                     found := next

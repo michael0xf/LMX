@@ -6,8 +6,9 @@ GRAPH_TRANS_C is the C of a former stage built from the frozen p0_text.lm2 and p
 build2/opus-lw/stage-win-s5-19/opus-win-s5-19-graph02/graph_trans.c. The 24 functions are cut out of it, compiled with
 gcc (on PATH) beside a driver and asked about every file of tests/parser/current. A line of OUTPUT is the FNV-1a of the
 file's bytes, the FNV-1a of the answers (in the order of tests/lexer.lm2) and the file's path from the repository.
-The driver is C because the answers must come from the former C itself. The changes from it: == is no token, and the
-former identifier classes answer by the word rule of the data grammar (a word is every byte outside its own).
+The driver is C because the answers must come from the former C itself. The changes from it: == is no token; the
+former identifier classes answer by the word rule of the data grammar (a word is every byte outside its own); the compact
+piece reads a word with the dots inside it; and the door atoms of c. and py. are not asked (the parser knows none).
 """
 import pathlib
 import re
@@ -37,6 +38,26 @@ static size_t refused(const char *t, size_t stop, size_t i, size_t answer) {
     return i + 1 < stop && t[i] == '=' && t[i + 1] == '=' ? i : answer;
 }
 
+/* the words of the port: a dot stays in a word unless (, : or a sign follows it, and no door atom is read */
+static int word_byte(char c) {
+    return c != 0 && strchr(" \t\r\n,;()[]{}#`\"'=:.\\@?+-*/%!<>&|^~", c) == 0;
+}
+
+static int inner_dot(const char *t, size_t stop, size_t i) {
+    return i < stop && t[i] == '.' && (i + 1 >= stop || (t[i + 1] != '(' && (t[i + 1] == 0
+        || strchr("=:.\\@?+-*/%!<>&|^~", t[i + 1]) == 0)));
+}
+
+static size_t compact(const char *t, size_t stop, size_t i) {
+    if (i < stop && !lm_p0_starts_c_prefixed_quote(t, stop, i) && word_byte(t[i]) && !(t[i] >= '0' && t[i] <= '9')) {
+        size_t j = i + 1;
+        while (j < stop && (word_byte(t[j]) || inner_dot(t, stop, j)))
+            j++;
+        return j;
+    }
+    return refused(t, stop, i, lm_p0_scan_compact_atom_piece(t, stop, i));
+}
+
 static void answers(const char *t, size_t i, size_t stop) {
     size_t number_end = 0;
     int number;
@@ -46,23 +67,18 @@ static void answers(const char *t, size_t i, size_t stop) {
     fold(lm_p0_scan_c_char_token(t, stop, i));
     fold(lm_p0_scan_c_prefixed_quote_token(t, stop, i));
     fold((size_t)lm_p0_starts_c_prefixed_quote(t, stop, i));
-    fold(lm_p0_surface_prefix_length(t, stop, i));
-    fold((size_t)lm_p0_starts_c_surface_atom(t, stop, i));
-    fold((size_t)lm_p0_surface_tail_is_empty(t, stop, i));
-    fold(lm_p0_scan_c_surface_atom(t, stop, i));
-    fold(lm_p0_scan_c_surface_piece(t, stop, i));
     number = lm_p0_scan_number_token(t, stop, i, &number_end);
     fold((size_t)number);
     fold(number_end);
     fold(refused(t, stop, i, lm_p0_scan_registry_compact_atom_piece(t, stop, i)));
-    fold(refused(t, stop, i, lm_p0_scan_compact_atom_piece(t, stop, i)));
+    fold(compact(t, stop, i));
 }
 
 static size_t classes(char c) {
     return (size_t)lm_p0_is_horizontal_space(c) + 2u * lm_p0_is_line_break(c) + 4u * lm_p0_is_field_space(c)
         + 8u * lm_p0_is_field_separator(c) + 16u * lm_p0_is_quoted_token_boundary(c) + 32u * lm_p0_is_decimal_digit(c)
         + 64u * lm_p0_is_bare_identifier_start(c) + 128u * lm_p0_is_bare_identifier_rest(c)
-        + 256u * lm_p0_is_hex_digit(c) + 512u * lm_p0_is_c_surface_top_boundary(c);
+        + 256u * lm_p0_is_hex_digit(c);
 }
 
 int main(int argc, char **argv) {

@@ -107,25 +107,16 @@ layout:
         @char: message
         @lmx: root
         @P0Stream: stream
-        # the first fault of a conditional, which stands only where the source has no other
-        int: late_code
-        size_t: late_line
-        size_t: late_column
-        @char: late_message
     # a field of an open body: the value of the slot to be and its name (a canonical string, the Structure of the parts
-    # of a composite name, or 0); how it was written and where, which only the parse reads
+    # of a composite name, or 0); how it was written, which only the parse reads
     P0Field:
         @byte: value
         @lmx: name
         int: flags
-        size_t: line
-        size_t: column
     P0Body:
         @P0Field: fields
         size_t: count
         size_t: capacity
-        # the ? atoms written into it, without which no : of it is a conditional one
-        size_t: questions
     # a piece of source a reader reads: its bytes, and the line and column of its first one
     P0Slice:
         @char: text
@@ -226,7 +217,7 @@ layout:
         int: refusal
     # a string whose marks are being read: the slice that holds the atom, the content still to scan there, the
     # characters of the atom counted up to counted, the body of the atom, the { of the content that find no } and how
-    # many of them are passed, and the late fault kept while a mark is read
+    # many of them are passed
     P0Quoted:
         @P0Slice: slice
         size_t: next
@@ -238,7 +229,6 @@ layout:
         size_t: open_count
         size_t: open_room
         size_t: passed
-        int: late
     # the stream of a document between its steps
     P0Stream:
         size_t: offset
@@ -276,8 +266,6 @@ layout:
         size_t: comment_from
         size_t: comment_to
         # the canonical names the reader compares by their address
-        @lmx: question
-        @lmx: colon
         @lmx: square
         @lmx: hash
         @lmx: modifier

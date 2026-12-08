@@ -3,8 +3,9 @@ include: "<stddef.h>"
 # The lexer on cases of the grammar, then against the former P0 scanners (p0_text and p0_scan frozen at 493f3d277).
 # lexer-reference.txt names each of the author's parser files with a hash of its bytes and a hash of every former answer
 # about it: at each position, in slices of 0 to 3 bytes and to the end of the file. The changes from the former answers:
-# == is no token, and a word is every byte outside the grammar's own, so the former identifier classes answer by that
-# rule. lmx-dev/redesign/sonnet/parser-port/lexer_reference.py writes the file.
+# == is no token; a word is every byte outside the grammar's own, with a dot inside it, so the former identifier classes
+# answer by that rule; and the former door atoms of c. and py. are not asked.
+# lmx-dev/redesign/sonnet/parser-port/lexer_reference.py writes the file.
 LexerCheck:
     return: int
     run:
@@ -29,15 +30,13 @@ LexerCheck:
             return: 8
         if: text_stop\piece("'open" 1U) = 0 || text_stop\piece("L'\n" 1U) = 0
             return: 9
-        # doors: a compact piece ends before the postfix @ of the operand, the atom of a head does not
-        if: text_stop\piece("c.FILE@: p" 6U) = 0 || text_stop\piece("py.math.sqrt(9)" 12U) = 0 || text_stop\piece("c.buf[i@]x)" 10U) = 0
+        # a dot inside a word is a word byte, one before (, : or a sign ends the word; no door c. or py. is known
+        if: text_stop\piece("a.b c" 3U) = 0 || text_stop\piece("c.x@: p" 3U) = 0 || text_stop\piece("py.math.sqrt(9)" 12U) = 0 || text_stop\piece("c. " 2U) = 0
             return: 10
-        if: Scan\text_end_index_start_to_size_t\scan_c_surface_atom("c.FILE@: p" 10U 0U) != 7U
+        if: text_stop\piece("c.(1)" 1U) = 0 || text_stop\piece("a.:f()" 1U) = 0 || text_stop\piece("a.+" 1U) = 0 || text_stop\piece("a..b" 1U) = 0 || text_stop\piece("a.[1]" 2U) = 0
             return: 11
-        if: Scan\text_end_index_start_to_int\surface_tail_is_empty("c. " 3U 0U) = 0 || Scan\text_end_index_start_to_int\surface_tail_is_empty("py.[1]" 6U 0U) = 0
+        if: text_stop\piece("1.2.foo" 3U) = 0 || text_stop\piece(".name" 1U) = 0
             return: 12
-        if: Scan\text_end_index_start_to_int\surface_tail_is_empty("c.x" 3U 0U) != 0
-            return: 13
         # a word is a run of every byte the grammar does not use itself (identifiers): $ and the letters of any script;
         # a number's suffix runs the same way
         if: text_stop\piece("a$b x" 3U) = 0 || text_stop\piece("ёж+1" 4U) = 0 || text_stop\piece("$1:" 2U) = 0 || text_stop\piece("1$x " 3U) = 0
@@ -167,8 +166,7 @@ LexerCheck:
                 bits := bits + 32U * (cast: (size_t) Text\value\is_decimal_digit(here))
                 bits := bits + 64U * (cast: (size_t) Scan\character\is_word_start_byte(here))
                 bits := bits + 128U * (cast: (size_t) Text\value\is_word_byte(here))
-                bits := bits + 256U * (cast: (size_t) Scan\character\is_hex_digit(here))
-                return: bits + 512U * (cast: (size_t) Scan\value\is_c_surface_top_boundary(here))
+                return: bits + 256U * (cast: (size_t) Scan\character\is_hex_digit(here))
         ---
         position_stop:
             size_t: position
@@ -180,11 +178,6 @@ LexerCheck:
                 answer\fold(Scan\text_end_index_start_to_size_t\scan_c_char_token(text stop position))
                 answer\fold(Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(text stop position))
                 answer\fold((cast: (size_t) Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text stop position)))
-                answer\fold(Scan\text_end_index_start_to_size_t\surface_prefix_length(text stop position))
-                answer\fold((cast: (size_t) Scan\text_end_index_start_to_int\starts_c_surface_atom(text stop position)))
-                answer\fold((cast: (size_t) Scan\text_end_index_start_to_int\surface_tail_is_empty(text stop position)))
-                answer\fold(Scan\text_end_index_start_to_size_t\scan_c_surface_atom(text stop position))
-                answer\fold(Scan\text_end_index_start_to_size_t\scan_c_surface_piece(text stop position))
                 size_t: number_end 0U
                 int: number Scan\text_end_index_start_out_end\scan_number_token(text stop position @number_end)
                 answer\fold((cast: (size_t) number))

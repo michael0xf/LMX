@@ -161,6 +161,7 @@ GRAMMAR = {
                     '  frame head="y" body=structure fields=1\n    atom "1"\n'),
     "string_mark_faults": ('x: "{(}{a ?}{z}" y\n',
                            'structure fields=1\n  frame head="x" body=structure fields=2\n    atom ""{(}{a ?}{z}""\n'
+                           '      MIX at 4 structure fields=2\n        atom "a"\n        atom "?"\n'
                            '      MIX at 9 structure fields=1\n        atom "z"\n    atom "y"\n'),
     "string_mark_unmatched": ('x: """{ "{y}" {z"""\n',
                               'structure fields=1\n  frame head="x" body=structure fields=1\n'

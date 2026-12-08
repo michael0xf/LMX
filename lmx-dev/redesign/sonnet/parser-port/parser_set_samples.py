@@ -26,13 +26,11 @@ import sys
 
 # records left out, each with its reason
 AWAITING: dict[int, str] = dict.fromkeys(
-    (426, 427, 428), "its tree files set the marks of the block string one level short (sent to Haiku)")
-AWAITING.update(dict.fromkeys(
-    (671, 672, 673, 674), "open, for the author: after a short form its ; closed, a field opens a headless group (grammar 10)"))
+    (671, 672, 673, 674), "open, for the author: after a short form its ; closed, a field opens a headless group (grammar 10)")
 AWAITING.update(dict.fromkeys(
     (689, 690, 691), "open, for the author: lines indented inside a mark open a level there (levels from zero)"))
-AWAITING.update(dict.fromkeys(
-    (723, 724, 725, 726, 727, 728), "passes with the dot rule of the next step (NS-16)"))
+AWAITING.update(dict.fromkeys((358, 359), "a name after a number is a tree (Opus, 8 December); Haiku rewrites them"))
+AWAITING.update(dict.fromkeys((269,), "its record writes the head (f(x)) as (f:x) (sent to Haiku)"))
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}

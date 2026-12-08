@@ -217,7 +217,7 @@ Fields:
                 return: separator()
             if: here = ')'
                 return: ended()
-            if: Scan\text_end_index_start_to_int\dot_boundary_at(text end i) != 0
+            if: here = '.' && i + 1U < end && text[i + 1U] = '('
                 return: dot()
             if: here = '('
                 return: parenthesis()
@@ -256,8 +256,8 @@ Fields:
                 return: 1
             # a [...] the field reader reads as one, not a bare prefix of a head
             return: text[i] = '[' && Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, context\end, i, 1) = 0
-        # A separator (grammar 2.3). The graph never holds the comma: a part between commas that holds an operator sign
-        # becomes a group (PORT, the comma rule), and one without stays as its fields. A ; also closes a short form or a
+        # A separator (grammar 2.3). The graph never holds the comma: a part between commas that holds a sign becomes a
+        # group (PORT, the comma rule), and one without stays as its fields. A ; also closes a short form or a
         # headless group, and parts the segments of a body.
         separator:
             size_t: at context\at
@@ -266,8 +266,6 @@ Fields:
             @P0Field: last Fields\document_body_to_ref_P0Field\last_active(document context\body)
             if: last != 0
                 last\flags := last\flags | Fields\flag\separated
-            if: sign = ';' && Fields\document_body_to_size_t\pending(document context\body) != 0U
-                return: fault\refused(at, 6, "conditional question without its colon before the separator")
             if: (sign = ',' || context\commas != 0) && comma_part() != 0
                 return: 1
             context\commas := sign = ','
@@ -276,7 +274,7 @@ Fields:
                 return: ended()
             int: empties context\kind != Fields\kind\item
             if: empties != 0 && context\expect_field != 0
-                if: place\skipped(at) != 0
+                if: place\skipped() != 0
                     return: 1
                 ---
             if: sign = ';'
@@ -287,7 +285,7 @@ Fields:
             context\expect_field := empties
             context\part_start := context\body\count
             return: 0
-        # the part since the last separator, where it holds an operator sign, as if written in parentheses; the comments
+        # the part since the last separator, where it holds a sign, as if written in parentheses; the comments
         # and marks before its first field and after its last stay outside it
         comma_part:
             @P0Body: body context\body
@@ -298,7 +296,7 @@ Fields:
             while: past > from && (body\fields[past - 1U]\flags & Fields\flag\inactive) != 0
                 past := past - 1U
             size_t: i from
-            while: i < past && Fields\document_field_to_int\operator_sign(document, body\fields + i) = 0
+            while: i < past && Fields\document_field_to_int\sign(document, body\fields + i) = 0
                 i := i + 1U
             if: i >= past
                 return: 0
@@ -310,27 +308,19 @@ Fields:
             while: i < past
                 if: Fields\document_body_field_to_int\copied(document, group, body\fields + i) != 0
                     return: Parser\document_to_int\out_of_memory(document)
-                if: body\fields[i]\name = document\stream\question
-                    group\questions := group\questions + 1U
                 i := i + 1U
             while: i < body\count
                 if: Fields\document_body_field_to_int\copied(document, after, body\fields + i) != 0
                     return: Parser\document_to_int\out_of_memory(document)
                 i := i + 1U
-            @P0Field: first group\fields
-            size_t: line first\line
-            size_t: column first\column
             @P0Field: end group\fields + (group\count - 1U)
             int: bounds end\flags & (Fields\flag\separated | Fields\flag\semicolon | Fields\flag\closed)
-            body\questions := body\questions - group\questions
             body\count := from
             @lmx: made Parser\document_body_to_ref_lmx\close(document group)
             if: made = 0 || Parser\document_body_value_name\field(document, body, (cast: (@byte) made), 0) != 0
                 return: Parser\document_to_int\out_of_memory(document)
             @P0Field: whole body\fields + (body\count - 1U)
             whole\flags := bounds
-            whole\line := line
-            whole\column := column
             i := 0U
             while: i < after\count
                 if: Fields\document_body_field_to_int\copied(document, body, after\fields + i) != 0
@@ -364,8 +354,6 @@ Fields:
         # .(E): E is read as the body of the modifier's Frame
         dot:
             size_t: i context\at
-            if: Scan\document_slice_end_start_index_to_int\joined_dot_refused(document, context\slice, context\end, i, i) != 0
-                return: 1
             if: Scan\text_end_index_start_to_size_t\count_line_breaks(context\slice\text, context\end, i + 2U) = 0U
                 return: Fields\document_context_kind_open_then_to_int\returned(document, context, Fields\kind\depth, i + 1U, Fields\then\field)
             size_t: close 0U
@@ -377,16 +365,12 @@ Fields:
             @char: text context\slice\text
             size_t: end context\end
             size_t: i context\at
-            # in an open conditional the group is a value, read without looking for its )
-            int: known Fields\document_body_to_size_t\pending(document context\body) != 0U
-            if: known != 0 && Scan\text_end_index_start_to_size_t\count_line_breaks(text, end, i + 1U) = 0U
-                return: Fields\document_context_kind_open_then_to_int\returned(document, context, Fields\kind\group, i, Fields\then\field)
             size_t: close 0U
             if: Scan\document_slice_end_open_out_close_to_int\paren(document context\slice end i @close) = 0
                 return: 1
             size_t: stop 0U
             Scan\text_end_index_start_out_end\suffix_run(text, end, close + 1U, @stop)
-            if: known = 0 && stop < end && text[stop] = ':' && (stop + 1U >= end || (text[stop + 1U] != ':' && text[stop + 1U] != '='))
+            if: stop < end && text[stop] = ':' && (stop + 1U >= end || (text[stop + 1U] != ':' && text[stop + 1U] != '='))
                 return: Fields\document_context_start_stop_then_to_int\head(document, context, i, stop, Fields\then\colon_head)
             return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\group, i, close, Fields\then\field)
         # [ where a field starts: a [...] of its own
@@ -410,8 +394,7 @@ Fields:
                 context\at := i
                 context\expect_field := 0
                 return: span\atom(start i)
-            int: pending Fields\document_body_to_size_t\pending(document context\body) != 0U
-            if: i > start && i < end && text[i] = ':' && (i + 1U >= end || (text[i + 1U] != ':' && text[i + 1U] != '=')) && pending = 0
+            if: i > start && i < end && text[i] = ':' && (i + 1U >= end || (text[i + 1U] != ':' && text[i + 1U] != '='))
                 if: quoted != 0
                     return: Fields\document_context_start_stop_then_to_int\quoted(document, context, start, i, Fields\then\colon_head)
                 return: Fields\document_context_start_stop_implicit_to_int\colon_head(document context start i bare)
@@ -422,11 +405,11 @@ Fields:
             size_t: stop i
             if: stop = start && start + 1U < end && text[start] = ':' && (text[start + 1U] = ':' || text[start + 1U] = '=')
                 stop := start + 2U
-            # an ordinary ? asks, and while it is open a : answers it; any other : with no head before it is an atom
+            # a ?, which no head holds, and a : with no head before it are atoms
             if: stop = start && (text[start] = '?' || text[start] = ':')
                 context\at := start + 1U
                 context\expect_field := 0
-                return: place\marked(start)
+                return: span\atom(start, start + 1U)
             if: stop = start
                 if: text[start] = ']'
                     return: fault\refused(start, 33, "unmatched closing bracket")
@@ -558,7 +541,6 @@ Fields:
                 return: 1
         ---
         place:
-            size_t: at
             return: int
             # a skipped position: a field of absence, without a name
             skipped:
@@ -566,17 +548,6 @@ Fields:
                     return: Parser\document_to_int\out_of_memory(document)
                 @P0Field: made context\body\fields + (context\body\count - 1U)
                 made\flags := Fields\flag\skipped
-                return: placed()
-            # the atom of a mark of one byte, ? or :, with its place for a diagnostic of its level
-            marked:
-                if: Parser\document_body_text_count\word(document, context\body, context\slice\text + at, 1U) != 0
-                    return: Parser\document_to_int\out_of_memory(document)
-                if: context\slice\text[at] = '?'
-                    context\body\questions := context\body\questions + 1U
-                return: placed()
-            placed:
-                @P0Field: made context\body\fields + (context\body\count - 1U)
-                Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(context\slice\text, context\slice\count, at, context\slice\line, context\slice\column, @made\line, @made\column)
                 return: 0
         ---
         span:
@@ -1070,81 +1041,6 @@ Fields:
                 ---
             return: 0
     ---
-    document_body_to_size_t:
-        @P0Document: document
-        @P0Body: body
-        return: size_t
-        # the questions of a level still open: the ? among its fields less the colons that answered them
-        pending:
-            if: body\questions = 0U
-                return: 0U
-            size_t: open 0U
-            size_t: i 0U
-            while: i < body\count
-                @P0Field: field body\fields + i
-                if: field\name = document\stream\question
-                    open := open + 1U
-                if: field\name = document\stream\colon && open != 0U
-                    open := open - 1U
-                i := i + 1U
-            return: open
-    ---
-    document_body:
-        @P0Document: document
-        @P0Body: body
-        # The conditional boundaries of one level (grammar, conditionals): a ? needs its condition and a : both arms, no
-        # separator between them. A : with no ? open is an atom of its own. The first fault waits until the whole source
-        # is read.
-        conditionals:
-            if: body\questions = 0U || document\late_code != 0
-                return
-            @P0Field: prior 0
-            @P0Field: asked 0
-            @P0Field: answer 0
-            size_t: open 0U
-            size_t: i 0U
-            while: i < body\count
-                @P0Field: field body\fields + i
-                i := i + 1U
-                if: (field\flags & Fields\flag\inactive) != 0
-                    continue
-                int: question field\name = document\stream\question
-                int: colon field\name = document\stream\colon && open != 0U
-                # a : right after the one that answered leaves the else arm empty
-                if: answer != 0 && prior = answer && field\name = document\stream\colon
-                    late\fault(field "empty conditional else-arm")
-                    return
-                if: question != 0
-                    if: prior = 0 || prior\name = document\stream\question || prior\name = document\stream\colon || (prior\flags & Fields\flag\separated) != 0
-                        late\fault(field "conditional question without a condition")
-                        return
-                    open := open + 1U
-                    asked := field
-                if: colon != 0
-                    if: prior = 0 || prior\name = document\stream\question
-                        late\fault(field "empty conditional then-arm")
-                        return
-                    if: (field\flags & Fields\flag\separated) != 0
-                        late\fault(field "empty conditional else-arm before a separator")
-                        return
-                    open := open - 1U
-                    answer := field
-                prior := field
-            if: answer != 0 && prior = answer
-                late\fault(prior "conditional colon without an else arm")
-                return
-            if: open != 0U
-                late\fault(asked "conditional question without its colon")
-            ---
-        late:
-            @P0Field: at
-            const: @char: message
-            fault:
-                document\late_code := 6
-                document\late_line := at\line
-                document\late_column := at\column
-                document\late_message := (cast: (@char) message)
-    ---
     document_body_to_ref_P0Body:
         @P0Document: document
         @P0Body: body
@@ -1189,8 +1085,8 @@ Fields:
                 return: 0
             char: first \(cast: (@char) spelled\storage)
             return: Scan\character\is_word_start_byte(first) != 0 || first = '`'
-        # an atom of an operator sign, a lone : among them, or a Frame headed by one, as .(E) and -: are
-        operator_sign:
+        # an atom of a sign, or a Frame headed by one, as .(E) and -: are
+        sign:
             @KernelArena: arena document\arena
             @lmx: word field\name
             if: word = 0 || (field\flags & Fields\flag\inactive) != 0
@@ -1210,7 +1106,7 @@ Fields:
                     return: 0
                 ---
             char: first \(cast: (@char) word\storage)
-            return: Scan\character\is_depth_operator_byte(first) != 0 || first = '?' || first = '.' || first = '@' || first = '\\' || first = ':'
+            return: Text\value\is_sign(first)
     ---
     field_to_int:
         @P0Field: field
@@ -1229,8 +1125,6 @@ Fields:
                 return: 1
             @P0Field: made body\fields + (body\count - 1U)
             made\flags := field\flags
-            made\line := field\line
-            made\column := field\column
             return: 0
     ---
     document_body_first_stop_made_to_int:

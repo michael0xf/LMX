@@ -19,16 +19,25 @@ Text:
             return: is_field_space() || is_field_separator() || value = '(' || value = ')' || value = '#'
         is_decimal_digit:
             return: value >= '0' && value <= '9'
-        # a byte of a bare word: every byte but those the data grammar uses for its own structure and signs, listed here
-        # and nowhere else (grammar, identifiers); the parser keeps no list of allowed bytes
-        is_word_byte:
-            @char: taken " \t\r\n,;()[]{}#`\"'=:.\\@?+-*/%!<>&|^~"
+        # a sign of the data grammar: no word holds one, and each reads as an atom of its own
+        is_sign:
+            @char: signs "=:.\\@?+-*/%!<>&|^~"
             size_t: i 0U
-            while: taken[i] != 0
-                if: taken[i] = value
+            while: signs[i] != 0
+                if: signs[i] = value
+                    return: 1
+                i := i + 1U
+            return: 0
+        # a byte of a bare word: any byte that is no sign and none of the grammar's structure; these two lists are the
+        # parser's only ones, and it keeps none of allowed bytes (grammar, identifiers)
+        is_word_byte:
+            @char: structure " \t\r\n,;()[]{}#`\"'"
+            size_t: i 0U
+            while: structure[i] != 0
+                if: structure[i] = value
                     return: 0
                 i := i + 1U
-            return: value != 0
+            return: value != 0 && is_sign() = 0
         ---
     source_byte_count_index:
         const: @char: source

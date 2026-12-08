@@ -62,7 +62,7 @@ PrinterCheck:
                 return: 20
             if: Names\arena_slot\lookup(arena @slots[5]) != Names\arena_bytes_count\intern(arena, "ёж$", Memory\text\measure("ёж$")) || PrinterCheck\arena_slot\holds_structure(arena @slots[5]) != 0
                 return: 22
-            if: sys\fromLmx(PrinterCheck\arena_text\made(arena "r: flag ? values[2:6]")) != 0
+            if: sys\fromLmx(PrinterCheck\arena_text\made(arena "r: (flag ? values[2:6]")) != 0
                 return: 21
             return: 0
         # forms the sets do not hold: literals with suffixes, floats, hexadecimal and octal, escapes and declarations

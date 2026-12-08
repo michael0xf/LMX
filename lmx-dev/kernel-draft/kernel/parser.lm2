@@ -32,7 +32,6 @@ Parser:
             document\message := message
             document\root := 0
             document\stream := 0
-            document\late_code := 0
             return: document
         # a whole source read at once: the stream of a source that arrived in one part
         parse:
@@ -355,7 +354,6 @@ Parser:
                 made\fields := 0
                 made\count := 0U
                 made\capacity := 0U
-                made\questions := 0U
             return: made
     ---
     document_body_value_name:
@@ -384,8 +382,6 @@ Parser:
             added\value := value
             added\name := name
             added\flags := 0
-            added\line := 0U
-            added\column := 0U
             body\count := body\count + 1U
             return: 0
     ---
@@ -444,9 +440,8 @@ Parser:
         @P0Document: document
         @P0Body: body
         return: @lmx
-        # the Structure of a body as it ends: its conditionals checked, the segments of its ; grouped
+        # the Structure of a body as it ends, the segments of its ; grouped
         close:
-            Fields\document_body\conditionals(document body)
             @P0Body: grouped Fields\document_body_to_ref_P0Body\segmented(document body)
             if: grouped = 0
                 return: 0
@@ -599,13 +594,11 @@ Parser:
             stream\level_count := 1U
             stream\level_room := 8U
             stream\line := 1U
-            stream\question := Names\arena_bytes_count\intern(document\arena "?" 1U)
-            stream\colon := Names\arena_bytes_count\intern(document\arena ":" 1U)
             stream\square := Names\arena_bytes_count\intern(document\arena "[" 1U)
             stream\hash := Names\arena_bytes_count\intern(document\arena "#" 1U)
             stream\modifier := Names\arena_bytes_count\intern(document\arena "." 1U)
             stream\brace := Names\arena_bytes_count\intern(document\arena "{" 1U)
-            if: stream\question = 0 || stream\colon = 0 || stream\square = 0 || stream\hash = 0 || stream\modifier = 0 || stream\brace = 0
+            if: stream\square = 0 || stream\hash = 0 || stream\modifier = 0 || stream\brace = 0
                 return: 0
             return: stream
     ---
@@ -750,7 +743,6 @@ Parser:
             outer\nested := 0
             outer\context_count := outer\context_count - 1U
             document\code := 0
-            document\late_code := outer\quoted\late
             return: Parser\step\advanced
         # the next mark of the string being read, or its end, where the reader that added the string goes on
         next_quoted:
@@ -802,8 +794,6 @@ Parser:
                 inner\form := Parser\form\mix
                 if: context\kind = Fields\kind\quoted
                     inner\of_string := 1
-                    outer\quoted\late := document\late_code
-                    document\late_code := 0
                 ---
             else:
                 inner\form := Parser\form\group
@@ -849,7 +839,7 @@ Parser:
                 Parser\document_line_start_line_end\blank_after_open_pair(document outer\line_start outer\line_end)
                 return: Parser\step\stopped
             return: Parser\step\advanced
-        # a mark of a string is read: it gives no tree where it left a conditional fault, and else follows the atom
+        # a mark of a string is read and follows the atom
         quoted_ascend:
             @P0Stream: outer document\stream\under
             @P0Context: context outer\nested
@@ -857,12 +847,9 @@ Parser:
             if: mark = 0
                 out_of_memory()
                 return: Parser\step\stopped
-            if: document\late_code != 0
-                return: Parser\step\stopped
             document\stream := outer
             outer\nested := 0
             outer\context_count := outer\context_count - 1U
-            document\late_code := outer\quoted\late
             if: Parser\document_value_chars_body_to_int\attach(document mark outer\quoted\chars outer\quoted\body) != 0
                 return: Parser\step\stopped
             return: Parser\step\advanced
@@ -1034,8 +1021,7 @@ Parser:
                 last\flags := last\flags | Fields\flag\blank
             document\stream\column_count := 1U
             return: 0
-        # the end of the source: the root is the Structure of its body, and a fault of a conditional stands where no
-        # other was found
+        # the end of the source: the root is the Structure of its body
         finish:
             if: boundary() != 0
                 return: 1
@@ -1043,9 +1029,6 @@ Parser:
             document\root := Parser\document_body_to_ref_lmx\close(document first\body)
             if: document\root = 0
                 return: out_of_memory()
-            if: document\code = 0 && document\late_code != 0
-                Parser\document_code_line_column_message\set_diagnostic(document, document\late_code, document\late_line, document\late_column, document\late_message)
-                return: 1
             return: 0
         # no line follows the waiting delimiter at a level, the waiting comments and marks go by their own lines, and
         # every level closes to the root; at the end of a stream a mark stays in the block of the last line (grammar 2.8)

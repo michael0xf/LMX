@@ -3672,5 +3672,33 @@
     "authority": "DERIVED by hand, not run (the translator is not yet fixed). Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). The composite name a\\b is one head text, printed with one backslash as in blank_01_factory.tree (product\\read). Printer form as stated by Sonnet.",
     "history": "added by Opus, 8 Dec, rule b5b193f56",
     "stdout_exact": "structure fields=1\n  frame head=\"%a\\b\" body=structure fields=1\n    atom \"1\"\n"
+  },
+  {
+    "path": "tests/parser/current/percent_glued_draft_body.lmx",
+    "exit": 0,
+    "authority": "DERIVED by hand, not run (the translator is not yet fixed). Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). The glued Frame head %Draft is printed as the head text, as the printer prints any named Structure (Sonnet).",
+    "history": "added by Opus, 8 Dec, rule b5b193f56",
+    "stdout_exact": "structure fields=1\n  frame head=\"%Draft\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n"
+  },
+  {
+    "path": "tests/parser/current/percent_glued_group.lmx",
+    "exit": 0,
+    "authority": "DERIVED by hand, not run. Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). A glued % before an opening bracket names the group %; printed as the head %, like f(a b) with head f (Opus, Sonnet).",
+    "history": "added by Opus, 8 Dec, rule b5b193f56",
+    "stdout_exact": "structure fields=1\n  frame head=\"%\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n"
+  },
+  {
+    "path": "tests/parser/current/percent_glued_after_comma.lmx",
+    "exit": 0,
+    "authority": "DERIVED by hand, not run. Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). The comma is decoration; the glued % after it disables the group (b c).",
+    "history": "added by Opus, 8 Dec, rule b5b193f56",
+    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    frame head=\"%\" body=structure fields=2\n      atom \"b\"\n      atom \"c\"\n"
+  },
+  {
+    "path": "tests/parser/current/percent_glued_after_paren.lmx",
+    "exit": 0,
+    "authority": "DERIVED by hand, not run. Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). The glued % right after the opening bracket of f( disables the group (b c).",
+    "history": "added by Opus, 8 Dec, rule b5b193f56",
+    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    frame head=\"%\" body=structure fields=2\n      atom \"b\"\n      atom \"c\"\n"
   }
 ]

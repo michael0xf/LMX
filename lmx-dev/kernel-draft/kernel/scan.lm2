@@ -280,6 +280,9 @@ Scan:
             if: next = '`' || Scan\character\is_word_start_byte(next) != 0
                 return: 1
             return: Scan\character\is_depth_operator_byte(next)
+        # a number is never a head (the author, 8 December)
+        number_at:
+            return: start < end_index && (Text\value\is_decimal_digit(text[start]) != 0 || (text[start] = '.' && start + 1U < end_index && Text\value\is_decimal_digit(text[start + 1U]) != 0))
         # a base or a further prefix follows a prefix square or a counted group
         type_base_follows:
             if: start >= end_index
@@ -1519,6 +1522,38 @@ Scan:
                     return: 1
                 return: Scan\text_end_index_start_dot_to_int\depth_stop_at(text end_index start at)
     ---
+    document_slice_start_stop_to_size_t:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: start
+        size_t: stop
+        return: size_t
+        # Where the head of a Frame or call starts in its span: past the operators written before it, its indexes kept.
+        # A sign with the colon right after it is itself the head, as -: and *:
+        head_base:
+            @char: text slice\text
+            size_t: found start
+            size_t: i start
+            while: i < stop
+                size_t: next 0U
+                if: text[i] = '['
+                    if: Scan\document_slice_end_open_out_close_to_int\bracket(document slice stop i @next) = 0
+                        return: start
+                    i := next + 1U
+                    continue
+                if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document slice stop i @next) = 0
+                    return: start
+                if: next <= i
+                    break
+                if: Scan\character\is_depth_operator_byte(text[i]) != 0
+                    if: next >= stop
+                        return: i
+                    found := next
+                if: next >= stop
+                    break
+                i := next
+            return: found
+    ---
     document_slice_end_index_implicit_to_int:
         @P0Document: document
         @P0Slice: slice
@@ -1548,4 +1583,7 @@ Scan:
                 return: 1
             if: i <= index || i >= end_index
                 return: 0
-            return: text[i] = '(' || (text[i] = ':' && (i + 1U >= end_index || (text[i + 1U] != ':' && text[i + 1U] != '=')))
+            if: text[i] != '(' && (text[i] != ':' || (i + 1U < end_index && (text[i + 1U] = ':' || text[i + 1U] = '=')))
+                return: 0
+            # a sign or a number written before the head starts no Frame
+            return: quoted != 0 || (Scan\document_slice_start_stop_to_size_t\head_base(document slice index i) = index && Scan\text_end_index_start_to_int\number_at(text end_index index) = 0)

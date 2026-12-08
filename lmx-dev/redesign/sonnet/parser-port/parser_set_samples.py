@@ -22,7 +22,9 @@ import re
 import sys
 
 # records left out, each with its reason
-AWAITING: dict[int, str] = {}
+AWAITING: dict[int, str] = dict.fromkeys(
+    (167, 267, 273, 274, 275, 328, 413, 414, 415),
+    "the general reading of squares and headless colons (8 December) changes its tree; the record is being rewritten")
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}
@@ -42,7 +44,7 @@ def raw_value(fence: str, content: str) -> str:
 
 
 def character(code: int) -> str:
-    spelled = {0: "\\0", 10: "\\n", 9: "\\t", 34: "\\\"", 92: "\\\\"}.get(code, chr(code))
+    spelled = {0: "\\0", 10: "\\n", 13: "\\r", 9: "\\t", 39: "\\'", 92: "\\\\"}.get(code, chr(code))
     return f"'{spelled}'"
 
 

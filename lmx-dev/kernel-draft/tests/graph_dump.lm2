@@ -32,8 +32,7 @@ GraphDump:
             walk()
             return: out
         # The Structures open, each with its next slot and the indent of its lines, on a stack that grows. The parts of a
-        # composite name are marked joined; an index among them is printed as the former atoms [ ... ], whose ] closes.
-        # In a [...] a colon that answers no ? is the separator of a slice.
+        # composite name are marked joined; a [...] among them is printed as the former atoms [ ... ], whose ] closes.
         walk:
             size_t: room_open 16U
             @@lmx: branches (cast: (@@lmx) Memory\count_size\allocate(room_open sizeof(@)))
@@ -41,16 +40,12 @@ GraphDump:
             @size_t: indents (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
             @size_t: joined (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
             @size_t: closers (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
-            @size_t: squares (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
-            @size_t: asked (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
             size_t: depth 1U
             branches[0] := structure
             slots_at[0] := 0U
             indents[0] := 1U
             joined[0] := 0U
             closers[0] := 0U
-            squares[0] := 0U
-            asked[0] := 0U
             while: depth != 0U
                 @lmx: branch branches[depth - 1U]
                 size_t: at slots_at[depth - 1U]
@@ -68,37 +63,14 @@ GraphDump:
                 @lmx: inside 0
                 size_t: closes 0U
                 size_t: parts 0U
-                size_t: square 0U
-                if: squares[depth - 1U] != 0U
-                    if: name_word\equals(name "?") != 0
-                        asked[depth - 1U] := asked[depth - 1U] + 1U
-                    if: name_word\equals(name ":") != 0
-                        if: asked[depth - 1U] != 0U
-                            asked[depth - 1U] := asked[depth - 1U] - 1U
-                        else:
-                            indent\add(deeper)
-                            word\add("SliceSeparator atom \":\"\n")
-                            continue
-                        ---
-                    ---
                 if: joined[depth - 1U] != 0U && at != 0U && value_name\index(value name) != 0
                     indent\add(deeper)
                     word\add("atom \"[\"\n")
                     inside := (cast: (@lmx) value)
                     closes := deeper + 1U
-                    square := 1U
-                    if: counted\marked(inside) != 0U
-                        indent\add(deeper)
-                        word\add("structure fields=")
-                        decimal\add((cast: (ulonglong) counted\fields(inside)))
-                        word\add("\n")
-                        deeper := deeper + 1U
-                    ---
                 else:
                     if: value_name\composite(value name) != 0
                         parts := 1U
-                    if: value_name\index(value name) != 0
-                        square := 1U
                     inside := value_name_indent\lines(value, name, @deeper)
                 if: inside = 0
                     continue
@@ -108,8 +80,6 @@ GraphDump:
                     indents := (cast: (@size_t) address_bytes\doubled(indents, room_open * sizeof(size_t)))
                     joined := (cast: (@size_t) address_bytes\doubled(joined, room_open * sizeof(size_t)))
                     closers := (cast: (@size_t) address_bytes\doubled(closers, room_open * sizeof(size_t)))
-                    squares := (cast: (@size_t) address_bytes\doubled(squares, room_open * sizeof(size_t)))
-                    asked := (cast: (@size_t) address_bytes\doubled(asked, room_open * sizeof(size_t)))
                     room_open := room_open * 2U
                 ---
                 branches[depth] := inside
@@ -117,16 +87,12 @@ GraphDump:
                 indents[depth] := deeper
                 joined[depth] := parts
                 closers[depth] := closes
-                squares[depth] := square
-                asked[depth] := 0U
                 depth := depth + 1U
             Memory\address\free(branches)
             Memory\address\free(slots_at)
             Memory\address\free(indents)
             Memory\address\free(joined)
             Memory\address\free(closers)
-            Memory\address\free(squares)
-            Memory\address\free(asked)
             return: out
         address_bytes:
             @: address
@@ -216,8 +182,8 @@ GraphDump:
         counted:
             @lmx: counted
             return: size_t
-            # the fields printed for counted: a composite name as its parts, an index among them as [ ... ], whose
-            # fields stand between unless it is marked; the Structures still to count are on a stack
+            # the fields printed for counted: a composite name as its parts, a [...] among them as [ ... ] with its fields
+            # between; the Structures still to count are on a stack
             fields:
                 size_t: room 8U
                 @@lmx: waiting (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
@@ -248,9 +214,6 @@ GraphDump:
                                 total := total + 1U
                                 continue
                             total := total + 2U
-                            if: marked(part) != 0
-                                total := total + 1U
-                                continue
                             if: open = room
                                 @@lmx: grown (cast: (@@lmx) address_bytes\doubled(waiting, room * sizeof(@)))
                                 waiting := grown
@@ -262,16 +225,6 @@ GraphDump:
                     ---
                 Memory\address\free(waiting)
                 return: total
-            # 1 where an index holds a ? or a : of its own, so the former P0 kept it as a Structure
-            marked:
-                @@: slots (cast: (@@) counted\storage)
-                size_t: i 0U
-                while: i < length(counted)
-                    @lmx: name Names\arena_slot\lookup(arena @slots[i])
-                    if: name_word\equals(name "?") != 0 || name_word\equals(name ":") != 0
-                        return: 1
-                    i := i + 1U
-                return: 0
         ---
         # the lines of one slot; the Structure whose lines follow them and their indent, or 0
         value_name_indent:
@@ -478,7 +431,7 @@ GraphDump:
                 word\add("\"")
                 size_t: i 0U
                 while: i < count
-                    quoted\add((cast: (long) source_width\read(first + i * width, width)))
+                    quoted\add((cast: (long) source_width\read(first + i * width, width)), '"')
                     i := i + 1U
                 word\add("\"")
         ---
@@ -490,7 +443,7 @@ GraphDump:
             add:
                 if: typed = Types\arena_to_ref_lmx\character(arena)
                     word\add("'")
-                    quoted\add((cast: (long) \(cast: (@char) place)))
+                    quoted\add((cast: (long) \(cast: (@char) place)), '\'')
                     word\add("'")
                     return
                 size_t: width Types\item\bytes(typed)
@@ -539,7 +492,17 @@ GraphDump:
                 @char: buffer (cast: (@char) Memory\count_size\allocate(64U 1U))
                 if: buffer = 0
                     return
-                c.snprintf(buffer 64U "%.17g" value)
+                # the fewest digits that read back as the value
+                int: precision 1
+                c.snprintf(buffer 64U "%.*g" precision value)
+                while: precision < 17
+                    int: exact Memory\text_end_to_double\parse(buffer 0) = value
+                    if: width = sizeof(float)
+                        exact := Memory\text_end_to_float\parse(buffer 0) = (cast: (float) value)
+                    if: exact != 0
+                        break
+                    precision := precision + 1
+                    c.snprintf(buffer 64U "%.*g" precision value)
                 word\add(buffer)
                 # a floating value keeps a point, by which it stays floating when read again
                 size_t: i 0U
@@ -549,8 +512,10 @@ GraphDump:
                     word\add(".")
                 Memory\address\free(buffer)
         ---
+        # a character between marks, ' or ": the mark and the backslash escaped, as the control characters are
         quoted:
             long: code
+            char: mark
             add:
                 if: code = 0
                     word\add("\\0")
@@ -558,10 +523,13 @@ GraphDump:
                 if: code = 10
                     word\add("\\n")
                     return
+                if: code = 13
+                    word\add("\\r")
+                    return
                 if: code = 9
                     word\add("\\t")
                     return
-                if: code = 34 || code = 92
+                if: code = (cast: (long) mark) || code = 92
                     word\add("\\")
                 character\add((cast: (char) code))
         ---
@@ -580,10 +548,10 @@ GraphDump:
                 if: family = Types\arena_to_ref_lmx\quoted(arena)
                     if: target = Types\arena_to_ref_lmx\character(arena)
                         word\add("'")
-                        quoted\add((cast: (long) \(cast: (@char) literal)))
+                        quoted\add((cast: (long) \(cast: (@char) literal)), '\'')
                     else:
                         word\add("L'")
-                        quoted\add((cast: (long) \(cast: (@wchar_t) literal)))
+                        quoted\add((cast: (long) \(cast: (@wchar_t) literal)), '\'')
                     ---
                     word\add("'")
                     return

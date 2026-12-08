@@ -3,7 +3,8 @@ include: "<stddef.h>"
 # The field reader of P0 (P0-SCOPE step 4): the fields of an item, read on a stack of contexts, so the depth of a source
 # never takes the depth of the C stack. A context reads a list of fields -- the item, a headless group, the body of
 # head:, a bounded group, call or [...] -- or a run, the compact pieces of a head or of an atom; when one ends, the one
-# under it takes what it built. A comma is read in one place (separator) and never reaches the graph; := is an atom.
+# under it takes what it built. A comma is read in one place (separator) and never reaches the graph; := is an atom, and
+# so is a : with no head before it. Every [...] is read alike; what it means the builder of the clean graph decides.
 Fields:
     kind:
         int: item 0
@@ -11,10 +12,9 @@ Fields:
         int: colon 2
         int: group 3
         int: call 4
-        int: elements 5
-        int: index 6
-        int: depth 7
-        int: run 8
+        int: square 5
+        int: depth 6
+        int: run 7
     # how the context under takes what a bounded context or a run built
     then:
         int: field 0
@@ -28,9 +28,8 @@ Fields:
         int: semicolon 2
         int: closed 4
         int: skipped 8
-        int: slice 16
-        int: attached 32
-        int: blank 64
+        int: attached 16
+        int: blank 32
     document_body_level_text_count_line_column_to_int:
         @P0Document: document
         @P0Body: body
@@ -147,7 +146,7 @@ Fields:
             if: made\body = 0
                 return: 0
             # a list that keeps skipped positions expects a field from its start
-            made\expect_field := kind != Fields\kind\item && kind != Fields\kind\index
+            made\expect_field := kind != Fields\kind\item
             stream\context_count := stream\context_count + 1U
             return: made
     ---
@@ -217,7 +216,7 @@ Fields:
             if: sign = ';' && (context\kind = Fields\kind\list || context\kind = Fields\kind\colon)
                 context\closed := 1
                 return: ended()
-            int: empties context\kind != Fields\kind\item && context\kind != Fields\kind\index
+            int: empties context\kind != Fields\kind\item
             if: empties != 0 && context\expect_field != 0
                 if: place\skipped(at) != 0
                     return: 1
@@ -295,8 +294,8 @@ Fields:
             @char: text context\slice\text
             size_t: end context\end
             size_t: i context\at
-            # in an index and in an open conditional the group is a value, read without looking for its )
-            int: known context\kind = Fields\kind\index || Fields\document_body_to_size_t\pending(document context\body) != 0U
+            # in an open conditional the group is a value, read without looking for its )
+            int: known Fields\document_body_to_size_t\pending(document context\body) != 0U
             if: known != 0 && Scan\text_end_index_start_to_size_t\count_line_breaks(text, end, i + 1U) = 0U
                 return: Fields\document_context_kind_open_then_to_int\returned(document, context, Fields\kind\group, i, Fields\then\field)
             size_t: close 0U
@@ -307,12 +306,12 @@ Fields:
             if: known = 0 && stop < end && text[stop] = ':' && (stop + 1U >= end || (text[stop + 1U] != ':' && text[stop + 1U] != '='))
                 return: Fields\document_context_start_stop_then_to_int\head(document, context, i, stop, Fields\then\colon_head)
             return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\group, i, close, Fields\then\field)
-        # [ where a field starts: a group of elements
+        # [ where a field starts: a [...] of its own
         square:
             size_t: close 0U
             if: Scan\document_slice_end_open_out_close_to_int\bracket(document, context\slice, context\end, context\at, @close) = 0
                 return: 1
-            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\elements, context\at, close, Fields\then\field)
+            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, context\at, close, Fields\then\field)
         # a head span and what follows it: a colon Frame, a call, a mark of the reader, or atoms
         head:
             @char: text context\slice\text
@@ -328,9 +327,8 @@ Fields:
                 context\at := i
                 context\expect_field := 0
                 return: span\atom(start i)
-            int: indexed context\kind = Fields\kind\index
             int: pending Fields\document_body_to_size_t\pending(document context\body) != 0U
-            if: i > start && i < end && text[i] = ':' && (i + 1U >= end || (text[i + 1U] != ':' && text[i + 1U] != '=')) && indexed = 0 && pending = 0
+            if: i > start && i < end && text[i] = ':' && (i + 1U >= end || (text[i + 1U] != ':' && text[i + 1U] != '=')) && pending = 0
                 if: quoted != 0
                     return: Fields\document_context_start_stop_then_to_int\quoted(document, context, start, i, Fields\then\colon_head)
                 return: Fields\document_context_start_stop_implicit_to_int\colon_head(document context start i bare)
@@ -338,16 +336,11 @@ Fields:
                 if: quoted != 0
                     return: Fields\document_context_start_stop_then_to_int\quoted(document, context, start, i, Fields\then\call_head)
                 return: Fields\document_context_start_stop_implicit_to_int\call_head(document context start i bare)
-            # in an index a colon at a field start separates the fields of a slice, one colon each
-            if: i = start && text[start] = ':' && indexed != 0 && (start + 1U >= end || text[start + 1U] != '=')
-                return: slices()
             size_t: stop i
-            if: stop = start && start + 1U < end && text[start] = ':' && text[start + 1U] = ':' && (start + 2U >= end || text[start + 2U] != ':')
+            if: stop = start && start + 1U < end && text[start] = ':' && (text[start + 1U] = ':' || text[start + 1U] = '=')
                 stop := start + 2U
-            if: stop = start && start + 1U < end && text[start] = ':' && text[start + 1U] = '='
-                stop := start + 2U
-            # an ordinary ? asks, and while it is open a colon answers it
-            if: stop = start && (text[start] = '?' || (pending != 0 && text[start] = ':' && (start + 1U >= end || (text[start + 1U] != ':' && text[start + 1U] != '='))))
+            # an ordinary ? asks, and while it is open a : answers it; any other : with no head before it is an atom
+            if: stop = start && (text[start] = '?' || text[start] = ':')
                 context\at := start + 1U
                 context\expect_field := 0
                 return: place\marked(start)
@@ -358,8 +351,8 @@ Fields:
                     return: fault\refused(start, 33, "unmatched closing brace")
                 return: fault\refused(start, 6, "unexpected character in field list")
             if: quoted != 0
-                # in an index the colon of a slice may follow a quoted token directly
-                if: indexed = 0 || stop >= end || text[stop] != ':'
+                # a : may follow a quoted token directly
+                if: stop >= end || text[stop] != ':'
                     size_t: after stop
                     if: Scan\document_slice_end_cursor_to_int\bounded(document context\slice end @after) = 0
                         return: 1
@@ -370,25 +363,6 @@ Fields:
             context\at := stop
             context\expect_field := 0
             return: Fields\document_context_start_stop_implicit_to_int\atoms(document context start stop bare)
-        # the colons of a slice, or the one that answers a conditional
-        slices:
-            @char: text context\slice\text
-            size_t: start context\at
-            size_t: stop start + 1U
-            while: stop < context\end && text[stop] = ':'
-                stop := stop + 1U
-            context\at := stop
-            context\expect_field := 0
-            if: stop = start + 1U && Fields\document_body_to_size_t\pending(document context\body) != 0U
-                return: place\marked(start)
-            size_t: i start
-            while: i < stop
-                if: place\marked(i) != 0
-                    return: 1
-                @P0Field: made context\body\fields + (context\body\count - 1U)
-                made\flags := Fields\flag\slice
-                i := i + 1U
-            return: 0
         # The compact pieces of a run: a counted group or a [...] is a context of its own, whose Structure becomes a part
         piece:
             @char: text context\slice\text
@@ -461,44 +435,15 @@ Fields:
             # a [...] after \ is a step of the path, and the word after it belongs to the same step
             if: joined != 0 && text[i - 1U] = '\\'
                 context\step_end := after
-            int: kind Fields\kind\index
             if: prefix != 0
-                kind := Fields\kind\elements
                 context\prefix_end := after
             else:
                 context\prefix_chain := 0
             context\after_count := 0
-            if: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, kind, i, close, Fields\then\part) != 0
+            if: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, i, close, Fields\then\part) != 0
                 return: 1
             @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
             made\joined := joined
-            return: 0
-        # the colons of an index that answer no question separate the fields of a slice, three at most
-        sliced:
-            @P0Body: body context\body
-            size_t: separators 0U
-            size_t: open 0U
-            size_t: i 0U
-            while: i < body\count
-                @P0Field: field body\fields + i
-                i := i + 1U
-                if: field\name = document\stream\question
-                    open := open + 1U
-                if: field\name = document\stream\colon
-                    if: (field\flags & Fields\flag\slice) != 0
-                        separators := separators + 1U
-                    else:
-                        if: open != 0U
-                            open := open - 1U
-                        else:
-                            field\flags := field\flags | Fields\flag\slice
-                            separators := separators + 1U
-                        ---
-                    ---
-                if: separators > 2U
-                    Parser\document_code_line_column_message\set_diagnostic(document, 6, field\line, field\column, "a third slice separator in an index")
-                    return: 1
-                ---
             return: 0
         # a context ends: what it built goes to the one under it
         ended:
@@ -581,20 +526,27 @@ Fields:
             return: pushed\run(Fields\then\atoms)
         # a run for the head of a Frame, whose colon stands at stop
         colon_head:
-            return: pushed\run(Fields\then\colon_head)
-        # a run for the head of a call, whose ( stands at stop; the operators before the receiver stay fields
+            return: pushed\headed(Fields\then\colon_head)
+        # a run for the head of a call, whose ( stands at stop
         call_head:
-            size_t: receiver Fields\document_context_start_stop_to_size_t\receiver(document context start stop)
-            if: document\code != 0
-                return: 1
-            if: receiver > start
-                context\at := receiver
-                context\expect_field := 0
-                return: Fields\document_context_start_stop_implicit_to_int\atoms(document context start receiver 0)
-            return: pushed\run(Fields\then\call_head)
+            return: pushed\headed(Fields\then\call_head)
         pushed:
             int: then
             return: int
+            # the operators written before a head stay fields; a number is no head, and its : or ( is read on its own
+            headed:
+                size_t: base Scan\document_slice_start_stop_to_size_t\head_base(document context\slice start stop)
+                if: document\code != 0
+                    return: 1
+                if: base > start
+                    context\at := base
+                    context\expect_field := 0
+                    return: Fields\document_context_start_stop_implicit_to_int\atoms(document context start base 0)
+                if: Scan\text_end_index_start_to_int\number_at(context\slice\text, stop, start) != 0
+                    context\at := stop
+                    context\expect_field := 0
+                    return: Fields\document_context_start_stop_implicit_to_int\atoms(document context start stop 0)
+                return: run()
             run:
                 if: Fields\document_context_start_stop_then_to_int\head(document context start stop then) != 0
                     return: 1
@@ -626,33 +578,6 @@ Fields:
             if: head = 0
                 return: Parser\document_to_int\out_of_memory(document)
             return: Fields\document_context_head_mark_then_to_int\headed(document context head stop then)
-    ---
-    document_context_start_stop_to_size_t:
-        @P0Document: document
-        @P0Context: context
-        size_t: start
-        size_t: stop
-        return: size_t
-        # where the receiver of a call starts in its head span: past the operators written before it, its indexes kept
-        receiver:
-            @char: text context\slice\text
-            size_t: found start
-            size_t: i start
-            while: i < stop
-                size_t: next 0U
-                if: text[i] = '['
-                    if: Scan\document_slice_end_open_out_close_to_int\bracket(document context\slice stop i @next) = 0
-                        return: start
-                    i := next + 1U
-                    continue
-                if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document context\slice stop i @next) = 0
-                    return: start
-                if: next <= i || next >= stop
-                    break
-                if: Scan\character\is_depth_operator_byte(text[i]) != 0
-                    found := next
-                i := next
-            return: found
     ---
     document_context_kind_open_close_then_to_int:
         @P0Document: document
@@ -777,7 +702,7 @@ Fields:
                 if: parts_end() != 0
                     return: 1
                 ---
-            below\expect_field := child\closed != 0 && below\kind != Fields\kind\item && below\kind != Fields\kind\index
+            below\expect_field := child\closed != 0 && below\kind != Fields\kind\item
             if: child\closed != 0 && below\kind = Fields\kind\item
                 below\headless := 1
             return: 0
@@ -835,10 +760,8 @@ Fields:
                 below\depth_end := close + 1U
                 below\expect_field := 0
                 return: 0
-            if: child\kind = Fields\kind\index && Fields\document_context_to_int\sliced(document child) != 0
-                return: 1
             @lmx: name 0
-            if: child\kind = Fields\kind\elements || child\kind = Fields\kind\index
+            if: child\kind = Fields\kind\square
                 name := document\stream\square
             @lmx: made Parser\document_body_to_ref_lmx\close(document child\body)
             if: made = 0 || Parser\document_body_value_name\field(document, below\body, (cast: (@byte) made), name) != 0
@@ -991,7 +914,7 @@ Fields:
                 @P0Field: field body\fields + i
                 if: field\name = document\stream\question
                     open := open + 1U
-                if: field\name = document\stream\colon && (field\flags & Fields\flag\slice) = 0 && open != 0U
+                if: field\name = document\stream\colon && open != 0U
                     open := open - 1U
                 i := i + 1U
             return: open
@@ -1000,12 +923,14 @@ Fields:
         @P0Document: document
         @P0Body: body
         # The conditional boundaries of one level (grammar, conditionals): a ? needs its condition and a : both arms, no
-        # separator between them. The first fault waits until the whole source is read.
+        # separator between them. A : with no ? open is an atom of its own. The first fault waits until the whole source
+        # is read.
         conditionals:
             if: body\questions = 0U || document\late_code != 0
                 return
             @P0Field: prior 0
             @P0Field: asked 0
+            @P0Field: answer 0
             size_t: open 0U
             size_t: i 0U
             while: i < body\count
@@ -1014,10 +939,9 @@ Fields:
                 if: field\name = document\stream\hash
                     continue
                 int: question field\name = document\stream\question
-                int: colon field\name = document\stream\colon && (field\flags & Fields\flag\slice) = 0
-                int: slice field\name = document\stream\colon && (field\flags & Fields\flag\slice) != 0
-                int: after_colon prior != 0 && prior\name = document\stream\colon && (prior\flags & Fields\flag\slice) = 0
-                if: after_colon != 0 && slice != 0
+                int: colon field\name = document\stream\colon && open != 0U
+                # a : right after the one that answered leaves the else arm empty
+                if: answer != 0 && prior = answer && field\name = document\stream\colon
                     late\fault(field "empty conditional else-arm")
                     return
                 if: question != 0
@@ -1030,17 +954,13 @@ Fields:
                     if: prior = 0 || prior\name = document\stream\question
                         late\fault(field "empty conditional then-arm")
                         return
-                    if: prior\name = document\stream\colon
-                        late\fault(field "empty conditional else-arm")
-                        return
                     if: (field\flags & Fields\flag\separated) != 0
                         late\fault(field "empty conditional else-arm before a separator")
                         return
-                    if: open != 0U
-                        open := open - 1U
-                    ---
+                    open := open - 1U
+                    answer := field
                 prior := field
-            if: prior != 0 && prior\name = document\stream\colon && (prior\flags & Fields\flag\slice) = 0
+            if: answer != 0 && prior = answer
                 late\fault(prior "conditional colon without an else arm")
                 return
             if: open != 0U
@@ -1059,8 +979,8 @@ Fields:
         @P0Document: document
         @P0Body: body
         return: @P0Body
-        # The body with the segments a ; parts grouped as Structures (grammar 2.3); a blank line and the colon of a slice
-        # bound the segments. The body itself where no ; parts any two of its fields.
+        # The body with the segments a ; parts grouped as Structures (grammar 2.3); a blank line bounds the segments. The
+        # body itself where no ; parts any two of its fields.
         segmented:
             int: parted 0
             size_t: i 0U
@@ -1077,17 +997,13 @@ Fields:
             size_t: first 0U
             while: first < body\count
                 size_t: stop first
-                while: stop < body\count && (body\fields[stop]\flags & Fields\flag\slice) = 0
+                while: stop < body\count
                     stop := stop + 1U
                     if: (body\fields[stop - 1U]\flags & Fields\flag\blank) != 0
                         break
                     ---
                 if: Fields\document_body_first_stop_made_to_int\grouped(document body first stop made) != 0
                     return: 0
-                if: stop < body\count && (body\fields[stop]\flags & Fields\flag\slice) != 0
-                    if: Fields\document_body_field_to_int\copied(document, made, body\fields + stop) != 0
-                        return: 0
-                    stop := stop + 1U
                 first := stop
             return: made
     ---
@@ -1095,8 +1011,7 @@ Fields:
         @P0Document: document
         @P0Field: field
         return: int
-        # an atom of an operator sign -- a lone : separates a slice or answers a ? -- or a Frame headed by one, as .(2)+
-        # makes
+        # an atom of an operator sign, a lone : among them, or a Frame headed by one, as .(E) and -: are
         operator_sign:
             @KernelArena: arena document\arena
             @lmx: word field\name
@@ -1117,8 +1032,6 @@ Fields:
                     return: 0
                 ---
             char: first \(cast: (@char) word\storage)
-            if: first = ':' && length(word) = 1U
-                return: 0
             return: Scan\character\is_depth_operator_byte(first) != 0 || first = '?' || first = '.' || first = '@' || first = '\\' || first = ':'
     ---
     field_to_int:

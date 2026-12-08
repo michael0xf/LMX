@@ -548,8 +548,6 @@ tests/parser/current/double_colon_compact.lmxstructure fields=3
   atom "Name"
   atom "::"
   atom "A"
-== 167 51 14 0 0 0 0 0
-tests/parser/current/double_colon_three_refused.lmxREFUSED 6 1:6
 == 168 49 90 0 0 0 0 0
 tests/parser/current/double_colon_assign_kept.lmxstructure fields=6
   atom "Name"
@@ -1278,8 +1276,6 @@ tests/parser/current/operand_depth_one_tokens.lmxstructure fields=15
   atom "2."
   atom "="
   atom "3"
-== 267 50 14 0 0 0 0 0
-tests/parser/current/operand_depth_designators.lmxREFUSED 6 6:7
 == 268 57 84 0 0 0 0 0
 tests/parser/current/operand_depth_missing_designator.lmxstructure fields=2
   atom "a"
@@ -1361,161 +1357,6 @@ tests/parser/current/conditional_missing_colon.lmxREFUSED 6 1:11
 tests/parser/current/conditional_missing_then.lmxREFUSED 6 1:13
 == 272 49 15 0 0 0 0 0
 tests/parser/current/conditional_missing_else.lmxREFUSED 6 1:15
-== 273 37 3108 0 0 0 0 0
-tests/parser/current/slice_fields.lmxstructure fields=13
-  frame head="omitted" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=3
-      SliceSeparator atom ":"
-      SliceSeparator atom ":"
-      atom "2"
-    atom "]"
-  frame head="negative" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=6
-      atom "5"
-      SliceSeparator atom ":"
-      atom "1"
-      SliceSeparator atom ":"
-      atom "-"
-      atom "1"
-    atom "]"
-  frame head="emptyGroups" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=3
-      structure fields=0
-      SliceSeparator atom ":"
-      structure fields=0
-    atom "]"
-  frame head="bound" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=7
-      atom "flag"
-      atom "?"
-      atom "1"
-      atom ":"
-      atom "2"
-      SliceSeparator atom ":"
-      atom "6"
-    atom "]"
-  frame head="grouped" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=3
-      structure fields=5
-        atom "flag"
-        atom "?"
-        atom "1"
-        atom ":"
-        atom "2"
-      SliceSeparator atom ":"
-      atom "6"
-    atom "]"
-  frame head="stop" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=7
-      atom "1"
-      SliceSeparator atom ":"
-      atom "flag"
-      atom "?"
-      atom "5"
-      atom ":"
-      atom "6"
-    atom "]"
-  frame head="nested" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=6
-      atom "a"
-      atom "["
-      structure fields=3
-        SliceSeparator atom ":"
-        SliceSeparator atom ":"
-        atom "2"
-      atom "]"
-      SliceSeparator atom ":"
-      atom "6"
-    atom "]"
-  frame head="signature" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=2
-      structure fields=3
-        atom "a"
-        atom "::"
-        atom "T"
-      SliceSeparator atom ":"
-    atom "]"
-  frame head="outer" body=structure fields=11
-    atom "flag"
-    atom "?"
-    atom "values"
-    atom "["
-    structure fields=3
-      atom "1"
-      SliceSeparator atom ":"
-      atom "3"
-    atom "]"
-    atom ":"
-    atom "values"
-    atom "["
-    structure fields=3
-      atom "2"
-      SliceSeparator atom ":"
-      atom "6"
-    atom "]"
-  frame head="calls" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=5
-      frame head="f" body=structure fields=1
-        atom "x"
-      SliceSeparator atom ":"
-      frame head="g" body=structure fields=1
-        atom "y"
-      SliceSeparator atom ":"
-      frame head="step" body=structure fields=1
-        atom "z"
-    atom "]"
-  frame head="protected" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=3
-      atom "`a::b`"
-      SliceSeparator atom ":"
-      atom ""c:d""
-    atom "]"
-  frame head="index" body=structure fields=5
-    atom "values"
-    atom "["
-    atom "-"
-    atom "1"
-    atom "]"
-  frame head="zeroStep" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=3
-      SliceSeparator atom ":"
-      SliceSeparator atom ":"
-      atom "0"
-    atom "]"
-== 274 46 202 0 0 0 0 0
-tests/parser/current/slice_omissions_spans.lmxstructure fields=1
-  frame head="r" body=structure fields=4
-    atom "values"
-    atom "["
-    structure fields=3
-      SliceSeparator atom ":"
-      SliceSeparator atom ":"
-      atom "2"
-    atom "]"
-== 275 50 15 0 0 0 0 0
-tests/parser/current/slice_too_many_separators.lmxREFUSED 6 1:16
 == 276 61 14 0 0 0 0 0
 tests/parser/current/slice_cannot_close_outer_conditional.lmxREFUSED 6 1:9
 == 277 61 15 0 0 0 0 0
@@ -2008,17 +1849,6 @@ tests/parser/current/group_line_in_index_two.lmxstructure fields=1
       atom "a"
       atom "b"
     atom "]"
-== 328 50 209 0 0 0 0 0
-tests/parser/current/group_line_in_index_slice.lmxstructure fields=1
-  frame head="y" body=structure fields=4
-    atom "x"
-    atom "["
-    structure fields=3
-      structure fields=1
-        atom "a"
-      SliceSeparator atom ":"
-      atom "b"
-    atom "]"
 == 329 50 122 0 0 0 0 0
 tests/parser/current/group_line_in_index_empty.lmxstructure fields=1
   frame head="y" body=structure fields=4
@@ -2395,29 +2225,6 @@ tests/parser/current/assign_kept_head_double_colon.lmxstructure fields=3
     atom "Model"
   atom "::"
   atom "p"
-== 413 42 127 0 0 0 0 0
-tests/parser/current/assign_kept_slice.lmxstructure fields=4
-  atom "x"
-  atom "["
-  structure fields=3
-    atom "a"
-    SliceSeparator atom ":"
-    atom "b"
-  atom "]"
-== 414 55 183 0 0 0 0 0
-tests/parser/current/assign_kept_index_group_assign.lmxstructure fields=4
-  atom "x"
-  atom "["
-  structure fields=3
-    structure fields=3
-      atom "a"
-      atom ":="
-      atom "b"
-    SliceSeparator atom ":"
-    atom "c"
-  atom "]"
-== 415 57 14 0 0 0 0 0
-tests/parser/current/assign_colon_space_equal_refused.lmxREFUSED 6 1:9
 == 416 53 240 0 0 0 0 0
 tests/parser/current/depth_line_exact_with_spaces.lmxstructure fields=1
   frame head="x" body=structure fields=5
@@ -2454,6 +2261,16 @@ tests/parser/current/depth_line_bracket_unclosed_refused.lmxREFUSED 33 1:8
 tests/parser/current/depth_line_bracket_then_close_refused.lmxREFUSED 33 1:8
 == 424 49 14 0 0 0 0 0
 tests/parser/current/depth_line_unclosed_kept.lmxREFUSED 5 1:7
+== 425 54 204 0 0 0 0 0
+tests/parser/current/depth_line_bracket_group_kept.lmxstructure fields=1
+  frame head="x" body=structure fields=4
+    atom "a"
+    frame head="." body=structure fields=1
+      atom "0"
+    Square structure fields=2
+      atom "+"
+      atom "-"
+    atom "b"
 == 442 48 15 1 0 0 0 0
 tests/parser/current/parts_newline_in_string.lmxREFUSED 19 2:8
 == 443 48 15 1 0 0 0 0
@@ -2811,3 +2628,47 @@ tests/parser/current/assign_call_semicolon_segments.lmxstructure fields=1
       atom "b"
       atom ":="
       atom "2"
+== 562 64 816 0 0 0 0 0
+tests/parser/current/operand_depth_designators_without_line6.lmxstructure fields=30
+  atom "a"
+  atom "`.operator`"
+  atom "b"
+  atom "a"
+  atom "+"
+  frame head="c.field" body=structure fields=1
+    atom "b"
+  frame head="@(N)c.FILE" body=structure fields=1
+    atom "p"
+  atom "1"
+  frame head="." body=structure fields=1
+    atom "3"
+  atom "+"
+  atom "2"
+  frame head="." body=structure fields=1
+    atom "2"
+  atom "+"
+  atom "3"
+  atom "1"
+  frame head="." body=structure fields=1
+    atom "3"
+  atom "+"
+  atom "2"
+  frame head="." body=structure fields=1
+    atom "2"
+  atom "+"
+  atom "3"
+  atom "a"
+  frame head="." body=structure fields=1
+    frame head="probe" body=structure fields=4
+      atom "j"
+      atom "["
+      atom "0"
+      atom "]"
+  atom "Lib"
+  atom "\"
+  atom "op"
+  atom "b"
+  frame head="." body=structure fields=1
+    atom "3"
+  atom "+"
+  atom "2"

@@ -4,7 +4,7 @@ include: "<stddef.h>"
 # (lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py) names a source of tests/parser; it is parsed and its graph
 # printed as the former P0 printed trees, or its refusal as `REFUSED code line:column` -- read whole, in every split of
 # parts, or waiting at the written place. Every failing source is printed with its record number, the first three with
-# what was read; then a[i], a [i] and a([i]) are three graphs, and the comma rule and .(E) give theirs.
+# what was read; then a[i], a [i] and a([i]) are three graphs, and the comma rule, .(E), the squares and heads give theirs.
 ParserSetCheck:
     return: int
     run:
@@ -265,6 +265,43 @@ ParserSetCheck:
                 return: 42
             if: text_expected\differs(".(1)[i]\n" "structure fields=2\n  frame head=\".\" body=structure fields=1\n    atom \"1\"\n  Square structure fields=1\n    atom \"i\"\n") != 0
                 return: 43
+            # squares and heads read by the general parser (grammar 5.5.1 and 5.7)
+            if: text_expected\differs("x: values[-1:1:0]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=9\n    atom \"values\"\n    atom \"[\"\n    atom \"-\"\n    atom \"1\"\n    atom \":\"\n    atom \"1\"\n    atom \":\"\n    atom \"0\"\n    atom \"]\"\n") != 0
+                return: 44
+            if: text_expected\differs("x: values[-1 : 1 : 0]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=9\n    atom \"values\"\n    atom \"[\"\n    atom \"-\"\n    atom \"1\"\n    atom \":\"\n    atom \"1\"\n    atom \":\"\n    atom \"0\"\n    atom \"]\"\n") != 0
+                return: 45
+            if: text_expected\differs("x: values[flag ? 1 : 2:6]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=10\n    atom \"values\"\n    atom \"[\"\n    atom \"flag\"\n    atom \"?\"\n    atom \"1\"\n    atom \":\"\n    atom \"2\"\n    atom \":\"\n    atom \"6\"\n    atom \"]\"\n") != 0
+                return: 46
+            if: text_expected\differs("x: a[::2]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"a\"\n    atom \"[\"\n    atom \"::\"\n    atom \"2\"\n    atom \"]\"\n") != 0
+                return: 47
+            if: text_expected\differs("x: a[i : j]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=6\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \":\"\n    atom \"j\"\n    atom \"]\"\n") != 0
+                return: 48
+            if: text_expected\differs("x: a[-i:]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"a\"\n    atom \"[\"\n    atom \"-\"\n    frame head=\"i\" body=structure fields=0\n    atom \"]\"\n") != 0
+                return: 49
+            if: text_expected\differs("x: [i:j]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=1\n      frame head=\"i\" body=structure fields=1\n        atom \"j\"\n") != 0
+                return: 50
+            if: text_expected\differs("x: 1(y)\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"1\"\n    structure fields=1\n      atom \"y\"\n") != 0
+                return: 51
+            if: text_expected\differs("x : y\n" "structure fields=3\n  atom \"x\"\n  atom \":\"\n  atom \"y\"\n") != 0
+                return: 52
+            if: text_expected\differs("a .(0): f()\n" "structure fields=4\n  atom \"a\"\n  frame head=\".\" body=structure fields=1\n    atom \"0\"\n  atom \":\"\n  frame head=\"f\" body=structure fields=0\n") != 0
+                return: 53
+            if: text_expected\differs("f(a, -1:2)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=4\n      atom \"-\"\n      atom \"1\"\n      atom \":\"\n      atom \"2\"\n") != 0
+                return: 54
+            if: text_expected\differs("A [*] B\n" "structure fields=3\n  atom \"A\"\n  Square structure fields=1\n    atom \"*\"\n  atom \"B\"\n") != 0
+                return: 55
+            if: text_expected\differs("A [*: ()] B\n" "structure fields=3\n  atom \"A\"\n  Square structure fields=1\n    frame head=\"*\" body=structure fields=1\n      structure fields=0\n  atom \"B\"\n") != 0
+                return: 56
+            if: text_expected\differs("A [*: -> 1 0] B\n" "structure fields=3\n  atom \"A\"\n  Square structure fields=1\n    frame head=\"*\" body=structure fields=3\n      atom \"->\"\n      atom \"1\"\n      atom \"0\"\n  atom \"B\"\n") != 0
+                return: 57
+            if: text_expected\differs("x: [*: 1:0, 2:1]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=1\n      frame head=\"*\" body=structure fields=2\n        structure fields=3\n          atom \"1\"\n          atom \":\"\n          atom \"0\"\n        structure fields=3\n          atom \"2\"\n          atom \":\"\n          atom \"1\"\n") != 0
+                return: 58
+            if: text_expected\differs("A [+: 1:0; reduce := min] B\n" "structure fields=3\n  atom \"A\"\n  Square structure fields=4\n    frame head=\"+\" body=structure fields=3\n      atom \"1\"\n      atom \":\"\n      atom \"0\"\n    atom \"reduce\"\n    atom \":=\"\n    atom \"min\"\n  atom \"B\"\n") != 0
+                return: 59
+            if: text_expected\differs("x: [*(1:0)]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"*\"\n      structure fields=3\n        atom \"1\"\n        atom \":\"\n        atom \"0\"\n") != 0
+                return: 60
+            if: text_expected\differs("x: values[-1:]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=6\n    atom \"values\"\n    atom \"[\"\n    atom \"-\"\n    atom \"1\"\n    atom \":\"\n    atom \"]\"\n") != 0
+                return: 61
             return: 0
         text_expected:
             @char: text

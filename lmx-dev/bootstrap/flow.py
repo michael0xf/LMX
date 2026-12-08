@@ -8,6 +8,7 @@ zero-iteration path, and a recursive edge contributes no unproved writes.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+from itertools import compress
 import json
 import os
 import time
@@ -83,7 +84,31 @@ class _NoMatch(Exception):
     """A recorded footprint does not match the current state, so the memo cannot be used."""
 
 
+def _changed(before: dict, after: dict):
+    """The keys of two dicts whose entries may differ: those not held as the same key and value objects in both.  The
+    comparison is of identities alone, so it calls no hash or equality of the keys."""
+    if before is after:
+        return ()
+    old = set(zip(map(id, before), map(id, before.values())))
+    new = set(zip(map(id, after), map(id, after.values())))
+    differing = {key for key, _ in old ^ new}
+    if not differing:
+        return ()
+    return [key for entries in (before, after) for key in entries if id(key) in differing]
+
+
 MEMO_REPORT: dict = {}
+
+
+def _first_of(outer: dict, inner: dict) -> dict:
+    """The union of two footprints, where the outer entries come first; it reuses the larger dict, so a chain of nested
+    regions passes each entry up at the cost of the smaller side."""
+    if len(inner) > len(outer):
+        inner.update(outer)
+        return inner
+    for key in inner.keys() - outer.keys():
+        outer[key] = inner[key]
+    return outer
 
 
 @dataclass
@@ -105,12 +130,17 @@ class _Recorder:
     owners: dict = field(default_factory=dict)
     snapshot: dict = field(default_factory=dict)
     active_snapshot: dict = field(default_factory=dict)
-    rid: int = 0    # start order on the recorder stack; a later recorder has a larger rid
+    recursions: int = 0  # the recursive calls counted when it began
+    shape: tuple = ()    # the lexical bindings of its context, owner and kind
 
 
 @dataclass(frozen=True, slots=True)
 class _Memo:
-    """A region outcome in symbolic form: the footprint to check, the effects to replay, and the returned value."""
+    """A region outcome in symbolic form: the footprint to check, the effects to replay, and the returned value.
+
+    A region that met no call already on the stack depends on the state only through its footprint and on the stack only
+    through its callees (itself among them): it is found by its footprint, whatever the call state, and replays where none
+    of them is on the stack.  A recursive region replays at its call state, with the stack answering as in deps."""
 
     footprint: tuple
     owners: tuple
@@ -121,6 +151,9 @@ class _Memo:
     width: int
     deps: tuple
     entry: tuple
+    callees: int = 0
+    off: int = 0         # the targets a replay needs off the stack
+    recursive: bool = True
 
 
 def _number_table(state: State, context: Context) -> dict:
@@ -265,11 +298,17 @@ class _Analysis:
         self.started = time.monotonic() if diagnostics else 0.0
         self.next_progress = self.started
         self.recorders: list[_Recorder] = []
-        self.recorder_serial = 0
-        # the innermost recorder's rid at the last touch of a place or an owner: every recorder with an rid up to it has seen it
-        self.last_touch: dict[Place, int] = {}
-        self.last_owner: dict[Scope, int] = {}
         self.memo: dict[Scope, dict[tuple, list[_Memo]]] = {}
+        # the regions that met no call on the stack, by target and binding shape, then by the places they read
+        self.free: dict[tuple, dict] = {}
+        # the targets on the call stack, one bit each; of the open region, the targets it has called and those the
+        # memos it replayed need off the stack; and the recursive calls counted so far
+        self.target_bits: dict[Scope, int] = {}
+        self.stack_counts: dict[Scope, int] = {}
+        self.stack_targets = 0
+        self.collected = 0
+        self.kept_off = 0
+        self.recursions = 0
         # A large entry stores millions of references to a few thousand memo symbols and cell shapes: equal symbols are
         # one object, and each distinct shape of a call state is one bit of its set
         self.symbols: dict = {}
@@ -278,38 +317,34 @@ class _Analysis:
         self.memo_verify = self.memo_enabled and os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO_VERIFY") == "1"
         self.callback_touches = 0
         self.backedges = 0
-        self.memo_stats = {"regions": 0, "stored": 0, "hits": 0, "refused": 0, "invalid": 0,
+        self.memo_stats = {"regions": 0, "stored": 0, "hits": 0, "free_hits": 0, "refused": 0, "invalid": 0,
                            "verified": 0, "mismatches": 0, "unrecorded": 0}
         self.memo_mismatch_log: list[dict] = []
 
     def _touch(self, place: Place, state: State) -> None:
-        # Recorders are a stack in rid order. A recorder that started after the last touch of this place has not seen it;
-        # every older recorder on the stack has, so only the recorders above that point are visited.
-        recorders = self.recorders
-        if not recorders:
-            return
-        last = self.last_touch.get(place, 0)
-        index = len(recorders) - 1
-        while index >= 0 and recorders[index].rid > last:
-            if place not in recorders[index].pre:
-                recorders[index].pre[place] = state.cells.get(place)
-            index -= 1
-        self.last_touch[place] = recorders[-1].rid
+        # a touch is recorded in the innermost region; the region passes it to the one around it when it ends
+        if self.recorders:
+            pre = self.recorders[-1].pre
+            if place not in pre:
+                pre[place] = state.cells.get(place)
 
     def _touch_owner(self, owner: Scope, state: State) -> None:
-        recorders = self.recorders
-        if not recorders:
-            return
-        last = self.last_owner.get(owner, 0)
-        index = len(recorders) - 1
-        while index >= 0 and recorders[index].rid > last:
-            if owner not in recorders[index].owners:
-                recorders[index].owners[owner] = state.active.get(owner)
-            index -= 1
-        self.last_owner[owner] = recorders[-1].rid
+        if self.recorders:
+            owners = self.recorders[-1].owners
+            if owner not in owners:
+                owners[owner] = state.active.get(owner)
+
+    def _close_region(self) -> None:
+        """The innermost region ends: what it saw first the region around it has seen first too, unless it had already."""
+        child = self.recorders.pop()
+        if self.recorders:
+            parent = self.recorders[-1]
+            parent.pre = _first_of(parent.pre, child.pre)
+            parent.owners = _first_of(parent.owners, child.owners)
 
     def _mark_backedge(self) -> None:
         self.backedges += 1
+        self.recursions += 1
 
     def _stack_query(self, key: tuple) -> bool:
         """Whether a call state is on the call stack. Each enclosing region records the dependency this query has on the
@@ -328,10 +363,18 @@ class _Analysis:
             del self.call_positions[key]
 
     def _memo_begin(self, target: Scope, context: Context, state: State, key: tuple) -> _Recorder:
-        self.recorder_serial += 1
         return _Recorder(target, self.serial, _number_table(state, context), self.callback_touches,
-                         key=key, depth=len(self.calls),
-                         snapshot=dict(state.cells), active_snapshot=dict(state.active), rid=self.recorder_serial)
+                         key=key, depth=len(self.calls), snapshot=dict(state.cells), active_snapshot=dict(state.active),
+                         recursions=self.recursions, shape=self._shape(context))
+
+    def _target_bit(self, target: Scope) -> int:
+        bit = self.target_bits.get(target)
+        if bit is None:
+            bit = self.target_bits[target] = 1 << len(self.target_bits)
+        return bit
+
+    def _shape(self, context: Context) -> tuple:
+        return tuple((id(owner), space) for owner, (space, _) in context.bindings.items())
 
     def _memo_find(self, target: Scope, context: Context, state: State, call_state: tuple):
         entries = self.memo.get(target, {}).get(call_state)
@@ -339,11 +382,53 @@ class _Analysis:
             return None
         table = _number_table(state, context)
         for memo in entries:
+            if self.stack_targets & memo.off:
+                continue
             if any(bool(self.call_positions.get(key)) != on_stack for key, on_stack in memo.deps):
                 continue
             if self._memo_matches(memo, state, context, table):
                 return memo
         return None
+
+    def _free_find(self, target: Scope, context: Context, state: State):
+        """A region that met no call on the stack, whose places and owners hold what it read."""
+        groups = self.free.get((target, self._shape(context)))
+        if not groups:
+            return None
+        table = _number_table(state, context)
+        for order, owner_order, entries in groups.values():
+            try:
+                cells = []
+                for place_symbol in order:
+                    cell = state.cells.get(_concrete_place(place_symbol, state, context, None))
+                    cells.append(None if cell is None else _sym_cell(cell, table))
+                owners = []
+                for owner in owner_order:
+                    current = state.active.get(owner)
+                    owners.append(None if current is None else table.get(current, ("raw", current)))
+                found = entries.get((tuple(cells), tuple(owners)), ())
+            except (_NoMatch, TypeError):   # TypeError: a pending initializer is an unhashable Expr
+                continue
+            for memo in found:
+                if not self.stack_targets & memo.off:
+                    return memo
+        return None
+
+    def _free_add(self, key: tuple, memo: _Memo) -> bool:
+        try:
+            places = tuple(place for place, _ in memo.footprint)
+            owners = tuple(owner for owner, _ in memo.owners)
+            groups = self.free.setdefault(key, {})
+            group = groups.get((frozenset(places), frozenset(owners)))
+            if group is None:
+                group = groups[frozenset(places), frozenset(owners)] = (places, owners, {})
+            order, owner_order, entries = group
+            cells, pre = dict(memo.footprint), dict(memo.owners)
+            entries.setdefault((tuple(cells[place] for place in order), tuple(pre[owner] for owner in owner_order)),
+                               []).append(memo)
+            return True
+        except TypeError:   # a pending initializer is an unhashable Expr
+            return False
 
     def _memo_matches(self, memo: _Memo, state: State, context: Context, table: dict) -> bool:
         for owner, symbol in memo.owners:
@@ -388,15 +473,19 @@ class _Analysis:
 
     def _memo_note(self, memo: _Memo) -> None:
         self.memo_stats["hits"] += 1
-        for key, _ in memo.deps:
-            self._stack_query(key)
+        self.collected |= memo.callees
+        self.kept_off |= memo.off
+        if memo.recursive:
+            self.recursions += 1
+            for key, _ in memo.deps:
+                self._stack_query(key)
 
     def _memo_store(self, recorder: _Recorder, state: State, returned: Value, had_exits: bool) -> None:
         self.memo_stats["regions"] += 1
         if recorder.callbacks != self.callback_touches:
             self.memo_stats["invalid"] += 1
             return
-        for place in set(recorder.snapshot) | set(state.cells):
+        for place in _changed(recorder.snapshot, state.cells):
             if recorder.snapshot.get(place) is not state.cells.get(place) and place not in recorder.pre:
                 self.memo_stats["unrecorded"] += 1
                 return
@@ -429,11 +518,15 @@ class _Analysis:
             owner_footprint.append((owner, None if pre is None else _sym_number(pre, table, serial0, serial_end)))
             if post is not None:
                 owner_effects.append((owner, _sym_number(post, table, serial0, serial_end)))
-        self.memo.setdefault(recorder.target, {}).setdefault(recorder.key, []).append(_Memo(
+        recursive = self.recursions != recorder.recursions
+        memo = _Memo(
             self._shared(tuple(footprint)), self._shared(tuple(owner_footprint)), self._shared(tuple(effects)),
             self._shared(tuple(owner_effects)), self._shared(_sym_value(returned, table, serial0, serial_end)),
-            had_exits, serial_end - serial0, self._shared(tuple(map(self._shared, recorder.deps.items()))),
-            recorder.key))
+            had_exits, serial_end - serial0,
+            self._shared(tuple(map(self._shared, recorder.deps.items()))) if recursive else (), recorder.key,
+            self._shared(self.collected), self._shared(self.kept_off if recursive else self.collected), recursive)
+        if recursive or not self._free_add((recorder.target, recorder.shape), memo):
+            self.memo.setdefault(recorder.target, {}).setdefault(recorder.key, []).append(memo)
         self.memo_stats["stored"] += 1
 
     def _shared(self, symbol):
@@ -724,15 +817,16 @@ class _Analysis:
                     for candidate in state.cells:
                         bound.setdefault((candidate.field.scope, candidate.space, candidate.activation), []).append(candidate)
                 roots.extend(bound.get((owner, space, activation), ()))
+        dead = [place for place in state.cells if place not in live]
+        if not dead:
+            return
         if touch and self.recorders:
-            for place in state.cells:
-                if place not in live:
-                    self._touch(place, state)
-        # a dead place is not touched again; without its entry a touch would only visit more recorders
-        for place in state.cells:
-            if place not in live:
-                self.last_touch.pop(place, None)
-        state.cells = {place: cell for place, cell in state.cells.items() if place in live}
+            for place in dead:
+                self._touch(place, state)
+        cells = dict(state.cells)
+        for place in dead:
+            del cells[place]
+        state.cells = cells
 
     def cell(self, place: Place, state: State) -> Cell:
         self._touch(place, state)
@@ -1101,6 +1195,8 @@ class _Analysis:
                 self._touch_owner(parameter.scope, state)
                 self.write(Place("data", parameter, state.active[parameter.scope]), value, state, expression)
             context = self.context(target, state)
+            bit = self._target_bit(target)
+            self.collected |= bit
             leaf_inputs = self.native_leaf_inputs(target)
             cacheable = False
             if leaf_inputs is not None:
@@ -1122,7 +1218,11 @@ class _Analysis:
             recording = self.memo_enabled and not self.initializing
             shadow = None
             if recording:
-                match = self._memo_find(target, context, state, call_state)
+                match = self._free_find(target, context, state)
+                if match is not None:
+                    self.memo_stats["free_hits"] += 1
+                else:
+                    match = self._memo_find(target, context, state, call_state)
                 if match is not None:
                     if not self.memo_verify:
                         returned, had_exits = self._memo_apply(match, context, state, advance=True)
@@ -1136,13 +1236,20 @@ class _Analysis:
             recorder = self._memo_begin(target, context, state, call_state) if recording else None
             if recorder is not None:
                 self.recorders.append(recorder)
+            outer = self.collected, self.kept_off
+            self.collected, self.kept_off = bit, 0
             try:
                 self.calls.append(call_state)
                 self.call_positions.setdefault(call_state, []).append(len(self.calls) - 1)
                 self.contexts.append(context)
+                self.stack_counts[target] = self.stack_counts.get(target, 0) + 1
+                self.stack_targets |= bit
                 try:
                     exits = self.block(target.statements, self.contexts[-1], state)
                 finally:
+                    self.stack_counts[target] -= 1
+                    if not self.stack_counts[target]:
+                        self.stack_targets &= ~bit
                     self.contexts.pop()
                     self._pop_position(call_state)
                     self.calls.pop()
@@ -1161,8 +1268,10 @@ class _Analysis:
                 if recorder is not None:
                     self._memo_store(recorder, state, returned, bool(exits))
             finally:
+                self.collected |= outer[0]
+                self.kept_off |= outer[1]
                 if recorder is not None:
-                    self.recorders.pop()
+                    self._close_region()
             return returned
         finally:
             for owner in created:
@@ -1246,13 +1355,21 @@ class _Analysis:
         if all(state.active == first.active and state.cells == first.cells for state in others):
             return first.fork()
         result = State({scope: frame for scope, frame in first.active.items()
-                        if all(state.active.get(scope) == frame for state in others)})
-        for key, initial in first.cells.items():
-            cells = [initial, *(state.cells.get(key) for state in others)]
+                        if all(state.active.get(scope) == frame for state in others)}, dict(first.cells))
+        # only the cells that some state does not hold as the same objects are met; the others stay as in the first
+        held = set(zip(map(id, first.cells), map(id, first.cells.values())))
+        kept = held
+        for state in others:
+            kept = kept.intersection(zip(map(id, state.cells), map(id, state.cells.values())))
+        differing = held - kept
+        met = compress(first.cells, map(differing.__contains__,
+                                        zip(map(id, first.cells), map(id, first.cells.values()))))
+        for key in met:
+            cells = [first.cells[key], *(state.cells.get(key) for state in others)]
             if any(cell is None for cell in cells):
+                del result.cells[key]
                 continue
             if all(cell is cells[0] for cell in cells):
-                result.cells[key] = cells[0]
                 continue
             ready = all(cell.ready for cell in cells)
             pending = next((cell.pending for cell in cells if not cell.ready), None)

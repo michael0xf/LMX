@@ -52,6 +52,25 @@ UNINITIALIZED = """Probe:
         return: first + second
 """
 
+# read writes a field, so it is no native leaf; its third call differs from the second only in a field it does not touch
+ELSEWHERE = """Probe:
+    cell:
+        int: value 3
+        int: seen
+        int: other
+        return: int
+        read:
+            seen := 1
+            return: value
+        walk:
+            int: first read()
+            int: second read()
+            other := 1
+            return: first + second + read()
+    run:
+        return: cell\\walk()
+"""
+
 RECURSIVE = """Probe:
     loop:
         int: n 1
@@ -208,6 +227,16 @@ class FlowMemo(unittest.TestCase):
         self.assertIn("uninitialized", off[1])
         self.assertEqual(on, off)
         self.assertEqual(verify, off)
+        self.assertEqual(checked["mismatches"], 0, checked.get("mismatchLog"))
+
+    def test_a_region_replays_where_only_an_untouched_field_changed(self):
+        off, _ = self.outcome(ELSEWHERE, MEMO_OFF)
+        on, stats = self.outcome(ELSEWHERE, MEMO_ON)
+        verify, checked = self.outcome(ELSEWHERE, MEMO_VERIFY)
+        self.assertEqual(off, ("accepted", None))
+        self.assertEqual(on, off)
+        self.assertEqual(verify, off)
+        self.assertGreater(stats["free_hits"], 0)
         self.assertEqual(checked["mismatches"], 0, checked.get("mismatchLog"))
 
     def test_switch_off_runs_no_memo_region(self):

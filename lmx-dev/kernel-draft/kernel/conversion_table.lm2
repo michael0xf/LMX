@@ -39,6 +39,7 @@ ConversionTable:
             fields\next := (cast: (@@) older_fields\value)
             older_fields\value := record
             return: 0
+    ---
     row:
         @KernelArena: arena
         @lmx: from

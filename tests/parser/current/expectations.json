@@ -3193,15 +3193,17 @@
     "path": "tests/parser/current/resume_long_depth.lmx",
     "parts": "bytes deep",
     "exit": 0,
-    "authority": "Follow-up of the slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md section 8; Sol SOL-CODER-P0MIX-A2-LIMITS-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-REVIEW-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-EXPORT-ACK-20261128 and SOL-CODER-P0MIX-A2-FOLLOWUP-KEEP-QUERY-20261128): the wait for a CR stands where its break is consumed, not at the head of the step -- a line of a chunk whose end is known is applied before it; the prefix of a line is measured by one resumable step (each arrived byte once) at its two places; a repeated continue is looked at deeply (a fingerprint of the tree, of the rows of the observation and of the diagnostic before and after it). The tree at a wait and the final tree are the prints of the base coder-p0a205; the WAIT line and the PARTS line are written from the rule and from the model of the reading before the candidate ran",
-    "stdout_file": "tests/parser/current/resume_long_depth.parts-bytes.deep.out"
+    "authority": "DERIVED by hand, not run. U1 (Opus, 8 Dec): candidate A, flat. Grammar 2.5 (html/LMX_grammar.en.md, section 2.5): inside a bounded form a continued physical line must be deeper than the line that opened it. The first continuation line sets the body level, and a on the opener line shares it; only a line deeper than that level nests. The depth modifier is a Frame headed by the dot whose body is 3 (grammar 5.6, html/LMX_grammar.en.md:904), so the group has four fields: a, the Frame, + and 2. The PARTS line is the stored line of this file; its counts do not change with the tree and are unverified until a run.",
+    "stdout_file": "tests/parser/current/resume_long_depth.parts-bytes.deep.out",
+    "history": "former: the group had three fields and the depth modifier was a Frame headed by plus (before the .(E) decision of 8 Dec)"
   },
   {
     "path": "tests/parser/current/resume_split_depth.lmx",
     "parts": "bytes deep",
     "exit": 0,
-    "authority": "Follow-up of the slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md section 8; Sol SOL-CODER-P0MIX-A2-LIMITS-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-REVIEW-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-EXPORT-ACK-20261128 and SOL-CODER-P0MIX-A2-FOLLOWUP-KEEP-QUERY-20261128): the wait for a CR stands where its break is consumed, not at the head of the step -- a line of a chunk whose end is known is applied before it; the prefix of a line is measured by one resumable step (each arrived byte once) at its two places; a repeated continue is looked at deeply (a fingerprint of the tree, of the rows of the observation and of the diagnostic before and after it). The tree at a wait and the final tree are the prints of the base coder-p0a205; the WAIT line and the PARTS line are written from the rule and from the model of the reading before the candidate ran",
-    "stdout_file": "tests/parser/current/resume_split_depth.parts-bytes.deep.out"
+    "authority": "DERIVED by hand, not run. U1 (Opus, 8 Dec): candidate A, flat. Grammar 2.5 (html/LMX_grammar.en.md, section 2.5): inside a bounded form a continued physical line must be deeper than the line that opened it. The first continuation line sets the body level, and a on the opener line shares it; only a line deeper than that level nests. The depth modifier is a Frame headed by the dot whose body is 3 (grammar 5.6, html/LMX_grammar.en.md:904), so the group has four fields: a, the Frame, + and 2. The PARTS line is the stored line of this file; its counts do not change with the tree and are unverified until a run.",
+    "stdout_file": "tests/parser/current/resume_split_depth.parts-bytes.deep.out",
+    "history": "former: the group had three fields and the depth modifier was a Frame headed by plus (before the .(E) decision of 8 Dec)"
   },
   {
     "path": "tests/parser/current/resume_chunk_crlf.lmx",
@@ -3326,15 +3328,17 @@
     "path": "tests/parser/current/resume_long_depth.lmx",
     "parts": "each:offsets:307,308 deep",
     "exit": 0,
-    "authority": "Follow-up of the slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md section 8; Sol SOL-CODER-P0MIX-A2-LIMITS-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-REVIEW-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-EXPORT-ACK-20261128 and SOL-CODER-P0MIX-A2-FOLLOWUP-KEEP-QUERY-20261128): the wait for a CR stands where its break is consumed, not at the head of the step -- a line of a chunk whose end is known is applied before it; the prefix of a line is measured by one resumable step (each arrived byte once) at its two places; a repeated continue is looked at deeply (a fingerprint of the tree, of the rows of the observation and of the diagnostic before and after it). The tree at a wait and the final tree are the prints of the base coder-p0a205; the WAIT line and the PARTS line are written from the rule and from the model of the reading before the candidate ran",
-    "stdout_file": "tests/parser/current/resume_long_depth.parts-each-offsets.deep.out"
+    "authority": "DERIVED by hand, not run. U1 (Opus, 8 Dec): candidate A, flat. Grammar 2.5 (html/LMX_grammar.en.md, section 2.5): inside a bounded form a continued physical line must be deeper than the line that opened it. The first continuation line sets the body level, and a on the opener line shares it; only a line deeper than that level nests. The depth modifier is a Frame headed by the dot whose body is 3 (grammar 5.6, html/LMX_grammar.en.md:904), so the group has four fields: a, the Frame, + and 2. The PARTS line is the stored line of this file; its counts do not change with the tree and are unverified until a run.",
+    "stdout_file": "tests/parser/current/resume_long_depth.parts-each-offsets.deep.out",
+    "history": "former: the group had three fields and the depth modifier was a Frame headed by plus (before the .(E) decision of 8 Dec)"
   },
   {
     "path": "tests/parser/current/resume_split_depth.lmx",
     "parts": "each:offsets:7,47,48 deep",
     "exit": 0,
-    "authority": "Follow-up of the slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md section 8; Sol SOL-CODER-P0MIX-A2-LIMITS-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-REVIEW-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-EXPORT-ACK-20261128 and SOL-CODER-P0MIX-A2-FOLLOWUP-KEEP-QUERY-20261128): the wait for a CR stands where its break is consumed, not at the head of the step -- a line of a chunk whose end is known is applied before it; the prefix of a line is measured by one resumable step (each arrived byte once) at its two places; a repeated continue is looked at deeply (a fingerprint of the tree, of the rows of the observation and of the diagnostic before and after it). The tree at a wait and the final tree are the prints of the base coder-p0a205; the WAIT line and the PARTS line are written from the rule and from the model of the reading before the candidate ran",
-    "stdout_file": "tests/parser/current/resume_split_depth.parts-each-offsets.deep.out"
+    "authority": "DERIVED by hand, not run. U1 (Opus, 8 Dec): candidate A, flat. Grammar 2.5 (html/LMX_grammar.en.md, section 2.5): inside a bounded form a continued physical line must be deeper than the line that opened it. The first continuation line sets the body level, and a on the opener line shares it; only a line deeper than that level nests. The depth modifier is a Frame headed by the dot whose body is 3 (grammar 5.6, html/LMX_grammar.en.md:904), so the group has four fields: a, the Frame, + and 2. The PARTS line is the stored line of this file; its counts do not change with the tree and are unverified until a run.",
+    "stdout_file": "tests/parser/current/resume_split_depth.parts-each-offsets.deep.out",
+    "history": "former: the group had three fields and the depth modifier was a Frame headed by plus (before the .(E) decision of 8 Dec)"
   },
   {
     "path": "tests/parser/current/resume_empty_line_crlf.lmx",

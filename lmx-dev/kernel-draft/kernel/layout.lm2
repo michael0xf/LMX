@@ -112,11 +112,6 @@ layout:
         size_t: late_line
         size_t: late_column
         @char: late_message
-        # whether the squares are resolved as the clean graph keeps them (Builder), and the Frames calls made
-        int: resolve
-        @@: calls
-        size_t: call_count
-        size_t: call_room
     # a field of an open body: the value of the slot to be and its name (a canonical string, the Structure of the parts
     # of a composite name, or 0); how it was written and where, which only the parse reads
     P0Field:
@@ -169,9 +164,6 @@ layout:
         int: commas
         # the Structure a % precedes, which takes the % into its name
         int: disabled
-        # where a [...] stands (Builder\place), and the calls made before it opened
-        int: place
-        size_t: call_mark
     # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
     # body that takes its Structure when it closes (no owner: the root, or no level at all); hard once an item of the next
     # line has joined it; a Frame that had a tail on its line (tail) takes its later lines as one Structure (wrap)
@@ -570,5 +562,33 @@ layout:
         @int: code
         @lmx: standard_output
         @lmx: standard_error
+    # the printer: its text, the jobs still to do, and where its lines go
+    PrinterState:
+        @KernelArena: arena
+        @char: out
+        size_t: used
+        size_t: room
+        @PrinterJob: jobs
+        size_t: count
+        size_t: capacity
+        # the column of the current line, and that of the line after a comment, which ends its own
+        size_t: column
+        size_t: resume
+        int: broken
+        # what stands on the line of a list of lines takes the rest of it
+        int: closed
+        int: failed
+        # the string about to be written has marks of its own
+        int: marked
+        # scratch bytes for a number
+        @char: digits
+    # a job of the printer: the fields of list from at, in the layout of kind, or a text
+    PrinterJob:
+        int: kind
+        int: flags
+        @lmx: list
+        size_t: at
+        size_t: column
+        @char: text
 end: layout
 sys\c\layout:

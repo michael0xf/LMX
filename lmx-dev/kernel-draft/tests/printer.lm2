@@ -1,0 +1,397 @@
+include: "<stddef.h>"
+
+# sys\toLmx and sys\fromLmx agree (stage 2): every source of the parser sets and of printer-sources.txt that reads
+# gives a graph whose printed text reads back into an equal graph. Equal: the same names, the same TYPE records and the
+# same values, Structure by Structure. printer-sources.txt holds sources of the square forms, each after ==, continued
+# on its =+ lines.
+PrinterCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        @lmx: unread PrinterCheck\arena_text\made(arena "A [*] B")
+        if: unread = 0 || sys\fromLmx(unread) != 0 || sys\toLmx(arena\root) != 0
+            return: 15
+        Thread\item\make_current(thread)
+        int: result PrinterCheck\arena_root\from_lmx(arena root)
+        if: result != 0
+            return: result
+        result := PrinterCheck\arena_root\literals(arena root) = 1
+        if: result = 0
+            result := PrinterCheck\arena_root\set(arena root)
+        if: result = 0
+            result := PrinterCheck\arena_root\stream(arena root)
+        if: result = 0
+            result := PrinterCheck\arena_root\cases(arena root)
+        Thread\item\make_current(0)
+        if: result != 0
+            return: result
+        if: ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        Platform\text\line("kernel printer: PASS")
+        return: 0
+    ---
+    arena_root:
+        @KernelArena: arena
+        @char: root
+        return: int
+        # sys\fromLmx reads in the arena of the current thread: the squares stay Structures [, a declaration is a record
+        # where the translator would admit it and else its tree, and a refused source gives 0
+        from_lmx:
+            @lmx: read sys\fromLmx(PrinterCheck\arena_text\made(arena "A [*] B\nint: x 5\nint: y x + 1\n"))
+            if: read = 0 || length(read) != 5U
+                return: 17
+            @char: printed GraphDump\arena_structure\print(arena read)
+            if: printed = 0 || Memory\left_right\compare(printed "structure fields=5\n  atom \"A\"\n  Square structure fields=1\n    atom \"*\"\n  atom \"B\"\n  frame head=\"int\" body=structure fields=2\n    atom \"x\"\n    atom \"5\"\n  frame head=\"int\" body=structure fields=4\n    atom \"y\"\n    atom \"x\"\n    atom \"+\"\n    atom \"1\"\n") != 0
+                return: 18
+            Memory\address\free(printed)
+            @@: slots (cast: (@@) read\storage)
+            if: Names\arena_slot\lookup(arena @slots[3]) != Names\arena_bytes_count\intern(arena "x" 1U) || PrinterCheck\arena_slot\holds_structure(arena @slots[3]) != 0
+                return: 19
+            if: Names\arena_slot\lookup(arena @slots[4]) != Names\arena_bytes_count\intern(arena "int" 3U) || PrinterCheck\arena_slot\holds_structure(arena @slots[4]) = 0
+                return: 20
+            if: sys\fromLmx(PrinterCheck\arena_text\made(arena "r: flag ? values[2:6]")) != 0
+                return: 21
+            return: 0
+        # forms the sets do not hold: literals with suffixes, floats, hexadecimal and octal, escapes and declarations
+        literals:
+            @char: source "f(1.5f 100L 0x1FU 017 1.0e3 0x1p3 2.5L 'a' '\\'' '\\001' L'w' \"q\\\"\\n\\001{m}\" L\"w\\u0436\")\nfloat: x 0.1f\ndouble: y -2\nuint: u 5\nulonglong: v 18446744073709551615U\nchar: c 65\nint: n -2147483647\n[2][2]int: m [[1 -2] [3 4]]\n[]char: s \"ab\"\n@char: p \"ab\"\n@: q 4096\nint: z\n"
+            return: PrinterCheck\arena_source_count_label\trip(arena source Memory\text\measure(source) "literals")
+        # the sources the parser set reads
+        set:
+            size_t: count 0U
+            @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/parser-set-reference.txt" @count)
+            if: reference = 0
+                return: 5
+            size_t: at 0U
+            size_t: failed 0U
+            size_t: equal 0U
+            while: at < count
+                size_t: cursor at + 3U
+                size_t: record PrinterCheck\reference_cursor\number(reference @cursor)
+                size_t: path_bytes PrinterCheck\reference_cursor\number(reference @cursor)
+                size_t: expected_bytes PrinterCheck\reference_cursor\number(reference @cursor)
+                size_t: skipped 0U
+                while: skipped < 5U
+                    PrinterCheck\reference_cursor\number(reference @cursor)
+                    skipped := skipped + 1U
+                @char: path (cast: (@char) Memory\count_size\allocate(path_bytes + 1U, 1U))
+                if: path = 0
+                    return: 6
+                Memory\destination_source_count\copy(path reference + cursor path_bytes)
+                size_t: size 0U
+                @char: source TestFile\root_path_out_count\read(root path @size)
+                if: source = 0
+                    Platform\text\line(path)
+                    return: 7
+                int: trip PrinterCheck\arena_source_count_label\trip(arena source size path)
+                if: trip = 0
+                    equal := equal + 1U
+                if: trip = 1
+                    failed := failed + 1U
+                Memory\address\free(source)
+                Memory\address\free(path)
+                at := cursor + path_bytes + expected_bytes
+                if: failed >= 4U
+                    break
+                ---
+            Memory\address\free(reference)
+            Platform\text_code\line("set sources printed and read back:" (cast: (int) equal))
+            if: failed != 0U || equal < 300U
+                return: 8
+            return: 0
+        # the sources of the stream samples, their \\ and \r undone
+        stream:
+            size_t: count 0U
+            @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/parser-stream-reference.txt" @count)
+            if: reference = 0
+                return: 9
+            size_t: at 0U
+            size_t: failed 0U
+            size_t: equal 0U
+            while: at < count && failed < 4U
+                size_t: space at + 3U
+                while: reference[space] != ' '
+                    space := space + 1U
+                size_t: cursor space + 1U
+                size_t: source_bytes PrinterCheck\reference_cursor\number(reference @cursor)
+                size_t: tree_bytes PrinterCheck\reference_cursor\number(reference @cursor)
+                PrinterCheck\reference_cursor\number(reference @cursor)
+                @char: source (cast: (@char) Memory\count_size\allocate(source_bytes + 1U, 1U))
+                if: source = 0
+                    return: 10
+                size_t: size ParserStreamCheck\arena_reference_count\from_bytes_to\unescaped(reference + cursor, source_bytes, source)
+                reference[space] := 0
+                int: trip PrinterCheck\arena_source_count_label\trip(arena source size reference + at + 3U)
+                if: trip = 0
+                    equal := equal + 1U
+                if: trip = 1
+                    failed := failed + 1U
+                Memory\address\free(source)
+                at := cursor + source_bytes + tree_bytes
+            Memory\address\free(reference)
+            Platform\text_code\line("stream sources printed and read back:" (cast: (int) equal))
+            if: failed != 0U || equal < 60U
+                return: 11
+            return: 0
+        # the sources of the square forms
+        cases:
+            size_t: count 0U
+            @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/printer-sources.txt" @count)
+            if: reference = 0
+                return: 12
+            @char: source (cast: (@char) Memory\count_size\allocate(count + 1U, 1U))
+            if: source = 0
+                return: 13
+            size_t: at 0U
+            size_t: failed 0U
+            size_t: equal 0U
+            while: at < count && failed < 4U
+                size_t: end PrinterCheck\reference_count_at\line_end(reference count at)
+                size_t: size end - at - 3U
+                Memory\destination_source_count\copy(source, reference + at + 3U, size)
+                at := end + 1U
+                while: PrinterCheck\reference_count_at_mark\marked(reference count at "=+ ") != 0
+                    source[size] := '\n'
+                    size := size + 1U
+                    end := PrinterCheck\reference_count_at\line_end(reference count at)
+                    Memory\destination_source_count\copy(source + size, reference + at + 3U, end - at - 3U)
+                    size := size + end - at - 3U
+                    at := end + 1U
+                source[size] := 0
+                int: trip PrinterCheck\arena_source_count_label\trip(arena source size source)
+                if: trip = 0
+                    equal := equal + 1U
+                if: trip = 1
+                    failed := failed + 1U
+                ---
+            Memory\address\free(source)
+            Memory\address\free(reference)
+            Platform\text_code\line("square sources printed and read back:" (cast: (int) equal))
+            if: failed != 0U || equal < 40U
+                return: 14
+            return: 0
+    ---
+    reference_count_at:
+        @char: reference
+        size_t: count
+        size_t: at
+        return: size_t
+        # the newline that ends the line at at, or count
+        line_end:
+            size_t: i at
+            while: i < count && reference[i] != '\n'
+                i := i + 1U
+            return: i
+    ---
+    reference_count_at_mark:
+        @char: reference
+        size_t: count
+        size_t: at
+        @char: mark
+        return: int
+        # whether the line at at starts with the 3 bytes of mark
+        marked:
+            return: at + 3U <= count && Memory\left_right_count\compare(reference + at mark 3U) = 0
+    ---
+    arena_text:
+        @KernelArena: arena
+        @char: text
+        return: @lmx
+        made:
+            return: (cast: (@lmx) Literal\arena_bytes_count\text(arena text Memory\text\measure(text)))
+    ---
+    arena_slot:
+        @KernelArena: arena
+        @@: slot
+        return: int
+        # whether the record of a slot is a Structure
+        holds_structure:
+            @lmx: type Records\value\type_of((cast: (@byte) \slot))
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            return: fields\family = Types\arena_to_ref_lmx\structure(arena)
+    ---
+    reference_cursor:
+        @char: reference
+        @size_t: cursor
+        return: size_t
+        # the digits at a cursor of the file, then the byte after them
+        number:
+            size_t: value 0U
+            while: reference[\cursor] >= '0' && reference[\cursor] <= '9'
+                value := value * 10U + (cast: (size_t) (reference[\cursor] - '0'))
+                \cursor := \cursor + 1U
+            \cursor := \cursor + 1U
+            return: value
+    ---
+    arena_source_count_label:
+        @KernelArena: arena
+        @char: source
+        size_t: count
+        @char: label
+        return: int
+        # the graph of a source that reads, printed and read again: 0 where the two are equal, 1 where not, 2 where the
+        # source is refused
+        trip:
+            @P0Document: first Parser\arena_source_count\parse(arena source count)
+            if: first = 0
+                return: 1
+            @lmx: graph first\root
+            int: refused first\code != 0
+            Parser\document\close(first)
+            if: refused != 0
+                return: 2
+            @lmx: text sys\toLmx(graph)
+            if: text = 0
+                Platform\text\line(label)
+                Platform\text\line("not printed")
+                return: 1
+            @P0Document: second Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
+            if: second = 0
+                return: 1
+            int: same 0
+            if: second\code = 0
+                same := PrinterCheck\arena_left_right\equal(arena graph second\root)
+            if: same != 0
+                Parser\document\close(second)
+                return: 0
+            Platform\text\line(label)
+            @char: printed (cast: (@char) Memory\count_size\allocate(length(text) + 1U, 1U))
+            if: printed != 0
+                Memory\destination_source_count\copy(printed text\storage length(text))
+                Platform\text\line(printed)
+                Memory\address\free(printed)
+            if: second\code != 0
+                Platform\text_code\line("refused" second\code)
+                Platform\text_code\line("at line" (cast: (int) second\line))
+            else:
+                @char: before GraphDump\arena_structure\print_comments(arena graph)
+                @char: after GraphDump\arena_structure\print_comments(arena second\root)
+                if: before != 0 && after != 0
+                    Platform\text\line(before)
+                    Platform\text\line(after)
+                Memory\address\free(before)
+                Memory\address\free(after)
+            Parser\document\close(second)
+            return: 1
+    ---
+    arena_left_right:
+        @KernelArena: arena
+        @lmx: left
+        @lmx: right
+        return: int
+        # whether two graphs are equal, their pairs of Structures still to compare on a stack
+        equal:
+            size_t: room 16U
+            @@lmx: lefts (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+            @@lmx: rights (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+            if: lefts = 0 || rights = 0
+                return: 0
+            lefts[0] := left
+            rights[0] := right
+            size_t: open 1U
+            int: same 1
+            while: open != 0U && same != 0
+                open := open - 1U
+                @lmx: x lefts[open]
+                @lmx: y rights[open]
+                if: length(x) != length(y)
+                    same := 0
+                    continue
+                @@: xs (cast: (@@) x\storage)
+                @@: ys (cast: (@@) y\storage)
+                size_t: i 0U
+                while: i < length(x) && same != 0
+                    @lmx: x_name Names\arena_slot\lookup(arena xs + i)
+                    @lmx: y_name Names\arena_slot\lookup(arena ys + i)
+                    @byte: x_value (cast: (@byte) xs[i])
+                    @byte: y_value (cast: (@byte) ys[i])
+                    i := i + 1U
+                    @lmx: type Records\value\type_of(x_value)
+                    if: Records\value\type_of(y_value) != type || (x_name = 0 && y_name != 0) || (x_name != 0 && y_name = 0)
+                        same := 0
+                        continue
+                    if: open + 2U > room
+                        @@lmx: wider_lefts (cast: (@@lmx) Memory\count_size\allocate(2U * room, sizeof(@)))
+                        @@lmx: wider_rights (cast: (@@lmx) Memory\count_size\allocate(2U * room, sizeof(@)))
+                        if: wider_lefts = 0 || wider_rights = 0
+                            same := 0
+                            continue
+                        Memory\destination_source_count\copy(wider_lefts lefts open * sizeof(@))
+                        Memory\destination_source_count\copy(wider_rights rights open * sizeof(@))
+                        Memory\address\free(lefts)
+                        Memory\address\free(rights)
+                        lefts := wider_lefts
+                        rights := wider_rights
+                        room := 2U * room
+                    ---
+                    if: x_name != y_name && PrinterCheck\arena_left_right\anchors(arena x_name y_name) = 0
+                        if: PrinterCheck\arena_left_right\composite(arena x_name y_name) = 0
+                            same := 0
+                            continue
+                        lefts[open] := x_name
+                        rights[open] := y_name
+                        open := open + 1U
+                    ---
+                    @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\structure(arena)
+                        lefts[open] := (cast: (@lmx) x_value)
+                        rights[open] := (cast: (@lmx) y_value)
+                        open := open + 1U
+                        continue
+                    same := PrinterCheck\arena_type_left_right\records(arena type x_value y_value)
+                ---
+            Memory\address\free(lefts)
+            Memory\address\free(rights)
+            return: same
+        # the names of two marks of strings, whose anchors count characters of a spelling the text does not keep (PORT,
+        # step 5, 4: the anchors are not strict)
+        anchors:
+            if: Records\value\type_of((cast: (@byte) left)) != Types\arena_to_ref_lmx\characters(arena) || Records\value\type_of((cast: (@byte) right)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            return: length(left) > 1U && length(right) > 1U && \(cast: (@char) left\storage) = '{' && \(cast: (@char) right\storage) = '{'
+        # two names that differ, which are equal only as two composite names, compared part by part
+        composite:
+            return: Records\value\type_of((cast: (@byte) left)) = Types\arena_to_ref_lmx\structure(arena) && Records\value\type_of((cast: (@byte) right)) = Types\arena_to_ref_lmx\structure(arena)
+    ---
+    arena_type_left_right:
+        @KernelArena: arena
+        @lmx: type
+        @byte: left
+        @byte: right
+        return: int
+        # whether two records of one TYPE that is no Structure hold the same value
+        records:
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            @lmx: family fields\family
+            if: type = Types\arena_to_ref_lmx\name(arena) || family = Types\arena_to_ref_lmx\absent_size(arena)
+                return: 1
+            if: family = Types\arena_to_ref_lmx\characters(arena)
+                @lmx: x (cast: (@lmx) left)
+                @lmx: y (cast: (@lmx) right)
+                size_t: width Types\item\bytes(Arrays\arena_description\dense(arena type))
+                return: length(x) = length(y) && Memory\left_right_count\compare(x\storage, y\storage, length(x) * width) = 0
+            if: family = Types\arena_to_ref_lmx\string_literal(arena)
+                @lmx: shape (cast: (@lmx) \fields\axes)
+                @@: extents (cast: (@@) shape\storage)
+                size_t: units \(cast: (@size_t) extents[0])
+                @@: x (cast: (@@) left)
+                @@: y (cast: (@@) right)
+                @lmx: pointer (cast: (@lmx) \fields\target)
+                @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
+                size_t: width Types\item\bytes((cast: (@lmx) \pointer_fields\target))
+                return: Memory\left_right_count\compare(\x, \y, units * width) = 0
+            @lmx: sized type
+            if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
+                sized := (cast: (@lmx) \fields\target)
+            return: Memory\left_right_count\compare(left right Types\item\bytes(sized)) = 0

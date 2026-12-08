@@ -1,0 +1,60 @@
+== A [*] B
+== A [*: 1:0] B
+== A [*(1:0)] B
+== A [lo(1:0)] B
+== [+: 1:] A
+== A[*] B
+== A [*: a:b] B
+== values[lo: a:b]
+== values[w: a:b]
+== values[-1:1:0]
+== A [-: 1:0] B
+== values[lo:hi:step]
+== values[1:hi:2]
+== r: values[::2]
+== values[0::2]
+== values[1:]
+== values[:hi]
+== a[::]
+== a[()]
+== values[flag ? 1 : 2:6]
+== values[f(x):g(y):step(z)]
+== a[b[1:2]:3]
+== arr[i]
+== arr[i][*]arr2
+== arr[*]arr2
+== arr[*][1 2]
+== x [1:2] y
+== A [**] n
+== A [*: -> 1 0] B
+== A [*: ()] B
+== A [*: 0=0, 2:1] B
+== A [*: 1:0 -> 1,0] B
+== A [+: 1:0; reduce := min] B
+== r: S\[5]name
+== #(a b)
+== #a\b: 1
+== #[*: 1:0] A
+== #a: x[1:2]
+== r: values[1:2:3:4]
+== values[foo: 1:0]
+== a[1:2]: 5
+== [rows() + 1][cols()]int: a makeValues()
+== [(length(A [*: 1:0] B))]int: a
+== [*: 1:0]int: a
+== a[*]: 1
+== r: flag ? values[2:6]
+== values[
+=+     1:2
+=+ ]
+== values[
+=+     lo():
+=+     hi()
+=+ ]
+== A [*:
+=+     1:0
+=+ ] B
+== #a:
+=+     x[1:2]
+=+     y [*] z
+== a[x; y:z]

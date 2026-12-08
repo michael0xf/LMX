@@ -1,16 +1,17 @@
 # The operators of the language a program reaches under sys. Their operand is a Structure, and the arena is the one of
-# the current Thread.
+# the current Thread, which holds the operand.
 sys:
-    # fromLmx: a source text, a char array
+    # fromLmx: a source text, a char array; toLmx: a Structure
     @lmx: operand
     return: @lmx
-    # The clean graph of a source text: the Structure of its fields, the squares resolved. 0 where the thread has no
-    # arena or the source is refused.
+    # The clean graph of a source text: the Structure of its fields as the parser reads them, each [...] the Structure
+    # [ of what it holds and each declaration a record where the translator would admit it. What a square means is read
+    # at compilation or interpretation. 0 where the thread has no arena or the source is refused.
     fromLmx:
         @KernelArena: arena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
         if: arena = 0 || operand = 0
             return: 0
-        @P0Document: document Parser\arena_source_count\graph(arena, (cast: (@char) operand\storage), length(operand))
+        @P0Document: document Parser\arena_source_count\parse(arena, (cast: (@char) operand\storage), length(operand))
         if: document = 0
             return: 0
         @lmx: graph 0
@@ -18,3 +19,10 @@ sys:
             graph := document\root
         Parser\document\close(document)
         return: graph
+    # The canonical text of the fields of a Structure as a char array, which fromLmx reads back into an equal one. 0
+    # where the thread has no arena.
+    toLmx:
+        @KernelArena: arena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0 || operand = 0
+            return: 0
+        return: Printer\arena_structure\text(arena operand)

@@ -212,14 +212,15 @@ ParserSetCheck:
     arena_to_int:
         @KernelArena: arena
         return: int
-        # an index attached to its operand is part of its name; apart it is a field; in a call it is an actual
+        # a [...] after its operand is a field of its own, spaced or not (the author, 8 December); in a call it is an
+        # actual; in a glued path it is a part of the path's composite word
         attachments:
             @char: attached text_to_ref_char\printed("a[i]\n")
             @char: apart text_to_ref_char\printed("a [i]\n")
             @char: called text_to_ref_char\printed("a([i])\n")
             if: attached = 0 || apart = 0 || called = 0
                 return: 20
-            if: Memory\left_right\compare(attached, "structure fields=4\n  atom \"a\"\n  atom \"[\"\n  atom \"i\"\n  atom \"]\"\n") != 0
+            if: Memory\left_right\compare(attached, apart) != 0
                 Platform\text\line(attached)
                 return: 21
             if: Memory\left_right\compare(apart, "structure fields=2\n  atom \"a\"\n  Square structure fields=1\n    atom \"i\"\n") != 0
@@ -231,12 +232,12 @@ ParserSetCheck:
             Memory\address\free(attached)
             Memory\address\free(apart)
             Memory\address\free(called)
-            # the attached index is one field of the graph, its parts a and [...]
-            @P0Document: document Parser\arena_source_count\parse(arena "a[i]\n" 5U)
+            # a glued path with a square step is one field of the graph, its parts a, \, [...] and b
+            @P0Document: document Parser\arena_source_count\parse(arena "a\\[i]b\n" 7U)
             if: document = 0 || document\code != 0 || length(document\root) != 1U
                 return: 24
             @lmx: name Names\arena_slot\lookup(arena, (cast: (@@) document\root\storage))
-            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\structure(arena) || length(name) != 2U
+            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\structure(arena) || length(name) != 4U
                 return: 25
             Parser\document\close(document)
             return: 0
@@ -272,17 +273,17 @@ ParserSetCheck:
             if: text_expected\differs(".(1)[i]\n" "structure fields=2\n  frame head=\".\" body=structure fields=1\n    atom \"1\"\n  Square structure fields=1\n    atom \"i\"\n") != 0
                 return: 43
             # squares and heads read by the general parser (grammar 5.5.1 and 5.7)
-            if: text_expected\differs("x: values[-1:1:0]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=9\n    atom \"values\"\n    atom \"[\"\n    atom \"-\"\n    atom \"1\"\n    atom \":\"\n    atom \"1\"\n    atom \":\"\n    atom \"0\"\n    atom \"]\"\n") != 0
+            if: text_expected\differs("x: values[-1:1:0]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=6\n      atom \"-\"\n      atom \"1\"\n      atom \":\"\n      atom \"1\"\n      atom \":\"\n      atom \"0\"\n") != 0
                 return: 44
-            if: text_expected\differs("x: values[-1 : 1 : 0]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=9\n    atom \"values\"\n    atom \"[\"\n    atom \"-\"\n    atom \"1\"\n    atom \":\"\n    atom \"1\"\n    atom \":\"\n    atom \"0\"\n    atom \"]\"\n") != 0
+            if: text_expected\differs("x: values[-1 : 1 : 0]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=6\n      atom \"-\"\n      atom \"1\"\n      atom \":\"\n      atom \"1\"\n      atom \":\"\n      atom \"0\"\n") != 0
                 return: 45
-            if: text_expected\differs("x: values[flag ? 1 : 2:6]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=10\n    atom \"values\"\n    atom \"[\"\n    atom \"flag\"\n    atom \"?\"\n    atom \"1\"\n    atom \":\"\n    atom \"2\"\n    atom \":\"\n    atom \"6\"\n    atom \"]\"\n") != 0
+            if: text_expected\differs("x: values[flag ? 1 : 2:6]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=7\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \":\"\n      atom \"2\"\n      atom \":\"\n      atom \"6\"\n") != 0
                 return: 46
-            if: text_expected\differs("x: a[::2]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"a\"\n    atom \"[\"\n    atom \"::\"\n    atom \"2\"\n    atom \"]\"\n") != 0
+            if: text_expected\differs("x: a[::2]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    Square structure fields=2\n      atom \"::\"\n      atom \"2\"\n") != 0
                 return: 47
-            if: text_expected\differs("x: a[i : j]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=6\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \":\"\n    atom \"j\"\n    atom \"]\"\n") != 0
+            if: text_expected\differs("x: a[i : j]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    Square structure fields=3\n      atom \"i\"\n      atom \":\"\n      atom \"j\"\n") != 0
                 return: 48
-            if: text_expected\differs("x: a[-i:]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"a\"\n    atom \"[\"\n    atom \"-\"\n    frame head=\"i\" body=structure fields=0\n    atom \"]\"\n") != 0
+            if: text_expected\differs("x: a[-i:]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    Square structure fields=2\n      atom \"-\"\n      frame head=\"i\" body=structure fields=0\n") != 0
                 return: 49
             if: text_expected\differs("x: [i:j]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=1\n      frame head=\"i\" body=structure fields=1\n        atom \"j\"\n") != 0
                 return: 50
@@ -306,7 +307,7 @@ ParserSetCheck:
                 return: 59
             if: text_expected\differs("x: [*(1:0)]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"*\"\n      structure fields=3\n        atom \"1\"\n        atom \":\"\n        atom \"0\"\n") != 0
                 return: 60
-            if: text_expected\differs("x: values[-1:]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=6\n    atom \"values\"\n    atom \"[\"\n    atom \"-\"\n    atom \"1\"\n    atom \":\"\n    atom \"]\"\n") != 0
+            if: text_expected\differs("x: values[-1:]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=3\n      atom \"-\"\n      atom \"1\"\n      atom \":\"\n") != 0
                 return: 61
             return: 0
         text_expected:

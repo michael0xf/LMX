@@ -163,20 +163,6 @@ Names:
             if: key = 0 || value = 0
                 return: 1
             return: Names\arena_head_index_key_value\add(arena roots\declarations roots\declaration_index key value)
-        # a Structure placed again, with its name, in another slot: its declaration now leads there
-        moved:
-            if: arena = 0 || structure = 0 || slot = 0 || arena\root = 0
-                return: 1
-            if: Names\arena_structure\find(arena structure) = 0
-                return: register()
-            if: Arena\arena_address\held_address(arena, (cast: (@byte) slot)) = 0 || \slot != structure || Names\arena_slot\lookup(arena slot) = 0
-                return: 1
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @lmx: row Names\head_index_key\find(roots\declarations roots\declaration_index structure)
-            @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
-            @@: place (cast: (@@) fields\value)
-            \place := slot
-            return: 0
     ---
     # a new row of a key record and its value, newest of its rows, into its bucket
     arena_head_index_key_value:

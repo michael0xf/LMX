@@ -1,0 +1,1041 @@
+include: "<string.h>"
+
+# The canonical text of the fields of a Structure (grammar 2; design stage-2-parser, PORT, the printer), which
+# sys\fromLmx reads into an equal Structure. A field stands on a line of its own, but an operator keeps its neighbours
+# on its line and a Mix mark the field before it. A Frame that ends its line is a short form, with a block where its
+# body holds Frames, records or comments; elsewhere it is a call. Groups, squares, marks and what a # disables are written
+# in their brackets, a square as it is: what it means is read at compilation, not here. What is still to write waits as jobs on a stack, so that no depth of the graph
+# takes depth of the C stack.
+Printer:
+    job:
+        int: lines 0
+        int: inline 1
+        int: parts 2
+        int: text 3
+        # the line is taken: the next field of its list starts a line of its own
+        int: closed 4
+    flag:
+        # the first field of the list stands after a space, as after the : of a short form
+        int: led 1
+    # what a field is
+    field:
+        int: atom 0
+        int: literal 1
+        int: skip 2
+        int: comment 3
+        int: record 4
+        int: group 5
+        int: square 6
+        int: mark 7
+        int: string_mark 8
+        int: disabled_group 9
+        int: disabled_square 10
+        int: disabled_mark 11
+        int: depth 12
+        int: frame 13
+    ---
+    arena_structure:
+        @KernelArena: arena
+        @lmx: structure
+        return: @lmx
+        # the []char of the text, or 0
+        text:
+            if: arena = 0 || structure = 0
+                return: 0
+            @PrinterState: state (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+            if: state = 0
+                return: 0
+            state\arena := arena
+            state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
+            @lmx: made 0
+            if: state\digits != 0
+                Printer\state_kind_list_column_flags\push(state Printer\job\lines structure 0U 0)
+                Printer\state\run(state)
+                if: state\failed = 0
+                    made := (cast: (@lmx) Literal\arena_bytes_count\text(arena state\out state\used))
+                ---
+            Memory\address\free(state\digits)
+            Memory\address\free(state\out)
+            Memory\address\free(state\jobs)
+            Memory\address\free(state)
+            return: made
+    ---
+    state:
+        @PrinterState: state
+        # the jobs, the one on top first
+        run:
+            while: state\count != 0U && state\failed = 0
+                @PrinterJob: job state\jobs + (state\count - 1U)
+                if: job\kind = Printer\job\text
+                    state\count := state\count - 1U
+                    Printer\state_word\write(state job\text)
+                    continue
+                if: job\kind = Printer\job\closed
+                    state\count := state\count - 1U
+                    state\closed := 1
+                    continue
+                if: job\at >= length(job\list)
+                    state\count := state\count - 1U
+                    continue
+                size_t: at job\at
+                job\at := at + 1U
+                if: job\kind = Printer\job\lines
+                    Printer\state_list_at_column\line(state job\list at job\column)
+                    continue
+                if: job\kind = Printer\job\inline
+                    Printer\state_list_at_column_flags\inline(state job\list at job\column job\flags)
+                    continue
+                Printer\state_list_at_column_flags\field(state job\list at job\column 0)
+            ---
+        # a space between two tokens of a line
+        space:
+            if: state\broken = 0 && state\used != 0U && state\out[state\used - 1U] != ' ' && state\out[state\used - 1U] != '\n'
+                Printer\state_bytes_count\write(state " " 1U)
+    ---
+    state_kind_list_column_flags:
+        @PrinterState: state
+        int: kind
+        @lmx: list
+        size_t: column
+        int: flags
+        push:
+            if: state\count = state\capacity
+                size_t: room 2U * state\capacity + 16U
+                @PrinterJob: grown (cast: (@PrinterJob) Memory\count_size\allocate(room sizeof(PrinterJob)))
+                if: grown = 0
+                    state\failed := 1
+                    return
+                if: state\count != 0U
+                    Memory\destination_source_count\copy(grown state\jobs state\count * sizeof(PrinterJob))
+                Memory\address\free(state\jobs)
+                state\jobs := grown
+                state\capacity := room
+            ---
+            @PrinterJob: job state\jobs + state\count
+            job\kind := kind
+            job\flags := flags
+            job\list := list
+            job\at := 0U
+            job\column := column
+            job\text := 0
+            state\count := state\count + 1U
+    ---
+    # a text written after the jobs above it
+    state_text:
+        @PrinterState: state
+        @char: text
+        push:
+            Printer\state_kind_list_column_flags\push(state Printer\job\text 0 0U 0)
+            if: state\failed = 0
+                state\jobs[state\count - 1U]\text := text
+    ---
+    state_bytes_count:
+        @PrinterState: state
+        @char: bytes
+        size_t: count
+        # the bytes as they are
+        append:
+            if: state\used + count > state\room
+                size_t: room 2U * state\room + count + 64U
+                @char: grown (cast: (@char) Memory\count_size\allocate(room 1U))
+                if: grown = 0
+                    state\failed := 1
+                    return
+                if: state\used != 0U
+                    Memory\destination_source_count\copy(grown state\out state\used)
+                Memory\address\free(state\out)
+                state\out := grown
+                state\room := room
+            ---
+            if: count != 0U
+                Memory\destination_source_count\copy(state\out + state\used, bytes, count)
+            state\used := state\used + count
+        # a token, on a new line after a comment; the new line's bytes come through this group, whose inputs the token
+        # keeps in locals
+        write:
+            @char: token bytes
+            size_t: taken count
+            if: state\broken != 0
+                Printer\state_column\newline(state state\resume)
+            Printer\state_bytes_count\append(state token taken)
+    ---
+    state_word:
+        @PrinterState: state
+        @char: word
+        write:
+            Printer\state_bytes_count\write(state word Memory\text\measure(word))
+    ---
+    state_column:
+        @PrinterState: state
+        size_t: column
+        # a line of its own at column, where the current one holds more than its indent
+        fresh:
+            size_t: at state\used
+            while: at != 0U && state\out[at - 1U] = ' '
+                at := at - 1U
+            if: at != 0U && state\out[at - 1U] != '\n'
+                newline()
+            ---
+        # a new line indented to column; none before the first line
+        newline:
+            state\broken := 0
+            state\column := column
+            if: state\used = 0U
+                return
+            Printer\state_bytes_count\append(state "\n" 1U)
+            size_t: i 0U
+            while: i < column
+                Printer\state_bytes_count\append(state " " 1U)
+                i := i + 1U
+    ---
+    state_list_at_column:
+        @PrinterState: state
+        @lmx: list
+        size_t: at
+        size_t: column
+        # a field of a list of lines
+        line:
+            @KernelArena: arena state\arena
+            @@: slots (cast: (@@) list\storage)
+            int: kind Printer\arena_place\field(arena slots + at)
+            if: kind = Printer\field\string_mark
+                return
+            size_t: before Printer\arena_list_at\previous(arena list at)
+            int: glued 0
+            if: before != at && state\closed = 0 && kind != Printer\field\comment
+                glued := kind = Printer\field\mark || kind = Printer\field\disabled_mark || Printer\arena_place\operator(arena slots + at) != 0 || Printer\arena_place\operator(arena slots + before) != 0
+            ---
+            if: glued != 0
+                Printer\state\space(state)
+            else:
+                Printer\state_column\newline(state column)
+            state\closed := 0
+            if: kind = Printer\field\frame || kind = Printer\field\record
+                ending()
+                return
+            Printer\state_list_at_column_flags\field(state list at column 0)
+            if: kind = Printer\field\comment
+                state\closed := 1
+            ---
+        # a Frame or a record: a short form where its line ends with it, else a call
+        ending:
+            @KernelArena: arena state\arena
+            @@: slots (cast: (@@) list\storage)
+            size_t: next Printer\arena_list_at\following(arena list at)
+            int: mark 0
+            int: glued 0
+            if: next < length(list)
+                int: after Printer\arena_place\field(arena slots + next)
+                mark := after = Printer\field\mark || after = Printer\field\disabled_mark
+                glued := mark != 0 || Printer\arena_place\operator(arena slots + next) != 0
+            ---
+            if: glued != 0 && Printer\arena_place\callable(arena slots + at) != 0
+                Printer\state_list_at_column_flags\field(state list at column 0)
+                return
+            int: kind Printer\arena_place\field(arena slots + at)
+            if: kind = Printer\field\record
+                Printer\state_place_colon\record(state slots + at 1)
+                # a mark takes the ; that closes the short form, so that it stays out of it
+                if: mark != 0
+                    Printer\state_word\write(state ";")
+                else:
+                    state\closed := 1
+                return
+            @lmx: body (cast: (@lmx) slots[at])
+            int: block Printer\arena_list_to_int\complex(arena body) != 0 && Printer\arena_list_to_int\skipping(arena body) = 0
+            if: mark != 0
+                Printer\state_text\push(state ";")
+            else:
+                Printer\state_kind_list_column_flags\push(state Printer\job\closed 0 0U 0)
+            if: block != 0
+                Printer\state_kind_list_column_flags\push(state Printer\job\lines body column + 4U 0)
+            else:
+                Printer\state_kind_list_column_flags\push(state Printer\job\inline body column + 4U Printer\flag\led)
+            Printer\state_text\push(state ":")
+            Printer\state_name_column\written(state Names\arena_slot\lookup(arena slots + at) column)
+    ---
+    state_list_at_column_flags:
+        @PrinterState: state
+        @lmx: list
+        size_t: at
+        size_t: column
+        int: flags
+        # a field of an inline list, after a space; a skipped position is its commas
+        inline:
+            @KernelArena: arena state\arena
+            @@: slots (cast: (@@) list\storage)
+            int: kind Printer\arena_place\field(arena slots + at)
+            if: kind = Printer\field\string_mark
+                return
+            size_t: before Printer\arena_list_at\previous(arena list at)
+            if: before != at || (flags & Printer\flag\led) != 0
+                if: kind != Printer\field\skip || before = at
+                    Printer\state\space(state)
+                ---
+            if: kind != Printer\field\skip
+                field()
+                return
+            if: before != at && Printer\arena_place\field(arena slots + before) != Printer\field\skip
+                Printer\state_word\write(state ",,")
+            else:
+                Printer\state_word\write(state ",")
+            ---
+        # the field itself, as a part of a composite name or of an inline list; what it holds waits as jobs
+        field:
+            @KernelArena: arena state\arena
+            @@: slots (cast: (@@) list\storage)
+            @@: place slots + at
+            int: kind Printer\arena_place\field(arena place)
+            @lmx: name Names\arena_slot\lookup(arena place)
+            @byte: value (cast: (@byte) slots[at])
+            if: kind = Printer\field\atom
+                Printer\state_name_column\written(state name column)
+                return
+            if: kind = Printer\field\literal
+                state\marked := at + 1U < length(list) && Printer\arena_place\field(arena slots + (at + 1U)) = Printer\field\string_mark
+                Printer\state_value\literal(state value)
+                state\marked := 0
+                return
+            if: kind = Printer\field\comment
+                Printer\state_place_column\comment(state place column)
+                return
+            if: kind = Printer\field\record
+                int: colon Printer\arena_place\callable(arena place) = 0
+                Printer\state_place_colon\record(state place colon)
+                if: colon != 0 && Printer\arena_list_at\following(arena list at) < length(list)
+                    Printer\state_word\write(state ";")
+                return
+            @lmx: body (cast: (@lmx) value)
+            size_t: inner state\column + 4U
+            if: kind = Printer\field\frame
+                if: Printer\arena_place\callable(arena place) != 0
+                    Printer\state_text\push(state ")")
+                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
+                    Printer\state_text\push(state "(")
+                    Printer\state_name_column\written(state name column)
+                    return
+                if: Printer\arena_list_at\following(arena list at) < length(list)
+                    Printer\state_text\push(state ";")
+                Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\led)
+                Printer\state_text\push(state ":")
+                Printer\state_name_column\written(state name column)
+                return
+            @char: opening "("
+            @char: closing ")"
+            if: kind = Printer\field\square || kind = Printer\field\disabled_square
+                opening := "["
+                closing := "]"
+            if: kind = Printer\field\mark || kind = Printer\field\disabled_mark
+                opening := "{"
+                closing := "}"
+                # a mark is a document of its own, whose indents are levels: a line after a comment starts at 0
+                inner := 0U
+            if: kind = Printer\field\disabled_group || kind = Printer\field\disabled_square || kind = Printer\field\disabled_mark
+                Printer\state_word\write(state "#")
+            if: kind = Printer\field\depth
+                Printer\state_word\write(state ".")
+            Printer\state_word\write(state opening)
+            Printer\state_text\push(state closing)
+            Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
+    ---
+    # a head or a composite word: its string, or its parts side by side
+    state_name_column:
+        @PrinterState: state
+        @lmx: name
+        size_t: column
+        written:
+            if: Printer\arena_name\composite(state\arena name) = 0
+                Printer\state_bytes_count\write(state (cast: (@char) name\storage) length(name))
+                return
+            Printer\state_kind_list_column_flags\push(state Printer\job\parts name column 0)
+    ---
+    # a comment, which ends its line: # and its text where # may take it, else the *** block that gives that text
+    state_place_column:
+        @PrinterState: state
+        @@: place
+        size_t: column
+        comment:
+            @lmx: text (cast: (@lmx) \place)
+            @char: bytes (cast: (@char) text\storage)
+            size_t: count length(text)
+            int: block count != 0U && bytes[0] != ' ' && bytes[0] != '\t'
+            size_t: i 0U
+            while: i < count
+                if: bytes[i] = '\n' || bytes[i] = '\r'
+                    block := 1
+                i := i + 1U
+            if: block = 0
+                Printer\state_word\write(state "#")
+                Printer\state_bytes_count\write(state bytes count)
+            else:
+                size_t: stars 3U
+                while: stars < 80U && Printer\bytes_count_stars\written(bytes count stars) != 0
+                    stars := stars + 1U
+                Printer\state_column\fresh(state column)
+                Printer\state_char_count\repeat(state '*' stars)
+                Printer\state_word\write(state "\n")
+                Printer\state_bytes_count\write(state bytes count)
+                Printer\state_word\write(state "\n")
+                Printer\state_char_count\repeat(state '*' stars)
+            state\broken := 1
+            state\resume := column
+    ---
+    bytes_count_stars:
+        @char: bytes
+        size_t: count
+        size_t: stars
+        return: int
+        # whether a line of the text is stars asterisks and spaces, which would close a fence of that many
+        written:
+            size_t: i 0U
+            while: i < count
+                size_t: run 0U
+                while: i < count && bytes[i] = '*'
+                    run := run + 1U
+                    i := i + 1U
+                while: i < count && (bytes[i] = ' ' || bytes[i] = '\t')
+                    i := i + 1U
+                if: run = stars && (i = count || bytes[i] = '\n' || bytes[i] = '\r')
+                    return: 1
+                while: i < count && bytes[i] != '\n'
+                    i := i + 1U
+                i := i + 1U
+            return: 0
+    ---
+    state_char_count:
+        @PrinterState: state
+        char: sign
+        size_t: count
+        repeat:
+            size_t: i 0U
+            while: i < count
+                state\digits[0] := sign
+                Printer\state_bytes_count\write(state state\digits 1U)
+                i := i + 1U
+            ---
+    ---
+    # a declaration record: TYPE: name value, or the call TYPE(name value)
+    state_place_colon:
+        @PrinterState: state
+        @@: place
+        int: colon
+        record:
+            @KernelArena: arena state\arena
+            @byte: value (cast: (@byte) \place)
+            Printer\state_value\type(state, (cast: (@byte) Printer\arena_value\head(arena value)))
+            if: colon != 0
+                Printer\state_word\write(state ":")
+                Printer\state\space(state)
+            else:
+                Printer\state_word\write(state "(")
+            @lmx: name Names\arena_slot\lookup(arena place)
+            Printer\state_name_column\written(state name state\column)
+            if: Printer\arena_value_to_int\written(arena value) != 0
+                Printer\state\space(state)
+                Printer\state_value\declared(state value)
+            if: colon = 0
+                Printer\state_word\write(state ")")
+    ---
+    arena_value:
+        @KernelArena: arena
+        @byte: value
+        return: @lmx
+        # the TYPE a record's declaration writes: an absent value and a string pointer write their target
+        head:
+            @lmx: type Records\value\type_of(value)
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\absent_size(arena) || fields\family = Types\arena_to_ref_lmx\string_literal(arena)
+                return: (cast: (@lmx) \fields\target)
+            return: type
+    ---
+    arena_value_to_int:
+        @KernelArena: arena
+        @byte: value
+        return: int
+        # whether a record writes a value: not an absent one, nor the Array that a declaration without a value makes
+        written:
+            @lmx: type Records\value\type_of(value)
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                return: 0
+            if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                @lmx: array (cast: (@lmx) value)
+                return: Admission\arena_type_count_storage\defaulted(arena type length(array) array\storage) = 0
+            return: 1
+    ---
+    state_value:
+        @PrinterState: state
+        @byte: value
+        # a TYPE as a head writes it: its prefixes from the outside, then its name; value is the TYPE
+        type:
+            @KernelArena: arena state\arena
+            @lmx: current (cast: (@lmx) value)
+            while: current != 0
+                @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)
+                if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    Printer\state_word\write(state "@")
+                    current := (cast: (@lmx) \fields\target)
+                    continue
+                if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    @lmx: shape (cast: (@lmx) \fields\axes)
+                    @@: axes (cast: (@@) shape\storage)
+                    size_t: i 0U
+                    while: i < length(shape)
+                        Printer\state_word\write(state "[")
+                        if: Records\value\type_of((cast: (@byte) axes[i])) = Types\arena_to_ref_lmx\size(arena)
+                            Printer\state_number\decimal(state, (cast: (ulonglong) \(cast: (@size_t) axes[i])))
+                        Printer\state_word\write(state "]")
+                        i := i + 1U
+                    current := (cast: (@lmx) \fields\target)
+                    continue
+                @lmx: spelled Types\arena_type_to_ref_lmx\system_name(arena current)
+                Printer\state_bytes_count\write(state (cast: (@char) spelled\storage) length(spelled))
+                return
+            ---
+        # the value of a declaration record
+        declared:
+            @KernelArena: arena state\arena
+            @lmx: type Records\value\type_of(value)
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\string_literal(arena)
+                @lmx: shape (cast: (@lmx) \fields\axes)
+                @@: extents (cast: (@@) shape\storage)
+                @lmx: pointer (cast: (@lmx) \fields\target)
+                @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
+                @@: first (cast: (@@) value)
+                Printer\state_units_count_element\string(state, (cast: (@byte) \first), \(cast: (@size_t) extents[0]), (cast: (@lmx) \pointer_fields\target))
+                return
+            if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                @lmx: array (cast: (@lmx) value)
+                @lmx: element Arrays\arena_description\dense(arena type)
+                if: element = Types\arena_to_ref_lmx\character(arena) || element = Literal\arena_spelled\system(arena "wchar_t")
+                    Printer\state_units_count_element\string(state, (cast: (@byte) array\storage), length(array), element)
+                    return
+                Printer\state_array\elements(state array)
+                return
+            Printer\state_place_type\scalar(state value type)
+        # a literal of an expression, as its family and TYPE write it
+        literal:
+            @KernelArena: arena state\arena
+            @lmx: type Records\value\type_of(value)
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            @lmx: family fields\family
+            if: family = Types\arena_to_ref_lmx\characters(arena)
+                @lmx: array (cast: (@lmx) value)
+                Printer\state_units_count_element\string(state, (cast: (@byte) array\storage), length(array), Arrays\arena_description\dense(arena type))
+                return
+            @lmx: target (cast: (@lmx) \fields\target)
+            if: family = Types\arena_to_ref_lmx\quoted(arena)
+                if: target != Types\arena_to_ref_lmx\character(arena)
+                    Printer\state_word\write(state "L")
+                Printer\state_word\write(state "'")
+                Printer\state_code_mark_wide\character(state, Printer\source_width\read(value, Types\item\bytes(target)), '\'', target != Types\arena_to_ref_lmx\character(arena))
+                Printer\state_word\write(state "'")
+                return
+            if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
+                Printer\state_place_type_hex\floating(state value target family = Types\arena_to_ref_lmx\hex(arena))
+                return
+            ulonglong: number Printer\source_width\read(value Types\item\bytes(target))
+            if: family = Types\arena_to_ref_lmx\hex(arena)
+                Printer\state_word\write(state "0x")
+                Printer\state_number_base\radix(state number 16ULL)
+            else:
+                if: family = Types\arena_to_ref_lmx\octal(arena)
+                    Printer\state_word\write(state "0")
+                    Printer\state_number_base\radix(state number 8ULL)
+                else:
+                    Printer\state_number\decimal(state number)
+                ---
+            Printer\state_value\suffix(state, (cast: (@byte) target))
+        # the suffix of an integer TYPE; value is the TYPE
+        suffix:
+            @lmx: spelled Types\arena_type_to_ref_lmx\system_name(state\arena, (cast: (@lmx) value))
+            if: Printer\arena_name_word\equals(state\arena spelled "uint") != 0
+                Printer\state_word\write(state "U")
+            if: Printer\arena_name_word\equals(state\arena spelled "long") != 0
+                Printer\state_word\write(state "L")
+            if: Printer\arena_name_word\equals(state\arena spelled "ulong") != 0
+                Printer\state_word\write(state "UL")
+            if: Printer\arena_name_word\equals(state\arena spelled "longlong") != 0
+                Printer\state_word\write(state "LL")
+            if: Printer\arena_name_word\equals(state\arena spelled "ulonglong") != 0
+                Printer\state_word\write(state "ULL")
+            ---
+    ---
+    state_place_type:
+        @PrinterState: state
+        @byte: place
+        @lmx: type
+        # a value of a scalar or pointer TYPE as a declaration writes it: a negative number with its minus
+        scalar:
+            @KernelArena: arena state\arena
+            if: type = Types\arena_to_ref_lmx\character(arena)
+                Printer\state_word\write(state "'")
+                Printer\state_code_mark_wide\character(state Printer\source_width\read(place 1U) '\'' 0)
+                Printer\state_word\write(state "'")
+                return
+            if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
+                Printer\state_place_type_hex\floating(state place type 0)
+                return
+            size_t: width Types\item\bytes(type)
+            ulonglong: number Printer\source_width\read(place width)
+            if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\signed_class(arena) && (number >> (8U * width - 1U)) != 0ULL
+                ulonglong: all (cast: (ulonglong) -1) >> (64U - 8U * width)
+                number := ((cast: (ulonglong) 0) - number) & all
+                Printer\state_word\write(state "-")
+            Printer\state_number\decimal(state number)
+            if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\unsigned_class(arena)
+                Printer\state_word\write(state "U")
+            ---
+    ---
+    state_place_type_hex:
+        @PrinterState: state
+        @byte: place
+        @lmx: type
+        int: hex
+        # the fewest digits that read back as the value, or its hexadecimal form, with the suffix of its TYPE
+        floating:
+            @KernelArena: arena state\arena
+            int: single type = Literal\arena_spelled\system(arena "float")
+            int: longer type = Literal\arena_spelled\system(arena "ldouble")
+            ldouble: number 0
+            if: single != 0
+                number := (cast: (ldouble) \(cast: (@float) place))
+            else:
+                if: longer != 0
+                    number := \(cast: (@ldouble) place)
+                else:
+                    number := (cast: (ldouble) \(cast: (@double) place))
+                ---
+            if: hex != 0
+                Memory\buffer_count_precision_value\hexadecimal(state\digits 96U 0 number)
+            else:
+                int: precision 1
+                int: exact 0
+                while: exact = 0 && precision <= 36
+                    Memory\buffer_count_precision_value\digits(state\digits 96U precision number)
+                    if: single != 0
+                        exact := Memory\text_end_to_float\parse(state\digits 0) = (cast: (float) number)
+                    else:
+                        if: longer != 0
+                            exact := Memory\text_end_to_ldouble\parse(state\digits 0) = number
+                        else:
+                            exact := Memory\text_end_to_double\parse(state\digits 0) = (cast: (double) number)
+                        ---
+                    precision := precision + 1
+                ---
+            # a floating value keeps a point or an exponent, by which it stays floating when read again
+            size_t: i 0U
+            while: state\digits[i] != 0 && state\digits[i] != '.' && state\digits[i] != 'e' && state\digits[i] != 'p' && state\digits[i] != 'n'
+                i := i + 1U
+            int: pointed state\digits[i] != 0
+            Printer\state_word\write(state state\digits)
+            if: pointed = 0
+                Printer\state_word\write(state ".0")
+            if: single != 0
+                Printer\state_word\write(state "f")
+            if: longer != 0
+                Printer\state_word\write(state "L")
+            ---
+    ---
+    state_array:
+        @PrinterState: state
+        @lmx: array
+        # the elements of an Array record as the [...] that writes them, nested by its axes, one of which may be unwritten
+        elements:
+            @KernelArena: arena state\arena
+            @lmx: type Records\value\type_of((cast: (@byte) array))
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            @lmx: shape (cast: (@lmx) \fields\axes)
+            @@: axes (cast: (@@) shape\storage)
+            size_t: depth length(shape)
+            @size_t: blocks (cast: (@size_t) Memory\count_size\allocate(depth + 1U, sizeof(size_t)))
+            if: blocks = 0
+                state\failed := 1
+                return
+            # the extents, one of which the length gives, then the elements of a [...] at each depth
+            size_t: written 1U
+            size_t: unwritten depth
+            size_t: d 0U
+            while: d < depth
+                if: Records\value\type_of((cast: (@byte) axes[d])) = Types\arena_to_ref_lmx\size(arena)
+                    blocks[d] := \(cast: (@size_t) axes[d])
+                    written := written * blocks[d]
+                else:
+                    unwritten := d
+                d := d + 1U
+            if: unwritten != depth && written != 0U
+                blocks[unwritten] := length(array) / written
+            d := depth
+            blocks[depth] := 1U
+            while: d > 0U
+                d := d - 1U
+                blocks[d] := blocks[d] * blocks[d + 1U]
+            @lmx: element Arrays\arena_description\dense(arena type)
+            size_t: width Types\item\bytes(element)
+            Printer\state_word\write(state "[")
+            size_t: i 0U
+            while: i < length(array)
+                d := 1U
+                while: d < depth
+                    if: i % blocks[d] = 0U
+                        if: i != 0U && i % blocks[d - 1U] != 0U
+                            Printer\state\space(state)
+                        Printer\state_word\write(state "[")
+                    d := d + 1U
+                if: i % blocks[depth - 1U] != 0U
+                    Printer\state\space(state)
+                Printer\state_place_type\scalar(state, (cast: (@byte) array\storage) + i * width, element)
+                d := depth
+                while: d > 1U
+                    d := d - 1U
+                    if: (i + 1U) % blocks[d] = 0U
+                        Printer\state_word\write(state "]")
+                    ---
+                i := i + 1U
+            Printer\state_word\write(state "]")
+            Memory\address\free(blocks)
+    ---
+    state_units_count_element:
+        @PrinterState: state
+        @byte: units
+        size_t: count
+        @lmx: element
+        # A string literal, its characters escaped; L before units of wchar_t. Its marks are read from the spelling: one
+        # with marks whose bytes an escape would change stands between a fence, and one without escapes each { that a }
+        # follows, so that none is read.
+        string:
+            @KernelArena: arena state\arena
+            size_t: width Types\item\bytes(element)
+            int: wide element != Types\arena_to_ref_lmx\character(arena)
+            int: marked state\marked
+            if: marked != 0 && wide = 0 && Printer\state_units_count\fenced(state units count) != 0
+                return
+            size_t: closes count
+            while: closes != 0U && Printer\source_width\read(units + (closes - 1U) * width, width) != 125ULL
+                closes := closes - 1U
+            if: wide != 0
+                Printer\state_word\write(state "L")
+            Printer\state_word\write(state "\"")
+            int: hexed 0
+            size_t: i 0U
+            while: i < count
+                ulonglong: code Printer\source_width\read(units + i * width, width)
+                i := i + 1U
+                if: width = 2U && code >= 55296ULL && code < 56320ULL && i < count
+                    ulonglong: low Printer\source_width\read(units + i * width, width)
+                    if: low >= 56320ULL && low < 57344ULL
+                        code := 65536ULL + (code - 55296ULL) * 1024ULL + (low - 56320ULL)
+                        i := i + 1U
+                    ---
+                if: marked = 0 && code = 123ULL && i < closes
+                    Printer\state_code\octal(state code)
+                    hexed := 0
+                    continue
+                if: hexed != 0 && Literal\character_to_int\digit((cast: (char) code)) >= 0 && code < 128ULL
+                    Printer\state_code\octal(state code)
+                    continue
+                hexed := Printer\state_code_mark_wide\character(state code '"' wide)
+            Printer\state_word\write(state "\"")
+    ---
+    state_units_count:
+        @PrinterState: state
+        @byte: units
+        size_t: count
+        return: int
+        # the bytes between a fence of three quotes that they neither start nor end with, a run of three or more written
+        # one longer; 0 where an ordinary string writes them as they are
+        fenced:
+            @char: bytes (cast: (@char) units)
+            int: escaped 0
+            size_t: i 0U
+            while: i < count
+                if: bytes[i] = '"' || bytes[i] = '\\' || bytes[i] = '\n' || bytes[i] = '\r'
+                    escaped := 1
+                i := i + 1U
+            if: escaped = 0
+                return: 0
+            char: sign '"'
+            if: bytes[0] = '"' || bytes[count - 1U] = '"'
+                sign := '\''
+            if: bytes[0] = sign || bytes[count - 1U] = sign
+                return: 0
+            Printer\state_char_count\repeat(state sign 3U)
+            i := 0U
+            while: i < count
+                size_t: run 0U
+                while: i + run < count && bytes[i + run] = sign
+                    run := run + 1U
+                if: run = 0U
+                    Printer\state_bytes_count\write(state bytes + i, 1U)
+                    i := i + 1U
+                    continue
+                i := i + run
+                if: run >= 3U
+                    run := run + 1U
+                Printer\state_char_count\repeat(state sign run)
+            Printer\state_char_count\repeat(state sign 3U)
+            return: 1
+    ---
+    state_code_mark_wide:
+        @PrinterState: state
+        ulonglong: code
+        char: mark
+        int: wide
+        return: int
+        # a character between marks: 1 where a hexadecimal escape was written, which takes every digit after it
+        character:
+            if: code = 10ULL
+                Printer\state_word\write(state "\\n")
+                return: 0
+            if: code = 13ULL
+                Printer\state_word\write(state "\\r")
+                return: 0
+            if: code = 9ULL
+                Printer\state_word\write(state "\\t")
+                return: 0
+            if: code = (cast: (ulonglong) mark) || code = 92ULL
+                Printer\state_word\write(state "\\")
+            if: code < 32ULL || code = 127ULL || (wide = 0 && code > 127ULL && mark = '\'')
+                Printer\state_code\octal(state code)
+                return: 0
+            if: wide != 0 && code >= 55296ULL && code < 57344ULL
+                Printer\state_word\write(state "\\x")
+                Printer\state_number_base\radix(state code 16ULL)
+                return: 1
+            size_t: made 1U
+            state\digits[0] := (cast: (char) code)
+            if: wide != 0
+                made := Literal\buffer_code\utf8(state\digits, (cast: (long) code))
+            Printer\state_bytes_count\write(state state\digits made)
+            return: 0
+    ---
+    state_code:
+        @PrinterState: state
+        ulonglong: code
+        # a byte as the three octal digits of an escape
+        octal:
+            state\digits[0] := '\\'
+            state\digits[1] := (cast: (char) ('0' + (cast: (int) ((code >> 6U) & 7ULL))))
+            state\digits[2] := (cast: (char) ('0' + (cast: (int) ((code >> 3U) & 7ULL))))
+            state\digits[3] := (cast: (char) ('0' + (cast: (int) (code & 7ULL))))
+            Printer\state_bytes_count\write(state state\digits 4U)
+    ---
+    state_number:
+        @PrinterState: state
+        ulonglong: number
+        decimal:
+            Printer\state_number_base\radix(state number 10ULL)
+    ---
+    state_number_base:
+        @PrinterState: state
+        ulonglong: number
+        ulonglong: base
+        radix:
+            @char: digits "0123456789abcdef"
+            size_t: at 95U
+            ulonglong: left number
+            state\digits[at] := 0
+            while: at = 95U || left != 0ULL
+                at := at - 1U
+                state\digits[at] := digits[(cast: (size_t) (left % base))]
+                left := left / base
+            Printer\state_bytes_count\write(state state\digits + at, 95U - at)
+    ---
+    source_width:
+        @byte: source
+        size_t: width
+        return: ulonglong
+        read:
+            if: width = 1U
+                return: (cast: (ulonglong) \(cast: (@uchar) source))
+            if: width = 2U
+                return: (cast: (ulonglong) \(cast: (@ushort) source))
+            if: width = 4U
+                return: (cast: (ulonglong) \(cast: (@uint) source))
+            return: \(cast: (@ulonglong) source)
+    ---
+    arena_place:
+        @KernelArena: arena
+        @@: place
+        return: int
+        # what the field of a slot is
+        field:
+            @byte: value (cast: (@byte) \place)
+            @lmx: name Names\arena_slot\lookup(arena place)
+            @lmx: type Records\value\type_of(value)
+            if: type = Types\arena_to_ref_lmx\name(arena)
+                return: Printer\field\atom
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\structure(arena)
+                if: name = 0
+                    if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                        return: Printer\field\skip
+                    return: Printer\field\literal
+                if: fields\family = Types\arena_to_ref_lmx\characters(arena) && Printer\arena_name_word\equals(arena name "#") != 0
+                    return: Printer\field\comment
+                return: Printer\field\record
+            if: name = 0
+                return: Printer\field\group
+            if: Printer\arena_name\composite(arena name) != 0
+                return: Printer\field\frame
+            @char: bytes (cast: (@char) name\storage)
+            size_t: count length(name)
+            if: count = 0U
+                return: Printer\field\frame
+            if: bytes[0] = '['
+                if: count = 1U
+                    return: Printer\field\square
+                ---
+            if: bytes[0] = '{'
+                if: count = 1U
+                    return: Printer\field\mark
+                return: Printer\field\string_mark
+            if: bytes[0] = '#'
+                if: count = 1U
+                    return: Printer\field\disabled_group
+                if: count = 2U && bytes[1] = '['
+                    return: Printer\field\disabled_square
+                if: count = 2U && bytes[1] = '{'
+                    return: Printer\field\disabled_mark
+                ---
+            if: count = 1U && bytes[0] = '.'
+                return: Printer\field\depth
+            return: Printer\field\frame
+        # an operator, which keeps its neighbours on its line: a sign atom
+        operator:
+            if: field() != Printer\field\atom
+                return: 0
+            @lmx: name Names\arena_slot\lookup(arena place)
+            if: Printer\arena_name\composite(arena name) != 0
+                @@: parts (cast: (@@) name\storage)
+                name := Names\arena_slot\lookup(arena parts)
+                if: name = 0 || Printer\arena_name\composite(arena name) != 0
+                    return: 0
+                ---
+            char: first \(cast: (@char) name\storage)
+            return: Scan\character\is_depth_operator_byte(first) != 0 || first = '?' || first = '.' || first = '@' || first = '\\' || first = ':'
+        # whether a call may head a Frame or a record: a head that ends with a word or a [...] after one, or a run of @
+        callable:
+            if: field() = Printer\field\record
+                return: Printer\arena_type\callable(arena Printer\arena_value\head(arena, (cast: (@byte) \place)))
+            @lmx: name Names\arena_slot\lookup(arena place)
+            if: Printer\arena_name\composite(arena name) = 0
+                return: Printer\arena_name\callable(arena name)
+            @@: parts (cast: (@@) name\storage)
+            size_t: count length(name)
+            if: Names\arena_slot\lookup(arena parts) = 0
+                return: 0
+            @@: last parts + (count - 1U)
+            @lmx: word Names\arena_slot\lookup(arena last)
+            if: word != 0 && Printer\arena_place_square\square(arena last) != 0
+                return: 1
+            if: word = 0 || Printer\arena_name\composite(arena word) != 0
+                return: 0
+            return: Scan\character\is_word_start_byte(\(cast: (@char) word\storage)) != 0
+    ---
+    arena_place_square:
+        @KernelArena: arena
+        @@: place
+        return: int
+        # whether a part of a composite name is a [...]
+        square:
+            return: Printer\arena_place\field(arena place) = Printer\field\square
+    ---
+    arena_type:
+        @KernelArena: arena
+        @lmx: type
+        return: int
+        # a TYPE a call may head: its innermost a name, or pointers alone
+        callable:
+            @lmx: current type
+            int: arrayed 0
+            while: current != 0
+                @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)
+                if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    current := (cast: (@lmx) \fields\target)
+                    continue
+                if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    arrayed := 1
+                    current := (cast: (@lmx) \fields\target)
+                    continue
+                return: 1
+            return: arrayed = 0
+    ---
+    arena_name:
+        @KernelArena: arena
+        @lmx: name
+        return: int
+        composite:
+            return: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+        # a head of one string a call may head: a word, a name in backquotes, a # before one, or @ alone
+        callable:
+            @char: bytes (cast: (@char) name\storage)
+            size_t: count length(name)
+            size_t: i 0U
+            if: i < count && bytes[i] = '#'
+                i := i + 1U
+            if: i >= count
+                return: 0
+            if: bytes[i] = '`' || Scan\character\is_word_start_byte(bytes[i]) != 0
+                return: 1
+            while: i < count && bytes[i] = '@'
+                i := i + 1U
+            return: i = count
+    ---
+    arena_name_word:
+        @KernelArena: arena
+        @lmx: name
+        @char: word
+        return: int
+        equals:
+            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            size_t: count Memory\text\measure(word)
+            return: length(name) = count && Memory\left_right_count\compare(name\storage word count) = 0
+    ---
+    arena_list_to_int:
+        @KernelArena: arena
+        @lmx: list
+        return: int
+        # whether a body takes a block: it holds a Frame, a record or a comment
+        complex:
+            @@: slots (cast: (@@) list\storage)
+            size_t: i 0U
+            while: i < length(list)
+                int: kind Printer\arena_place\field(arena slots + i)
+                if: kind = Printer\field\frame || kind = Printer\field\record || kind = Printer\field\comment
+                    return: 1
+                i := i + 1U
+            return: 0
+        skipping:
+            @@: slots (cast: (@@) list\storage)
+            size_t: i 0U
+            while: i < length(list)
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\skip
+                    return: 1
+                i := i + 1U
+            return: 0
+    ---
+    arena_list_at:
+        @KernelArena: arena
+        @lmx: list
+        size_t: at
+        return: size_t
+        # the field before at that is written, or at where none is
+        previous:
+            @@: slots (cast: (@@) list\storage)
+            size_t: i at
+            while: i != 0U
+                i := i - 1U
+                if: Printer\arena_place\field(arena slots + i) != Printer\field\string_mark
+                    return: i
+                ---
+            return: at
+        # the field after at that is written, or the length
+        following:
+            @@: slots (cast: (@@) list\storage)
+            size_t: i at + 1U
+            while: i < length(list) && Printer\arena_place\field(arena slots + i) = Printer\field\string_mark
+                i := i + 1U
+            return: i

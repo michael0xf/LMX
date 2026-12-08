@@ -65,9 +65,7 @@ GraphDump:
                 size_t: parts 0U
                 if: joined[depth - 1U] != 0U && at != 0U && value_name\index(value name) != 0
                     indent\add(deeper)
-                    word\add("atom \"")
-                    words\add(name)
-                    word\add("\"\n")
+                    word\add("atom \"[\"\n")
                     inside := (cast: (@lmx) value)
                     closes := deeper + 1U
                 else:
@@ -178,9 +176,8 @@ GraphDump:
             return: int
             composite:
                 return: Records\value\type_of(value) = Types\arena_to_ref_lmx\name(arena) && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
-            # a square, or a slice, which the builder makes of one
             index:
-                return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && (name_word\equals(name "[") || name_word\equals(name "[:"))
+                return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && name_word\equals(name "[")
             # the tree of a mark of a string: a Structure named { and the number of the atom's characters before it
             string_mark:
                 return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena) && length(name) > 1U && \(cast: (@char) name\storage) = '{'
@@ -681,7 +678,7 @@ GraphDump:
                     @lmx: name Names\arena_slot\lookup(arena @parts[i])
                     words\add(name)
                     if: Records\value\type_of((cast: (@byte) parts[i])) = Types\arena_to_ref_lmx\structure(arena)
-                        int: square name_word\equals(name "[") || name_word\equals(name "[:")
+                        int: square name_word\equals(name "[")
                         if: square = 0
                             word\add("(")
                         inline_text\add((cast: (@lmx) parts[i]))
@@ -726,7 +723,7 @@ GraphDump:
                         literal\add(value)
                         continue
                     char: closer ']'
-                    if: name_word\equals(name "[") || name_word\equals(name "[:")
+                    if: name_word\equals(name "[")
                         words\add(name)
                     else:
                         if: name != 0

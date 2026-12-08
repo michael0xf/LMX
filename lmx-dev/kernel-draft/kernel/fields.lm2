@@ -171,7 +171,6 @@ Fields:
             made\slice := slice
             made\at := at
             made\end := end
-            made\call_mark := document\call_count
             made\body := Parser\document_to_ref_P0Body\body(document)
             if: made\body = 0
                 return: 0
@@ -530,22 +529,6 @@ Fields:
                 return: 1
             @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
             made\joined := joined
-            made\place := Builder\place\standalone
-            if: prefix != 0
-                made\place := Builder\place\extent
-            else:
-                if: i > context\start || (i > 0U && text[i - 1U] = ')')
-                    made\place := Builder\place\suffix
-                    if: context\then != Fields\then\atoms
-                        made\place := Builder\place\head_suffix
-                    if: i > 0U && text[i - 1U] = '\\'
-                        made\place := Builder\place\step
-                    ---
-                else:
-                    if: context\then != Fields\then\atoms
-                        made\place := Builder\place\extent
-                    ---
-                ---
             return: 0
         # a context ends: what it built goes to the one under it
         ended:
@@ -892,8 +875,6 @@ Fields:
             if: child\kind = Fields\kind\call
                 if: Parser\document_body_head_inner\frame(document below\body child\head child\body) != 0
                     return: Parser\document_to_int\out_of_memory(document)
-                if: document\resolve != 0
-                    Builder\document_value\call_made(document, below\body\fields[below\body\count - 1U]\value)
                 if: child\disabled != 0
                     @P0Field: off below\body\fields + (below\body\count - 1U)
                     off\flags := Fields\flag\inactive
@@ -903,22 +884,9 @@ Fields:
             if: child\kind = Fields\kind\depth
                 if: Parser\document_body_head_inner\frame(document below\body document\stream\modifier child\body) != 0
                     return: Parser\document_to_int\out_of_memory(document)
-                if: document\resolve != 0
-                    Builder\document_value\call_made(document, below\body\fields[below\body\count - 1U]\value)
                 below\depth_end := close + 1U
                 below\expect_field := 0
                 return: 0
-            if: child\kind = Fields\kind\square && child\disabled = 0 && document\resolve != 0
-                int: outcome Builder\document_square_below\resolve(document child below)
-                if: outcome = Builder\outcome\failed
-                    return: 1
-                # the squares around see none of the calls this one made
-                document\call_count := child\call_mark
-                if: outcome = Builder\outcome\placed
-                    if: child\then = Fields\then\field
-                        below\expect_field := 0
-                    return: 0
-                ---
             @lmx: name 0
             if: child\kind = Fields\kind\square
                 name := document\stream\square
@@ -945,11 +913,14 @@ Fields:
         @P0Context: context
         @P0Context: run
         return: int
-        # the parts of a run as fields: parts joined as a path or an index are one field with a composite name
+        # the parts of a run as fields: parts joined as a path are one field with a composite name
         atoms:
             @P0Body: parts run\body
-            # a run whose first piece is attached continues the field before it, as the [i] of f(x)[i]
-            if: parts\count != 0U && (parts\fields[0]\flags & Fields\flag\attached) != 0 && context\body\count != 0U && context\body\fields[context\body\count - 1U]\name != document\stream\modifier && Builder\document_field_to_int\operation(document, context\body\fields + (context\body\count - 1U)) = 0
+            # a [...] joins only inside a glued path, one with a \: a[i] and a [i] are one graph
+            if: Fields\document_body_to_int\path(document parts) = 0
+                Fields\document_body\detached(document parts)
+            # a run whose first piece is attached continues the field before it, as the \p of f(x)\p
+            if: parts\count != 0U && (parts\fields[0]\flags & Fields\flag\attached) != 0 && context\body\count != 0U && context\body\fields[context\body\count - 1U]\name != document\stream\modifier
                 @P0Body: whole Parser\document_to_ref_P0Body\body(document)
                 if: whole = 0
                     return: Parser\document_to_int\out_of_memory(document)
@@ -970,7 +941,7 @@ Fields:
             size_t: first 0U
             while: first < parts\count
                 size_t: stop first + 1U
-                while: stop < parts\count && (parts\fields[stop]\flags & Fields\flag\attached) != 0 && Builder\document_field_to_int\operation(document, parts\fields + (stop - 1U)) = 0
+                while: stop < parts\count && (parts\fields[stop]\flags & Fields\flag\attached) != 0
                     stop := stop + 1U
                 @P0Field: only parts\fields + first
                 if: stop = first + 1U
@@ -1021,6 +992,15 @@ Fields:
             @P0Field: part body\fields + i
             part\name := Parser\document_head_to_ref_lmx\disabled(document part\name)
             return: part\name = 0
+        # whether a \ stands among the parts of a run: a glued path
+        path:
+            size_t: i 0U
+            while: i < body\count
+                @lmx: name body\fields[i]\name
+                if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(document\arena) && length(name) != 0U && \(cast: (@char) name\storage) = '\\'
+                    return: 1
+                i := i + 1U
+            return: 0
     ---
     document_body_head_owner_slot_to_int:
         @P0Document: document
@@ -1104,6 +1084,15 @@ Fields:
     document_body:
         @P0Document: document
         @P0Body: body
+        # the squares of a run that is no path stand on their own, as their spaced form writes them
+        detached:
+            size_t: i 0U
+            while: i < body\count
+                @P0Field: part body\fields + i
+                if: part\name = document\stream\square
+                    part\flags := part\flags - (part\flags & Fields\flag\attached)
+                i := i + 1U
+            ---
         # The conditional boundaries of one level (grammar, conditionals): a ? needs its condition and a : both arms, no
         # separator between them. A : with no ? open is an atom of its own. The first fault waits until the whole source
         # is read.

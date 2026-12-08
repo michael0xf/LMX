@@ -7,7 +7,8 @@ The records are those of tests/parser/current/expectations.json that haiku/parse
 the graph does not keep (PORT, answer 1): the `##` tails and the `Postfix` word; a string written as the value it holds
 (grammar 1.4: a backslash before a line end splices it out; in multiline quotes or a block of N, an interior run of
 M > N loses one); the value of a declaration record written canonically (PORT: its base, suffix or character form is not
-kept). A
+kept); a [...] written after its operand is a Square of its own, as the spaced form writes it, except in a glued path
+(a \\ beside its chain of squares or before the word they follow: the author, 8 December). A
 refusal is `REFUSED code line:column`. A record read in parts has its result read in every split; a record of a waiting
 reading (WAIT) is split at its offset (the whole source for one chunk), waits at its written place, then reads its final
 tree. The former tool's counts of its parts and its partial trees are its own and are not compared. Nothing is taken
@@ -79,6 +80,85 @@ def shortest(found: re.Match) -> str:
     return found[1] + spelled + found[3]
 
 
+LINE = re.compile(r'( *)(atom |frame |structure |Square |MIX |comment |PositionalSkip )')
+
+
+class Node:
+    def __init__(self, depth: int, text: str):
+        self.depth, self.text, self.children = depth, text, []
+
+    def lines(self, depth: int) -> list[str]:
+        return ["  " * depth + self.text] + [line for child in self.children for line in child.lines(depth + 1)]
+
+
+def nodes(lines: list[str]) -> list[Node]:
+    """The lines of a tree as nodes by their indents; a line of no node continues the atom before it."""
+    roots, open_nodes = [], []
+    for line in lines:
+        found = LINE.match(line)
+        if found is None:
+            open_nodes[-1].text += "\n" + line
+            continue
+        node = Node(len(found[1]) // 2, line[len(found[1]):])
+        while open_nodes and open_nodes[-1].depth >= node.depth:
+            open_nodes.pop()
+        (open_nodes[-1].children if open_nodes else roots).append(node)
+        open_nodes.append(node)
+    return roots
+
+
+def group_end(children: list[Node], start: int) -> int:
+    depth = 0
+    for at in range(start, len(children)):
+        depth += {'atom "["': 1, 'atom "]"': -1}.get(children[at].text, 0)
+        if depth == 0:
+            return at
+    raise ValueError("an open square")
+
+
+def detach(node: Node) -> None:
+    """Every flat [ ... ] of a node outside a glued path made a Square holding what stands between its brackets."""
+    for child in node.children:
+        detach(child)
+    children, made, at, removed = node.children, [], 0, 0
+    backslash = 'atom "\\"'
+    while at < len(children):
+        if children[at].text != 'atom "["':
+            made.append(children[at])
+            at += 1
+            continue
+        chain, end = [], at
+        while end < len(children) and children[end].text == 'atom "["':
+            close = group_end(children, end)
+            chain.append((end, close))
+            end = close + 1
+        before = [child.text for child in children[max(at - 2, 0):at]]
+        glued = (end < len(children) and children[end].text == backslash) or backslash in before
+        if glued:
+            made.extend(children[at:end])
+        else:
+            for start, close in chain:
+                inside = children[start + 1:close]
+                inner = Node(node.depth + 1, f"Square structure fields={len(inside)}")
+                inner.children = inside
+                detach(inner)
+                made.append(inner)
+                removed += len(inside) + 1
+        at = end
+    node.children = made
+    if removed:
+        node.text = re.sub(r"fields=(\d+)$", lambda found: f"fields={int(found[1]) - removed}", node.text)
+
+
+def detached(lines: list[str]) -> list[str]:
+    if 'atom "["' not in "\n".join(lines):
+        return lines
+    roots = nodes(lines)
+    for root in roots:
+        detach(root)
+    return [line for root in roots for line in root.lines(0)]
+
+
 def tree(text: str) -> str:
     text = text.replace("\r\n", "\n")
     text = BLOCK.sub(lambda found: f'atom ""{escaped(raw_value(found[1], found[2] or ""))}""\n', text)
@@ -92,7 +172,7 @@ def tree(text: str) -> str:
             continue
         lines.append(FLOAT.sub(shortest, line.replace("Postfix atom ", "atom ")))
     # a NUL of a string is printed \0, as a tracked text file holds no NUL
-    return "".join(line + "\n" for line in declared(lines)).replace("\0", "\\0")
+    return "".join(line + "\n" for line in detached(declared(lines))).replace("\0", "\\0")
 
 
 def main(argv: list[str]) -> None:

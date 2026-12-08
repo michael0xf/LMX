@@ -32,31 +32,16 @@ Parser:
             document\root := 0
             document\stream := 0
             document\late_code := 0
-            document\resolve := 0
-            document\calls := 0
-            document\call_count := 0U
-            document\call_room := 0U
             return: document
-        # a whole source read at once, its squares as they are read
+        # a whole source read at once: the stream of a source that arrived in one part
         parse:
-            return: Parser\arena_source_count_resolve\read(arena source source_count 0)
-        # a whole source read at once for the clean graph, each square resolved (Builder), as sys\fromLmx reads it
-        graph:
-            return: Parser\arena_source_count_resolve\read(arena source source_count 1)
-    ---
-    arena_source_count_resolve:
-        @KernelArena: arena
-        const: @char: source
-        size_t: source_count
-        int: resolve
-        return: @P0Document
-        # the stream of a source that arrived in one part
-        read:
+            # parse_begin opens an empty document by this group's open, which sets its inputs again
+            const: @char: whole source
+            size_t: count source_count
             @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
             if: document = 0
                 return: 0
-            document\resolve := resolve
-            if: Parser\document_bytes_count_complete\parse_append(document source source_count 1) != 0
+            if: Parser\document_bytes_count_complete\parse_append(document whole count 1) != 0
                 Parser\document\close(document)
                 return: 0
             Parser\document_to_int\parse_continue(document)
@@ -485,7 +470,7 @@ Parser:
                 if: entry\name != 0
                     if: Names\arena_slot_record\bind(arena @slots[i] entry\name) != 0
                         return: 0
-                    if: branch != 0 && Names\arena_structure_slot\moved(arena, (cast: (@lmx) entry\value), @slots[i]) != 0
+                    if: branch != 0 && Names\arena_structure_slot\register(arena, (cast: (@lmx) entry\value), @slots[i]) != 0
                         return: 0
                     ---
                 i := i + 1U

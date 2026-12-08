@@ -71,9 +71,78 @@ NamesCheck:
         @lmx: other_data Graph\arena_parent_count\create(another 0 1U)
         if: other_data = 0 || Records\owner_index_to_ref\read(other_data 0U) = child_slots[0]
             return: 24
+        # a composite name (a path, a head with prefixes) is the Structure of its parts, held by the row of a slot
+        @lmx: scope Graph\arena_parent_count\create(arena 0 2U)
+        @lmx: frame Graph\arena_parent_count\create(arena scope 0U)
+        if: scope = 0 || frame = 0 || heap\fill(arena) != 0
+            return: 40
+        @lmx: parts Graph\arena_parent_count\create(arena frame 2U)
+        if: parts = 0
+            return: 40
+        @@: scope_slots (cast: (@@) scope\storage)
+        @@: part_slots (cast: (@@) parts\storage)
+        scope_slots[0] := frame
+        if: Names\arena_slot_bytes_count\bind(arena @part_slots[0] "@" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @part_slots[1] "Model" 5U) != 0
+            return: 41
+        if: Names\arena_slot_record\bind(arena @scope_slots[0] parts) != 0 || Names\arena_slot_record\bind(arena @scope_slots[0] parts) != 0
+            return: 42
+        if: Names\arena_slot_record\bind(arena @scope_slots[0] first) = 0 || Names\arena_slot\lookup(arena @scope_slots[0]) != parts
+            return: 43
+        if: Names\arena_slot_bytes_count\bind(arena @scope_slots[1] "alpha" 5U) != 0 || Names\arena_slot\lookup(arena @scope_slots[1]) != first
+            return: 44
+        if: Names\arena_structure_slot\register(arena frame @scope_slots[0]) != 0 || Retention\arena_record_passed\words(arena frame 0) != 0
+            return: 45
+        @lmx: moved GraphTransfer\source_destination_graph_eternal_roots\copy(arena another scope 0)
+        if: moved = 0
+            return: 46
+        @@: moved_slots (cast: (@@) moved\storage)
+        @lmx: moved_parts Names\arena_slot\lookup(another @moved_slots[0])
+        if: moved_parts = 0 || moved_parts = parts || length(moved_parts) != 2U || parent(moved_parts) != (cast: (@lmx) moved_slots[0])
+            return: 47
+        @@: moved_part_slots (cast: (@@) moved_parts\storage)
+        if: Names\arena_slot\lookup(another @moved_slots[1]) != first || Names\arena_slot\lookup(another @moved_part_slots[1]) != Names\arena_bytes_count\intern(arena "Model" 5U)
+            return: 48
+        if: Retention\arena_record_passed\words(another, (cast: (@lmx) moved_slots[0]), 0) != 0
+            return: 49
         Arena\arena\release(another)
         Arena\arena\release(child_arena)
         if: length(first) != 5U || Memory\left_right_count\compare(first\storage "alpha" 5U) != 0
             return: 21
+        # the collector, never run on the canonical arena, keeps the parts that only the row of a live slot holds and
+        # sweeps what nothing holds; each stands in chunks of its own
+        @KernelArena: third Arena\chunk_size\create(64U)
+        if: third = 0 || Types\arena_canonical\start(third arena) != 0
+            return: 50
+        @lmx: kept Graph\arena_parent_count\create(third 0 1U)
+        if: kept = 0 || heap\fill(third) != 0
+            return: 50
+        @lmx: kept_parts Graph\arena_parent_count\create(third kept 1U)
+        if: kept_parts = 0 || heap\fill(third) != 0
+            return: 50
+        @lmx: dead Graph\arena_parent_count\create(third 0 1U)
+        if: dead = 0 || heap\fill(third) != 0
+            return: 50
+        @@: kept_slots (cast: (@@) kept\storage)
+        if: Names\arena_slot_record\bind(third @kept_slots[0] kept_parts) != 0
+            return: 51
+        @lmx: token ExecutionRoots\arena_value\retain(third, (cast: (@byte) kept))
+        if: token = 0 || Collection\arena_thread\collect(third 0) != 0
+            return: 52
+        if: Arena\arena_address\owns_value(third, (cast: (@byte) dead)) != 0
+            return: 53
+        if: Arena\arena_address\owns_value(third, (cast: (@byte) kept_parts)) = 0 || Names\arena_slot\lookup(third @kept_slots[0]) != kept_parts
+            return: 54
+        if: ExecutionRoots\arena_token\release(third token) != 0
+            return: 55
+        Arena\arena\release(third)
         Arena\arena\release(arena)
         return: 0
+    heap:
+        @KernelArena: heap
+        return: int
+        # takes the rest of the current chunk, so that what is made next lies in chunks of its own
+        fill:
+            size_t: available heap\last\capacity - heap\last\used
+            if: available != 0U && Arena\arena_count_alignment\allocate(heap available sys\alignof(byte)) = 0
+                return: 1
+            return: 0

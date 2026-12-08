@@ -81,30 +81,39 @@ Names:
         bind:
             if: arena = 0 || slot = 0 || (bytes = 0 && count != 0U)
                 return: 1
+            @lmx: spelling Names\arena_bytes_count\intern(arena bytes count)
+            if: spelling = 0
+                return: 1
+            return: Names\arena_slot_record\bind(arena slot spelling)
+    ---
+    # the row of a slot holds its name: a canonical string, or the Structure of the parts of a composite name (a path, a
+    # head with prefixes); the same record again is the same name
+    arena_slot_record:
+        @KernelArena: arena
+        @@: slot
+        @lmx: record
+        return: int
+        bind:
+            if: arena = 0 || slot = 0 || record = 0
+                return: 1
             if: arena\root = 0
                 return: 1
             if: Arena\arena_address\held_address(arena, (cast: (@byte) slot)) = 0
                 return: 1
             @lmx: existing Names\arena_slot\lookup(arena slot)
             if: existing != 0
-                if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
-                    return: 0
-                return: 1
-            ---
-            @lmx: spelling Names\arena_bytes_count\intern(arena bytes count)
-            if: spelling = 0
-                return: 1
+                return: (cast: (int) (existing != record))
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @@: head_place roots\slot_names
             @lmx: head (cast: (@lmx) \head_place)
-            @lmx: added spelling_next\create(spelling head)
+            @lmx: added named_next\create(record head)
             if: added = 0
                 return: 1
             \head_place := added
             return: 0
         ---
-        spelling_next:
-            @lmx: spelling
+        named_next:
+            @lmx: named
             @lmx: next
             return: @lmx
             create:
@@ -121,7 +130,7 @@ Names:
                     return: 0
                 @KernelAssociationFields: fields (cast: (@KernelAssociationFields) entry\storage)
                 fields\key := (cast: (@@) slot_record)
-                fields\value := spelling
+                fields\value := named
                 fields\next := (cast: (@@) next_record)
                 return: entry
     ---

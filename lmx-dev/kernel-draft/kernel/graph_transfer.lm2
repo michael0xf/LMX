@@ -177,6 +177,19 @@ GraphTransfer:
                     return: 1
                 return: Tables\arena_key_value\native(arena copied native)
             ---
+        context_named:
+            @lmx: context
+            @lmx: named
+            return: @lmx
+            # a canonical string is immutable and shared as it is; the Structure of a composite name's parts is copied
+            carry:
+                @TransferFields: fields (cast: (@TransferFields) context\storage)
+                @KernelArena: source (cast: (@KernelArena) \fields\source)
+                @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(source)
+                if: Records\value\type_of((cast: (@byte) named)) = Types\arena_to_ref_lmx\characters(source) && Arena\arena_address\owns_value(canonical, (cast: (@byte) named)) != 0
+                    return: named
+                return: (cast: (@lmx) GraphTransfer\context_value\copy(context, (cast: (@byte) named)))
+            ---
         context_target:
             @lmx: context
             @byte: target
@@ -275,9 +288,10 @@ GraphTransfer:
                             \fields\error := 1
                             return: 0
                         into[index] := child
-                        @lmx: spelling Names\arena_slot\lookup(owner @from[index])
-                        if: spelling != 0
-                            if: Names\arena_slot_bytes_count\bind(destination, @into[index], (cast: (@char) spelling\storage), length(spelling)) != 0
+                        @lmx: named Names\arena_slot\lookup(owner @from[index])
+                        if: named != 0
+                            @lmx: carried context_named\carry(session named)
+                            if: carried = 0 || Names\arena_slot_record\bind(destination, @into[index], carried) != 0
                                 \fields\error := 1
                                 return: 0
                             if: child != (cast: (@byte) from[index]) && Records\value\type_of(child) = Types\arena_to_ref_lmx\structure(destination)

@@ -233,7 +233,8 @@ Retention:
                 if: slot = 0
                     return: 0
                 @lmx: spelling Names\arena_slot\lookup(arena slot)
-                if: spelling = 0
+                # a composite name is the Structure of its parts, no word
+                if: spelling = 0 || Records\value\type_of((cast: (@byte) spelling)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 if: length(spelling) = 11U && Memory\left_right_count\compare(spelling\storage "independent" 11U) = 0
                     return: 1

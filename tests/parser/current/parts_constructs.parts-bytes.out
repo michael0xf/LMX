@@ -18,11 +18,11 @@ structure fields=9
 alpha {m: 1} beta
 {) {z}
 ==="
-    MIX at 10 structure fields=1
-      frame head="m" body=structure fields=1
-        atom "1"
-    MIX at 25 structure fields=1
-      atom "z"
+      MIX at 10 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 25 structure fields=1
+        atom "z"
   frame head="end" body=structure fields=1
     atom "doc"
   frame head="a" body=structure fields=1

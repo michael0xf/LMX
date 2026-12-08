@@ -1,5 +1,101 @@
-structure fields=2
-  Inactive disabled "x: f(a, [b])"
+structure fields=3
+  atom "%"
+  frame head="x" body=structure fields=2
+    frame head="f" body=structure fields=2
+      atom "a"
+      Square structure fields=1
+        atom "b"
+    structure fields=60
+      atom "%"
+      frame head="y01" body=structure fields=1
+        atom "1"
+      atom "%"
+      frame head="y02" body=structure fields=1
+        atom "2"
+      atom "%"
+      frame head="y03" body=structure fields=1
+        atom "3"
+      atom "%"
+      frame head="y04" body=structure fields=1
+        atom "4"
+      atom "%"
+      frame head="y05" body=structure fields=1
+        atom "5"
+      atom "%"
+      frame head="y06" body=structure fields=1
+        atom "6"
+      atom "%"
+      frame head="y07" body=structure fields=1
+        atom "7"
+      atom "%"
+      frame head="y08" body=structure fields=1
+        atom "8"
+      atom "%"
+      frame head="y09" body=structure fields=1
+        atom "9"
+      atom "%"
+      frame head="y10" body=structure fields=1
+        atom "10"
+      atom "%"
+      frame head="y11" body=structure fields=1
+        atom "11"
+      atom "%"
+      frame head="y12" body=structure fields=1
+        atom "12"
+      atom "%"
+      frame head="y13" body=structure fields=1
+        atom "13"
+      atom "%"
+      frame head="y14" body=structure fields=1
+        atom "14"
+      atom "%"
+      frame head="y15" body=structure fields=1
+        atom "15"
+      atom "%"
+      frame head="y16" body=structure fields=1
+        atom "16"
+      atom "%"
+      frame head="y17" body=structure fields=1
+        atom "17"
+      atom "%"
+      frame head="y18" body=structure fields=1
+        atom "18"
+      atom "%"
+      frame head="y19" body=structure fields=1
+        atom "19"
+      atom "%"
+      frame head="y20" body=structure fields=1
+        atom "20"
+      atom "%"
+      frame head="y21" body=structure fields=1
+        atom "21"
+      atom "%"
+      frame head="y22" body=structure fields=1
+        atom "22"
+      atom "%"
+      frame head="y23" body=structure fields=1
+        atom "23"
+      atom "%"
+      frame head="y24" body=structure fields=1
+        atom "24"
+      atom "%"
+      frame head="y25" body=structure fields=1
+        atom "25"
+      atom "%"
+      frame head="y26" body=structure fields=1
+        atom "26"
+      atom "%"
+      frame head="y27" body=structure fields=1
+        atom "27"
+      atom "%"
+      frame head="y28" body=structure fields=1
+        atom "28"
+      atom "%"
+      frame head="y29" body=structure fields=1
+        atom "29"
+      atom "%"
+      frame head="y30" body=structure fields=1
+        atom "30"
   frame head="z" body=structure fields=1
     atom "1"
 PARTS parts 1 need-more 1 readings 1 equal 1 moves 1

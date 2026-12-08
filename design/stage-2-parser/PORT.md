@@ -144,6 +144,14 @@ Python-затравки. Этап плана — [этап 2](../../work_plan.md
   самодостаточный должен различать `f(a, -b)` (два выражения) и `f(a -b)` (вычитание), но не `f(a b, c)` и
   `f(a b c)` (три поля). Как это записывается структурой — решает автор.
 
+- **Хвост после `;`, закрывшей короткую форму.** На физической строке хвост становится безымянной Structure:
+  `head: arg0; arg1` даёт `head(arg0)` и `(arg1)` (EBNF грамматики :1297 — «terminates the current short form and
+  exposes the following segment at the surrounding scan depth»). В скобках хвост остаётся полями: `(print: a b c; D E f)`
+  даёт `print(a b c)`, `D`, `E`, `f` (EBNF :1330 — сегменты делит только `;`, не закрывшая короткую форму). Эталонный
+  P0 делает так же (`ALLOW_HEADLESS_AFTER_SEPARATOR`, `p0_parser.lm2:5265`); пустая строка заканчивает деление
+  (`lm_p0_finish_segments`). Деревья — [SEMICOLON-TAIL](../../lmx-dev/redesign/sonnet/parser-port/SEMICOLON-TAIL.md)
+  (Sonnet, `e699c1c43`). Перенос сохраняет оба правила.
+
 ## Ответы на вопросы плана шагов Sonnet
 
 План шагов исполнителя: [STEPS](../../lmx-dev/redesign/sonnet/parser-port/STEPS.md) (`be7a79f4e`). Ядро

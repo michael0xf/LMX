@@ -333,6 +333,15 @@ def place_refusal(calls, code, message, line, column, occ, text_lines, disabled)
     return final, detail, note
 
 
+# Records the lead moved by hand, with the step, the grounding and the reason written to steps.tsv (8 December).
+LEAD_STEP_MOVES = {
+    103: ("5",
+          "3.3 parse_group, parse_nested: the group ( closes on line 3 of its source, but a } inside it is lost, so the "
+          "closed-form rule does not count it; the source is a nested document",
+          "a lost brace inside a multi-line group: the group closes on a later line (lead's decision, 8 December)"),
+}
+
+
 def main(root):
     base = root / "lmx-dev/redesign/haiku/parser-port"
     author = base / "author-set"
@@ -415,7 +424,7 @@ def main(root):
                 grounding = f"step {cause_step} resolves the cause ({'+'.join(causes)}); " + grounding
             reason = "cause " + "+".join(causes)
             if "C" in causes:
-                reason += " (comma record: waiting for the author)"
+                reason += " (comma decided by the author on 8 December; the former P0 does not wrap the comma part)"
         elif comparison == "outside-set":
             step, reason = "unclear", "outside tests/parser/current (imported path); not in the reference set"
         else:  # equal
@@ -427,6 +436,8 @@ def main(root):
                       "document")
             grounding = f"{nested}; {grounding}" if grounding else nested
             reason = "nested document: parse_group and parse_nested (P0-SCOPE 3.3, step 5)"
+        if number in LEAD_STEP_MOVES:
+            step, grounding, reason = LEAD_STEP_MOVES[number]
         if step == "unclear":
             unclear.append((path, number, reason))
         counts[(comparison, step)] = counts.get((comparison, step), 0) + 1

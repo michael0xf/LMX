@@ -24,6 +24,9 @@ The rules (lead's decisions of 7 December; steps.tsv column reason):
   The record is at max(a, b). A refusal that no rule places is listed as unclear with its reason.
 - A record that is not a P0 tree is placed by its output mode (MIX at step 5, GRAPH at step 6). PARTS and WAIT (reading
   in parts) are step 3, or the latest step of the constructs of their source when that is later (Opus, 7 December).
+- A record at step 4 whose source has a ( or [ form that closes on a later line is step 5: a nested document, which
+  parse_group and parse_nested read (P0-SCOPE 3.3, step 5). A form that is never closed does not count; its refusal
+  stays at step 4 (rule R).
 - A refusal at the opener of an unclosed form is placed by rule R, and its note gives the step with the constructs to
   the end of the source: the former parse read that form to the end, so the premise of rule R does not hold for it.
 """
@@ -236,6 +239,45 @@ def disabled_lines(lines):
     return found
 
 
+def closed_multiline_form(text):
+    """Whether a ( or [ form of a source closes on a later line. Strings, character constants and # comments are skipped.
+    A form that is never closed does not count: its refusal stays at step 4."""
+    stack = []
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == "#":
+            while i < n and text[i] not in "\r\n":
+                i += 1
+            continue
+        if c in "\"'" and text[i:i + 3] == c * 3:
+            run = 3
+            while i + run < n and text[i + run] == c:
+                run += 1
+            end = text.find(c * run, i + run)
+            i = n if end < 0 else end + run
+            continue
+        if c in "\"'`":
+            i += 1
+            while i < n and text[i] not in "\r\n":
+                if text[i] == "\\" and c != "`":
+                    i += 2
+                    continue
+                if text[i] == c:
+                    i += 1
+                    break
+                i += 1
+            continue
+        if c in "([{":
+            stack.append((c, i))
+        elif c in ")]}" and stack:
+            opener, start = stack.pop()
+            if opener + c in ("()", "[]") and "\n" in text[start:i]:
+                return True
+        i += 1
+    return False
+
+
 def step_of_kind(kind):
     return CONSTRUCT_STEP[kind][0] if kind in CONSTRUCT_STEP else 2
 
@@ -379,6 +421,12 @@ def main(root):
         else:  # equal
             step = str(latest)
             grounding = CONSTRUCT_STEP[latest_kind][1] if latest_kind else ""
+        if step == "4" and closed_multiline_form("\n".join(text_lines)):
+            step = "5"
+            nested = ("3.3 parse_group, parse_nested: a ( or [ form closes on a later line, so the source is a nested "
+                      "document")
+            grounding = f"{nested}; {grounding}" if grounding else nested
+            reason = "nested document: parse_group and parse_nested (P0-SCOPE 3.3, step 5)"
         if step == "unclear":
             unclear.append((path, number, reason))
         counts[(comparison, step)] = counts.get((comparison, step), 0) + 1

@@ -30,15 +30,13 @@ structure fields=4 ##
           structure fields=1 ##
             atom "b" ##
         atom ""q;r"" ## [SEP]
-      structure fields=5 ## [SEMICOLON]
+      structure fields=3 ## [SEMICOLON]
         atom "values" ##
-        atom "[" ##
-        structure fields=2 ##
+        Square structure fields=2 ## [SQUARE]
           structure fields=1 ## [SEMICOLON]
             atom "1" ## [SEP]
           structure fields=1 ##
             atom "2" ##
-        atom "]" ##
         atom "4" ## [SEP]
       structure fields=2 ##
         structure fields=2 ##

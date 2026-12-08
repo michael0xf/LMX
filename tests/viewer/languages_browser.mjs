@@ -53,11 +53,11 @@ const sourcePaths = [...new Set([...cases.map(item => item.path), ...rawLanguage
 const inputHashes = Object.fromEntries(await Promise.all([...assets, ...sourcePaths].map(async path =>
   [path, sha256(await readFile(join(project, path)))])));
 const palette = {
-  name: "rgb(255, 170, 0)", punctuation: "rgb(255, 85, 255)", operator: "rgb(255, 255, 85)",
-  constant: "rgb(170, 170, 255)",
+  name: "rgb(170, 170, 255)", punctuation: "rgb(255, 255, 255)", operator: "rgb(255, 255, 85)",
+  constant: "rgb(255, 85, 255)",
   number: "rgb(255, 85, 85)", function: "rgb(85, 255, 255)", keyword: "rgb(85, 170, 255)",
   type: "rgb(85, 255, 85)", comment: "rgb(170, 170, 170)", preprocessor: "rgb(170, 85, 255)",
-  string: "rgb(255, 255, 255)",
+  string: "rgb(255, 170, 0)",
 };
 assert.equal(new Set(Object.values(palette)).size, Object.keys(palette).length, "All recognized Prism roles have unique colours");
 const lmxPalette = { name: palette.name, head: palette.type, call: palette.function, door: palette.preprocessor,

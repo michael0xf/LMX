@@ -537,10 +537,10 @@ print: count # current count
 # a comment-only line is not a blank line
 ```
 
-`%` after indentation disables the structure it precedes, together with its vertical body, while retaining them in the graph. The `%` becomes part of that structure's name: `% Draft:` gives a Frame named `%Draft`, which the translator ignores. Space after `%` is optional. `%` applies only to a structure: a line such as `% a b` has no structure to disable. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules.
+`%` written immediately before a structure disables it, together with its vertical body, while retaining them in the graph: right before the head of a Frame (`%Draft:`, `%block: a b`) or right before the opening bracket of an anonymous Structure (`%(a b)`). The `%` becomes part of the structure's name: `%Draft` for a named structure, `%` for an anonymous one; the translator ignores such names. `%` disables only a structure, and only where a prefix stands: at the start of an item or after a comma, a semicolon or an opening bracket. With a left operand in the same expression, `x %(y + 1)` is the remainder operation. `% Draft:` with a space, `% a b` and `%: a b` are not disabled structures. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules.
 
 ```lmx
-% Draft:
+%Draft:
     title: "Draft"
     pages: 12
 Published:
@@ -1197,7 +1197,6 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     line_content        ::= dot_only_marker [ comment_body ]
                           | level_fence [ comment_body ]
                           | comment_body
-                          | disabled_body [ comment_body ]
                           | line_item_sequence [ comment_body ]
 
     dot_only_marker     ::= empty content after indentation
@@ -1213,10 +1212,6 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // reads them in DATA, CODE or Mix. An explicit end is optional.
 
     comment_body        ::= "#" ignored_until_newline_or_document_end
-
-    disabled_body       ::= "%" enabled_line_body
-
-    enabled_line_body   ::= line_item_sequence
 
     compact_frame       ::= head "(" [ field_list ] ")"
 
@@ -1238,9 +1233,17 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                         ::= ? a scanner boundary between adjacent tokens,
                             as between 1, + and 2 in the source 1+2 ?
 
-    source_item         ::= colon_frame_body
+    source_item         ::= [ disable_prefix ] colon_frame_body
                           | bare_atom_body
-                          | structural_value
+                          | [ disable_prefix ] structural_value
+
+    disable_prefix      ::= "%" ? written with no space before a Frame head
+                            or the opening bracket of an anonymous
+                            Structure, where a prefix stands: at the
+                            start of an item or after a comma, a
+                            semicolon or an opening bracket; the %
+                            joins the structure's name (%name, or %
+                            for an anonymous Structure) ?
 
     colon_frame_body    ::= head ":" [ line_fields ]
                             inline tail and following vertical children at

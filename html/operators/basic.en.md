@@ -128,7 +128,7 @@ These forms describe the graph's structure. In Expression, parentheses, short fo
 | An empty physical line | Close all blocks and return the level to zero. |
 | `end: head` | Named closure by the Structure's head, for example `end: dataset` or `end: []`. |
 | `#` | A line comment. |
-| `%` at the start of an element | Disable the element and its nested body while retaining them in the graph. |
+| `%` written immediately before a structure (`%name:`, `%(…)`) | Disable the structure and its nested body while retaining them in the graph; the `%` joins its name. |
 
 Data retains repeated names and every written group. During Expression evaluation, single-element wrappers simplify: `(((1)))` becomes `1`, while `(((1 2 3)))` becomes `(1 2 3)`.
 

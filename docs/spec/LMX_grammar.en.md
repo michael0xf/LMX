@@ -304,7 +304,7 @@ line two
 
 Source: §4.10.
 
-Outside a shielded literal, `#` starts a comment through the end of the physical line or of the document; preceding code is parsed normally. A parsed comment is retained in the clean graph and is available when [emitting LMX text](LMX_semantics.en.md#source-codec). The comment text does not execute. `%` at the start of an item after its indentation zone disables that item and its vertical body while retaining them in the graph. They are parsed as an ordinary Structure named `%` followed by the head (`% Draft:` gives `%Draft`), and the translator ignores such a name. `%` applies only to a structure: `% a b` has no structure to disable. Space after `%` is optional; the marker does not affect the level. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules. Indentation alone completes vertical blocks in the disabled source too. Execution completion contracts do not apply to the disabled data; ordinary semantic processing and definition registration are not performed for the disabled body.
+Outside a shielded literal, `#` starts a comment through the end of the physical line or of the document; preceding code is parsed normally. A parsed comment is retained in the clean graph and is available when [emitting LMX text](LMX_semantics.en.md#source-codec). The comment text does not execute. `%` written immediately before a structure disables it, together with its vertical body, while retaining them in the graph: right before the head of a Frame (`%Draft:`, `%block: a b`) or right before the opening bracket of an anonymous Structure (`%(a b)`). The `%` becomes part of the structure's name: `%Draft` for a named structure, `%` for an anonymous one; the translator ignores such names. `%` disables only a structure, and only where a prefix stands: at the start of an item or after a comma, a semicolon or an opening bracket. With a left operand in the same expression, `x %(y + 1)` is the remainder operation. `% Draft:` with a space, `% a b` and `%: a b` are not disabled structures. The marker does not affect the level. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules. Indentation alone completes vertical blocks in the disabled source too. Execution completion contracts do not apply to the disabled data; ordinary semantic processing and definition registration are not performed for the disabled body.
 
 A raw file-comment fence is a column-zero line of N `*` characters, where 3 ≤ N ≤ 80, with only optional trailing spaces and tabs. Its closing fence must have the same length. Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. A word of M asterisks, where M > N, loses one character: M − 1 remain, and the word stays content. Shorter runs are kept in full. The comment text is retained in the graph. Fences do not nest; a closing fence is required.
 
@@ -1557,7 +1557,6 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     line_content        ::= dot_only_marker [ comment_body ]
                           | level_fence [ comment_body ]
                           | comment_body
-                          | disabled_body [ comment_body ]
                           | line_item_sequence [ comment_body ]
 
     dot_only_marker     ::= empty content after indentation
@@ -1573,10 +1572,6 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // An optional end is handled semantically; return stays in its own context.
 
     comment_body        ::= "#" ignored_until_newline_or_document_end
-
-    disabled_body       ::= "%" enabled_line_body
-
-    enabled_line_body   ::= line_item_sequence
 
     compact_frame       ::= head "(" [ field_list ] ")"
 
@@ -1598,9 +1593,17 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                         ::= ? a scanner boundary between adjacent tokens,
                             as between 1, + and 2 in the source 1+2 ?
 
-    source_item         ::= colon_frame_body
+    source_item         ::= [ disable_prefix ] colon_frame_body
                           | bare_atom_body
-                          | structural_value
+                          | [ disable_prefix ] structural_value
+
+    disable_prefix      ::= "%" ? written with no space before a Frame head
+                            or the opening bracket of an anonymous
+                            Structure, where a prefix stands: at the
+                            start of an item or after a comma, a
+                            semicolon or an opening bracket; the %
+                            joins the structure's name (%name, or %
+                            for an anonymous Structure) ?
 
     colon_frame_body    ::= head ":" [ line_fields ]
                             inline tail and following vertical children at

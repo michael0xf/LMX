@@ -12,7 +12,7 @@
 [module-ledger.json](module-ledger.json). Прежний build и его исторические проверки
 не служат приёмкой нового кода.
 
-Замыкание — **56 LM2-файлов**: 41 модуль ядра и 15 файлов проверок. Полные прогоны на WSL (перевод, сборка GCC
+Замыкание — **70 LM2-файлов**: 48 модулей ядра и 22 файла проверок (по `closure.json` полного прогона 20 случаев на Windows, 8 декабря 2026). Полные прогоны на WSL (перевод, сборка GCC
 с AddressSanitizer/UndefinedBehaviorSanitizer и **15 изолированных нативных случаев**) записаны по коммитам в
 [таблице VERIFICATION](VERIFICATION.md#part-b-native-runs); исторический отчёт
 `verification-20261206-184228-6313fbe88276` (база `74a9cd6c8`) разобран там же.
@@ -225,7 +225,7 @@ closure. Переводы идут один за другим, никогда п
 | `base` / `DraftChecks\run` | Writer, прямой TypeRef и каноническое имя. |
 | `physical` / `PhysicalCheck\run` | Смешанный поток, alignment, uninit, стабильные адреса и raw backing. |
 | `names` / `NamesCheck\run` | Канонизация, slot names, declaration-slot и parent. |
-| `conversions` / `ConversionCheck\run` | Таблица преобразований по адресам дескрипторов: identity, строка без приёмника даёт отказ, неимпортированный конец, запрет void, классы opaque и no_conversion. |
+| `conversions` / `ConversionCheck\run` | Таблица преобразований по адресам дескрипторов: identity, пара без строки с приёмником даёт отказ, неимпортированный конец не сохраняется, void без числового класса (0), класс opaque. |
 | `graph_tables` / `GraphTablesCheck\run` | Перекрывающиеся slots и внешние native associations. |
 | `arrays` / `ArrayCheck\run` | Оси TYPE, fixed/dynamic, zero extent, reserve/resize и assignment. |
 | `places` / `PlacesCheck\run` | Общий DATA, lexical uninit, повторный вход и CODE locals. |

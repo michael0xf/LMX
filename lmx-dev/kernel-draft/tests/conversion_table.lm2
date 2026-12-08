@@ -18,6 +18,20 @@ ConversionCheck:
             return: 4
         if: ConversionTable\admits\allowed(arena int_type int_type) != 1
             return: 5
+        # the index of the rows by their from: the int rows are found, the newest of them leads to int, the identity rows exist
+        @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+        @lmx: from_row Names\head_index_key\find(roots\conversion_head roots\conversion_index int_type)
+        if: from_row = 0
+            return: 20
+        @KernelNameRowFields: from_fields (cast: (@KernelNameRowFields) from_row\storage)
+        @lmx: newest (cast: (@lmx) from_fields\value)
+        @KernelConversionFields: newest_fields (cast: (@KernelConversionFields) newest\storage)
+        if: newest_fields\from != int_type
+            return: 21
+        if: ConversionTable\row\find(arena int_type int_type) = 0
+            return: 22
+        if: Names\head_index_key\find(roots\conversion_head roots\conversion_index long_type) = 0
+            return: 23
         if: ConversionTable\row\find(arena int_type long_type) = 0
             return: 6
         if: ConversionTable\admits\allowed(arena int_type long_type) != 0
@@ -30,7 +44,7 @@ ConversionCheck:
             return: 10
         if: ConversionTable\admits\allowed(arena void_type int_type) != 0
             return: 11
-        if: Types\item_to_ref_lmx\numeric(void_type) != Types\arena_to_ref_lmx\no_conversion_class(arena)
+        if: Types\item_to_ref_lmx\numeric(void_type) != 0
             return: 12
         if: Types\item_to_ref_lmx\numeric(int_type) != Types\arena_to_ref_lmx\signed_class(arena)
             return: 13

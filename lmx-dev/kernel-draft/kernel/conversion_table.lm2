@@ -2,8 +2,8 @@
 # kept whole. A row names its from and to spellings; its receiver method is not authored yet, so every receiver is 0
 # and a pair that is not the same TYPE is no conversion. add resolves both spellings once, while the system TYPEs of
 # the arena exist, and stores nothing when either is not imported. A stored row is a record of its from and to
-# descriptors, its receiver and the previous row of the same from; the rows of a from are found through the general
-# index by the address of the from, never by a name.
+# descriptors, its receiver and the older record of the same from; the general index keeps one row per from, by the
+# address of the from, and that row holds the newest record of the from.
 ConversionTable:
     add:
         @KernelArena: arena
@@ -16,11 +16,6 @@ ConversionTable:
             if: source = 0 || target = 0
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @lmx: older Names\head_index_key\find(roots\conversion_head roots\conversion_index (cast: (@) source))
-            @: previous 0
-            if: older != 0
-                @KernelNameRowFields: older_fields (cast: (@KernelNameRowFields) older\storage)
-                previous := older_fields\value
             @lmx: record Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelConversionFields) / sizeof(@))
             if: record = 0
                 return: 1
@@ -28,9 +23,21 @@ ConversionTable:
             fields\from := source
             fields\to := target
             fields\receiver := 0
-            fields\next := (cast: (@@) previous)
-            if: Names\arena_head_index_key_value\add(arena roots\conversion_head roots\conversion_index (cast: (@@) source) (cast: (@) record)) != 0
-                return: 1
+            # the index holds one row per from: its value is the newest record of that from, and the older records of the
+            # from lead back through next; the index does not order the rows of one key, so no other row is kept per from
+            @lmx: older Names\head_index_key\find(roots\conversion_head roots\conversion_index (cast: (@) source))
+            if: older = 0
+                # the key is a pointer to a cell that holds the address, as the names keep theirs; find compares the address
+                @@: key_cell (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @source))
+                if: key_cell = 0
+                    return: 1
+                fields\next := 0
+                if: Names\arena_head_index_key_value\add(arena roots\conversion_head roots\conversion_index key_cell (cast: (@) record)) != 0
+                    return: 1
+                return: 0
+            @KernelNameRowFields: older_fields (cast: (@KernelNameRowFields) older\storage)
+            fields\next := (cast: (@@) older_fields\value)
+            older_fields\value := record
             return: 0
     row:
         @KernelArena: arena

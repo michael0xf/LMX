@@ -332,10 +332,9 @@ Types:
             roots\unsigned_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\logical_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\floating_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
-            # the classes a conversion row needs and a TYPE does not carry as numbers: opaque handles, and types with no conversion
+            # the class of opaque handles, which a TYPE does not carry as a number
             roots\opaque_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
-            roots\no_conversion_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
-            if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0 || roots\no_conversion_class = 0
+            if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0
                 return: 1
             []@char: signed_spellings ["schar" "short" "int" "long" "longlong" "ptrdiff_t" "intptr_t" "int8_t" "int16_t" "int32_t" "int64_t"]
             []@char: unsigned_spellings ["uchar" "ushort" "uint" "ulong" "ulonglong" "size_t" "uintptr_t" "uint8_t" "uint16_t" "uint32_t" "uint64_t"]
@@ -352,7 +351,6 @@ Types:
             if: (cast: (longlong) (cast: (wchar_t) -1)) < 0
                 wide_class := roots\signed_class
             spelled_numeric\mark("wchar_t" wide_class)
-            spelled_numeric\mark("void" roots\no_conversion_class)
             # the conversion table is read once the spellings and classes above exist
             if: ConversionTable\build\authored(arena) != 0
                 return: 1
@@ -812,9 +810,6 @@ Types:
         opaque_class:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\opaque_class
-        no_conversion_class:
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            return: roots\no_conversion_class
         ---
     # the numeric class of a description: signed, unsigned, logical or floating, or 0
     item_to_ref_lmx:

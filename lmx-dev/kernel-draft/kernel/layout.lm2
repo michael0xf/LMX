@@ -43,7 +43,6 @@ layout:
         @lmx: logical_class
         @lmx: floating_class
         @lmx: opaque_class
-        @lmx: no_conversion_class
         @lmx: types
         @@: type_rows
         # the rows of spellings (canonical), slot names and declarations, newest first, and the buckets of those rows

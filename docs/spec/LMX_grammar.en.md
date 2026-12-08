@@ -1648,7 +1648,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     common_composed_head
                         ::= ? a complete retained head with its written
-                            prefixes, base, path steps and index suffixes ?
+                            prefixes and base; path steps and index
+                            suffixes stay separate fields (5.7, 6.1) ?
 
     bare_atom_body      ::= name
                             one ordinary atom with no attached body
@@ -1733,8 +1734,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     path_step           ::= "\" name
                           | "\" square_form
                           | "\" square_form name
-    // A backslash separates path steps. The name following an occurrence
-    // region belongs to that same step, rather than to the next field.
+    // These productions describe the written form of a path. The parser
+    // keeps the backslash as an ordinary sign atom, and spaces around it
+    // change nothing; the translator assembles the steps (6.1).
 
     square_form         ::= "[" [ field_list | vertical_field_list ] "]"
     // The general parser reads a square region like any bounded region;

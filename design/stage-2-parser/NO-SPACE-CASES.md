@@ -239,6 +239,14 @@ built parser matches that code is not checked here.
       atom "a"
   ```
   Tree B: derived; the dot after indentation is an ordinary atom.
+- C: `y:` then the line `    .b` (the dot after four spaces, the name glued to it)
+  ```
+  structure fields=1
+    frame head="y" body=structure fields=2
+      atom "."
+      atom "b"
+  ```
+  Tree C: derived; the dot is the atom `.`, and the name after it is its own atom (record 363, `depth_short_after_indent_refused`, has the same reading in a longer block).
 - Rule: grammar 14 (a dot after indentation spaces or tabs is an ordinary atom) and grammar 15 (dots in the canonical leading zone give levels).
 - Meaning: **data grammar** (levels are structure).
 - Status: **today's parse kept until the author's review.**
@@ -251,9 +259,39 @@ built parser matches that code is not checked here.
 - Meaning: **data grammar** (the space makes separate fields).
 - Status: **today's parse kept until the author's review.**
 
+### NS-17 — a sign after a dot, with and without spaces around the sign
+
+- A: `a .+ b` — tree: `structure fields=4`, atoms `a`, `.`, `+`, `b`.
+  ```
+  structure fields=4
+    atom "a"
+    atom "."
+    atom "+"
+    atom "b"
+  ```
+- B: `a . + b` — the same four atoms (family `spacing4_dotsign`: four variants `a .+ b`, `a . + b`, `a  .+  b`, `a .+b`).
+- Rule: `scan_registry_compact_atom_piece` (`scan.lm2`) reads the dot as the atom `.` (only `.:` joins it) and the sign as its own atom; grammar 10 (horizontal whitespace separates fields) means the spaces change no token.
+- Meaning: **data grammar**; the depth meaning of the short form `.+` is compile-time semantics (Opus, 8 Dec).
+- Status: **derived; the spacing changes no token.**
+
+### NS-18 — the depth modifier after a name, glued against spaced
+
+- A: `x: a.(1)` — tree: the depth field is a Frame headed by `.`, a field of its own.
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=2
+      atom "a"
+      frame head="." body=structure fields=1
+        atom "1"
+  ```
+- B: `x: a .(1)` — the same tree (family `spacing4_dotdepth`: three variants, the third `x: a .(  1)`).
+- Rule: grammar 14 (an immediate `.(` is recognized first as an operator or function modifier) and grammar 5.6 (the modifier is a field of its own and attaches to nothing).
+- Meaning: **data grammar**.
+- Status: **derived.**
+
 ## Families that touch these entries
 
-The spacing families are records in `tests/parser/current/expectations.json` with the history «added by Opus, 8 Dec, spacing families». Each family has one canonical record, and every variant carries that record's tree as its expectation. The canonical trees are the recorded trees of the named records, copied as they stand, with one exception: `t233_e06_index_name`, whose tree follows the square rule (commit ce68e6434); its family copies are updated to it. The parser-set check (`ParserSetCheck`) reads `lmx-dev/kernel-draft/tests/parser-set-reference.txt`, which Sonnet's `parser_set_samples.py` builds from `expectations.json`; Sonnet reported that the first 29 spacing records pass there (559 cases, 8 Dec). The growth families (`spacing2_*`, 103 sources in 28 families, commit 46d9150ab) wait for that regeneration. A variant whose expectation depends on an open entry carries the field `catalogue` with that identifier.
+The spacing families are records in `tests/parser/current/expectations.json` with the history «added by Opus, 8 Dec, spacing families» or «added by Haiku, 8 Dec, spacing families». Each family has one canonical record, and every variant carries that record's tree as its expectation. The canonical trees are the recorded trees of the named records, copied as they stand, with one exception: `t233_e06_index_name`, whose tree follows the square rule (commit ce68e6434); its family copies are updated to it. The parser-set check (`ParserSetCheck`) reads `lmx-dev/kernel-draft/tests/parser-set-reference.txt`, which Sonnet's `parser_set_samples.py` builds from `expectations.json`; Sonnet reported that the first 29 spacing records pass there (559 cases, 8 Dec). The growth families (`spacing2_*`, 103 sources in 28 families, commit 46d9150ab) wait for that regeneration. A variant whose expectation depends on an open entry carries the field `catalogue` with that identifier.
 
 | Family | Variants | Canonical record | Catalogue |
 | --- | --- | --- | --- |
@@ -271,5 +309,7 @@ The spacing families are records in `tests/parser/current/expectations.json` wit
 | mix | 2 | `mix_brace_keeps_structure` | — |
 | colon | 1 | `t233_f14_spaced_both_sides` | NS-02 |
 | empty_square | 1 | `t233_d17_empty_square_space` | — |
+| dotsign | 4 | `spacing4_dotsign_1` | NS-17 |
+| dotdepth | 3 | `spacing4_dotdepth_1` | NS-18 |
 
 Which family variants fail today was not run. The marks show which catalogue question a failure would belong to.

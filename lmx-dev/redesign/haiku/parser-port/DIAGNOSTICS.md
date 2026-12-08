@@ -142,14 +142,14 @@
 
 ### Код 6 — задаётся и ожидается
 
-Статус 8 декабря: строки ниже с пометкой «отказ при компиляции» перенесены из парсера в семантику времени компиляции. Парсер читает точку в слове и `a.b` как слово, голый `c.`/`py.` как атом, а условную форму — только по правилу пары `?` и `:`. Записи, переписанные 8 декабря, имеют exit 0; остальные записи с exit 1 ждут списка Соннета (отказ → дерево).
+Статус 8 декабря (Opus): парсер отказывает только там, что не может прочитать грамматика данных (незакрытая скобка или литерал, неверная запись литерала). Смысл знаков после точки, точечных слов, голых дверей `c.`/`py.` и условной формы — семантика времени компиляции; модификатор `.(E)` парсер не отказывает (грамматика 5.6). Записи, переведённые в деревья (exit 0), помечены ниже как «отказ при компиляции». Остаются отказами записи 358–359 (`1.2.foo`, `0x1p2.foo`): запись числа — грамматика данных.
 
 Сообщения:
 
 - `surface head without a name after its prefix` (D036, строка 2882) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `a third slice separator in an index` (D037, строка 3090)
-- `unexpected dot before a designator; write .(expression)op for depth` (D049, строка 3925) — 8 декабря: не переносится; остаётся у парсера (глубинный оператор без скобок, записи 341–349)
-- `depth decorator without an operation designator` (D050, строка 3979)
+- `unexpected dot before a designator; write .(expression)op for depth` (D049, строка 3925) — 8 декабря: отказ при компиляции; парсер его не выносит (записи 341–349 переведены в деревья)
+- `depth decorator without an operation designator` (D050, строка 3979) — 8 декабря: отказ при компиляции; парсер его не выносит
 - `conditional question without its colon before the separator` (D056, строка 4421) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `unexpected character in field list` (D066, строка 5039)
 - `empty conditional else-arm` (D109, строка 7541; D112, строка 7558) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
@@ -166,66 +166,66 @@
 Записи, которые ожидают код:
 
 - `assign_colon_space_equal_refused` — `tests/parser/current/assign_colon_space_equal_refused.lmx`, exit 1, ожидание `6@1:9`, record 415
-- `conditional_missing_colon` — `tests/parser/current/conditional_missing_colon.lmx`, exit 1, ожидание `6@1:11`, record 270 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `conditional_missing_else` — `tests/parser/current/conditional_missing_else.lmx`, exit 1, ожидание `6@1:15`, record 272 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `conditional_missing_then` — `tests/parser/current/conditional_missing_then.lmx`, exit 1, ожидание `6@1:13`, record 271 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `depth_dotted_head_refused` — `tests/parser/current/depth_dotted_head_refused.lmx`, exit 1, ожидание `6@1:2`, record 364 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `depth_joined_call_head_refused` — `tests/parser/current/depth_joined_call_head_refused.lmx`, exit 1, ожидание `6@1:5`, record 357 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `depth_joined_call_refused` — `tests/parser/current/depth_joined_call_refused.lmx`, exit 1, ожидание `6@1:8`, record 355 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `depth_joined_double_colon_refused` — `tests/parser/current/depth_joined_double_colon_refused.lmx`, exit 1, ожидание `6@1:5`, record 353
-- `depth_joined_group_refused` — `tests/parser/current/depth_joined_group_refused.lmx`, exit 1, ожидание `6@1:9`, record 354
+- `conditional_missing_colon` — `tests/parser/current/conditional_missing_colon.lmx`, exit 0, ожидание: дерево, record 270 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `conditional_missing_else` — `tests/parser/current/conditional_missing_else.lmx`, exit 0, ожидание: дерево, record 272 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `conditional_missing_then` — `tests/parser/current/conditional_missing_then.lmx`, exit 0, ожидание: дерево, record 271 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_dotted_head_refused` — `tests/parser/current/depth_dotted_head_refused.lmx`, exit 0, ожидание: дерево, record 364 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_joined_call_head_refused` — `tests/parser/current/depth_joined_call_head_refused.lmx`, exit 0, ожидание: дерево, record 357 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_joined_call_refused` — `tests/parser/current/depth_joined_call_refused.lmx`, exit 0, ожидание: дерево, record 355 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_joined_double_colon_refused` — `tests/parser/current/depth_joined_double_colon_refused.lmx`, exit 0, ожидание: дерево, record 353 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_joined_group_refused` — `tests/parser/current/depth_joined_group_refused.lmx`, exit 0, ожидание: дерево, record 354 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_hex_tail_refused` — `tests/parser/current/depth_joined_hex_tail_refused.lmx`, exit 1, ожидание `6@1:9`, record 359
-- `depth_joined_index_refused` — `tests/parser/current/depth_joined_index_refused.lmx`, exit 1, ожидание `6@1:8`, record 356 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `depth_joined_left_space_refused` — `tests/parser/current/depth_joined_left_space_refused.lmx`, exit 1, ожидание `6@1:6`, record 360 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `depth_joined_lib_path_refused` — `tests/parser/current/depth_joined_lib_path_refused.lmx`, exit 1, ожидание `6@1:5`, record 361
-- `depth_joined_name_refused` — `tests/parser/current/depth_joined_name_refused.lmx`, exit 1, ожидание `6@1:5`, record 350 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
+- `depth_joined_index_refused` — `tests/parser/current/depth_joined_index_refused.lmx`, exit 0, ожидание: дерево, record 356 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_joined_left_space_refused` — `tests/parser/current/depth_joined_left_space_refused.lmx`, exit 0, ожидание: дерево, record 360 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_joined_lib_path_refused` — `tests/parser/current/depth_joined_lib_path_refused.lmx`, exit 0, ожидание: дерево, record 361 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_joined_name_refused` — `tests/parser/current/depth_joined_name_refused.lmx`, exit 0, ожидание: дерево, record 350 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_number_tail_refused` — `tests/parser/current/depth_joined_number_tail_refused.lmx`, exit 1, ожидание `6@1:7`, record 358
-- `depth_joined_operator_refused` — `tests/parser/current/depth_joined_operator_refused.lmx`, exit 1, ожидание `6@1:5`, record 352
-- `depth_joined_path_refused` — `tests/parser/current/depth_joined_path_refused.lmx`, exit 1, ожидание `6@1:5`, record 351 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
+- `depth_joined_operator_refused` — `tests/parser/current/depth_joined_operator_refused.lmx`, exit 0, ожидание: дерево, record 352 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_joined_path_refused` — `tests/parser/current/depth_joined_path_refused.lmx`, exit 0, ожидание: дерево, record 351 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_line_bracket_group_kept` — `tests/parser/current/depth_line_bracket_group_kept.lmx`, exit 1, ожидание `6@1:10`, record 425
-- `depth_mix_mark_dotted_refused` — `tests/parser/current/depth_mix_mark_dotted_refused.lmx`, exit 1, ожидание `6@1:6`, record 366 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `depth_root_joined_refused` — `tests/parser/current/depth_root_joined_refused.lmx`, exit 1, ожидание `6@1:2`, record 365 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `depth_short_after_indent_refused` — `tests/parser/current/depth_short_after_indent_refused.lmx`, exit 1, ожидание `6@3:5`, record 363
-- `depth_short_double_colon_refused` — `tests/parser/current/depth_short_double_colon_refused.lmx`, exit 1, ожидание `6@1:3`, record 344
-- `depth_short_equal_glued_refused` — `tests/parser/current/depth_short_equal_glued_refused.lmx`, exit 1, ожидание `6@1:2`, record 348
-- `depth_short_equal_refused` — `tests/parser/current/depth_short_equal_refused.lmx`, exit 1, ожидание `6@1:3`, record 347
-- `depth_short_field_start_refused` — `tests/parser/current/depth_short_field_start_refused.lmx`, exit 1, ожидание `6@1:4`, record 362 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `depth_short_path_exact_refused` — `tests/parser/current/depth_short_path_exact_refused.lmx`, exit 1, ожидание `6@1:3`, record 346
-- `depth_short_path_refused` — `tests/parser/current/depth_short_path_refused.lmx`, exit 1, ожидание `6@1:3`, record 345
-- `depth_short_plus_refused` — `tests/parser/current/depth_short_plus_refused.lmx`, exit 1, ожидание `6@1:3`, record 341
-- `depth_short_power_assign_refused` — `tests/parser/current/depth_short_power_assign_refused.lmx`, exit 1, ожидание `6@1:3`, record 343
-- `depth_short_power_refused` — `tests/parser/current/depth_short_power_refused.lmx`, exit 1, ожидание `6@1:3`, record 342
-- `depth_short_square_group_refused` — `tests/parser/current/depth_short_square_group_refused.lmx`, exit 1, ожидание `6@1:9`, record 349
+- `depth_mix_mark_dotted_refused` — `tests/parser/current/depth_mix_mark_dotted_refused.lmx`, exit 0, ожидание: дерево, record 366 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_root_joined_refused` — `tests/parser/current/depth_root_joined_refused.lmx`, exit 0, ожидание: дерево, record 365 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_after_indent_refused` — `tests/parser/current/depth_short_after_indent_refused.lmx`, exit 0, ожидание: дерево, record 363 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_double_colon_refused` — `tests/parser/current/depth_short_double_colon_refused.lmx`, exit 0, ожидание: дерево, record 344 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_equal_glued_refused` — `tests/parser/current/depth_short_equal_glued_refused.lmx`, exit 0, ожидание: дерево, record 348 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_equal_refused` — `tests/parser/current/depth_short_equal_refused.lmx`, exit 0, ожидание: дерево, record 347 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_field_start_refused` — `tests/parser/current/depth_short_field_start_refused.lmx`, exit 0, ожидание: дерево, record 362 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_path_exact_refused` — `tests/parser/current/depth_short_path_exact_refused.lmx`, exit 0, ожидание: дерево, record 346 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_path_refused` — `tests/parser/current/depth_short_path_refused.lmx`, exit 0, ожидание: дерево, record 345 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_plus_refused` — `tests/parser/current/depth_short_plus_refused.lmx`, exit 0, ожидание: дерево, record 341 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_power_assign_refused` — `tests/parser/current/depth_short_power_assign_refused.lmx`, exit 0, ожидание: дерево, record 343 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_power_refused` — `tests/parser/current/depth_short_power_refused.lmx`, exit 0, ожидание: дерево, record 342 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `depth_short_square_group_refused` — `tests/parser/current/depth_short_square_group_refused.lmx`, exit 0, ожидание: дерево, record 349 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `double_colon_three_refused` — `tests/parser/current/double_colon_three_refused.lmx`, exit 1, ожидание `6@1:6`, record 167
-- `foreign_ab` — `tests/parser/current/foreign_ab.lmx`, exit 1, ожидание `6@1:5`, record 453 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_eof_c` — `tests/parser/current/foreign_empty_eof_c.lmx`, exit 1, ожидание `6@1:6`, record 455 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 1, ожидание `6@1:7`, record 456 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание `6@1:7`, record 474
-- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание `6@1:7`, record 475
-- `foreign_empty_group_c` — `tests/parser/current/foreign_empty_group_c.lmx`, exit 1, ожидание `6@1:7`, record 457 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_group_py` — `tests/parser/current/foreign_empty_group_py.lmx`, exit 1, ожидание `6@1:8`, record 458 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_group_py` — `tests/parser/current/foreign_empty_group_py.lmx`, exit 0, ожидание `6@1:8`, record 479
-- `foreign_empty_head_c` — `tests/parser/current/foreign_empty_head_c.lmx`, exit 1, ожидание `6@1:3`, record 459
-- `foreign_empty_head_py` — `tests/parser/current/foreign_empty_head_py.lmx`, exit 1, ожидание `6@1:4`, record 460
-- `foreign_empty_head_py` — `tests/parser/current/foreign_empty_head_py.lmx`, exit 0, ожидание `6@1:4`, record 477
-- `foreign_empty_index_c` — `tests/parser/current/foreign_empty_index_c.lmx`, exit 1, ожидание `6@1:6`, record 461 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_index_c` — `tests/parser/current/foreign_empty_index_c.lmx`, exit 0, ожидание `6@1:6`, record 478
-- `foreign_empty_index_py` — `tests/parser/current/foreign_empty_index_py.lmx`, exit 1, ожидание `6@1:7`, record 462 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_paren_c` — `tests/parser/current/foreign_empty_paren_c.lmx`, exit 1, ожидание `6@1:6`, record 463
-- `foreign_empty_paren_py` — `tests/parser/current/foreign_empty_paren_py.lmx`, exit 1, ожидание `6@1:7`, record 464
-- `foreign_empty_paren_py` — `tests/parser/current/foreign_empty_paren_py.lmx`, exit 0, ожидание `6@1:7`, record 476
-- `foreign_empty_space_c` — `tests/parser/current/foreign_empty_space_c.lmx`, exit 1, ожидание `6@1:6`, record 465 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_space_dot_c` — `tests/parser/current/foreign_empty_space_dot_c.lmx`, exit 1, ожидание `6@1:6`, record 466 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 1, ожидание `6@1:7`, record 467 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 0, ожидание `6@1:7`, record 480
-- `foreign_empty_space_py` — `tests/parser/current/foreign_empty_space_py.lmx`, exit 1, ожидание `6@1:7`, record 468 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `foreign_not_prefix` — `tests/parser/current/foreign_not_prefix.lmx`, exit 1, ожидание `6@1:7`, record 470 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
+- `foreign_ab` — `tests/parser/current/foreign_ab.lmx`, exit 0, ожидание: дерево, record 453 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_eof_c` — `tests/parser/current/foreign_empty_eof_c.lmx`, exit 0, ожидание: дерево, record 455 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание: дерево, record 456 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 474 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 475 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_group_c` — `tests/parser/current/foreign_empty_group_c.lmx`, exit 0, ожидание: дерево, record 457 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_group_py` — `tests/parser/current/foreign_empty_group_py.lmx`, exit 0, ожидание: дерево, record 458 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_group_py` — `tests/parser/current/foreign_empty_group_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 479 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_head_c` — `tests/parser/current/foreign_empty_head_c.lmx`, exit 0, ожидание: дерево, record 459 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_head_py` — `tests/parser/current/foreign_empty_head_py.lmx`, exit 0, ожидание: дерево, record 460 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_head_py` — `tests/parser/current/foreign_empty_head_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 477 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_index_c` — `tests/parser/current/foreign_empty_index_c.lmx`, exit 0, ожидание: дерево, record 461 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_index_c` — `tests/parser/current/foreign_empty_index_c.lmx`, exit 0, ожидание: дерево и строка PARTS, record 478 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_index_py` — `tests/parser/current/foreign_empty_index_py.lmx`, exit 0, ожидание: дерево, record 462 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_paren_c` — `tests/parser/current/foreign_empty_paren_c.lmx`, exit 0, ожидание: дерево, record 463 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_paren_py` — `tests/parser/current/foreign_empty_paren_py.lmx`, exit 0, ожидание: дерево, record 464 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_paren_py` — `tests/parser/current/foreign_empty_paren_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 476 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_space_c` — `tests/parser/current/foreign_empty_space_c.lmx`, exit 0, ожидание: дерево, record 465 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_space_dot_c` — `tests/parser/current/foreign_empty_space_dot_c.lmx`, exit 0, ожидание: дерево, record 466 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 0, ожидание: дерево, record 467 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 480 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_space_py` — `tests/parser/current/foreign_empty_space_py.lmx`, exit 0, ожидание: дерево, record 468 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_not_prefix` — `tests/parser/current/foreign_not_prefix.lmx`, exit 0, ожидание: дерево, record 470 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `operand_depth_missing_designator` — `tests/parser/current/operand_depth_missing_designator.lmx`, exit 1, ожидание `6@1:7`, record 268
-- `slice_cannot_close_inner_conditional` — `tests/parser/current/slice_cannot_close_inner_conditional.lmx`, exit 1, ожидание `6@1:22`, record 277 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `slice_cannot_close_outer_conditional` — `tests/parser/current/slice_cannot_close_outer_conditional.lmx`, exit 1, ожидание `6@1:9`, record 276 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `slice_cannot_supply_conditional_else` — `tests/parser/current/slice_cannot_supply_conditional_else.lmx`, exit 1, ожидание `6@1:22`, record 278 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `slice_double_separator_cannot_close_conditional` — `tests/parser/current/slice_double_separator_cannot_close_conditional.lmx`, exit 1, ожидание `6@1:16`, record 279 — 8 декабря: отказ при компиляции, не парсера; ожидание переписано по правилам (exit 0)
-- `slice_too_many_separators` — `tests/parser/current/slice_too_many_separators.lmx`, exit 1, ожидание `6@1:16`, record 275
+- `slice_cannot_close_inner_conditional` — `tests/parser/current/slice_cannot_close_inner_conditional.lmx`, exit 0, ожидание: дерево, record 277 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `slice_cannot_close_outer_conditional` — `tests/parser/current/slice_cannot_close_outer_conditional.lmx`, exit 0, ожидание: дерево, record 276 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `slice_cannot_supply_conditional_else` — `tests/parser/current/slice_cannot_supply_conditional_else.lmx`, exit 0, ожидание: дерево, record 278 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `slice_double_separator_cannot_close_conditional` — `tests/parser/current/slice_double_separator_cannot_close_conditional.lmx`, exit 0, ожидание: дерево, record 279 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `slice_too_many_separators` — `tests/parser/current/slice_too_many_separators.lmx`, exit 0, ожидание: дерево, record 275 — 8 декабря: запись заменена правилом парсера (см. историю записи)
 
 ### Код 8 — задаётся, ни одной записью не ожидается
 
@@ -568,12 +568,12 @@
 
 Один путь входит в файл ожиданий дважды или трижды:
 
-- `tests/parser/current/foreign_empty_eof_py.lmx` — record 456: exit 1, `6@1:7`; record 474: exit 0, `6@1:7`, `parts`; record 475: exit 0, `6@1:7`, `parts`
-- `tests/parser/current/foreign_empty_group_py.lmx` — record 458: exit 1, `6@1:8`; record 479: exit 0, `6@1:8`, `parts`
-- `tests/parser/current/foreign_empty_head_py.lmx` — record 460: exit 1, `6@1:4`; record 477: exit 0, `6@1:4`, `parts`
-- `tests/parser/current/foreign_empty_index_c.lmx` — record 461: exit 1, `6@1:6`; record 478: exit 0, `6@1:6`, `parts`
-- `tests/parser/current/foreign_empty_paren_py.lmx` — record 464: exit 1, `6@1:7`; record 476: exit 0, `6@1:7`, `parts`
-- `tests/parser/current/foreign_empty_space_dot_py.lmx` — record 467: exit 1, `6@1:7`; record 480: exit 0, `6@1:7`, `parts`
+- `tests/parser/current/foreign_empty_eof_py.lmx` — record 456: exit 0, дерево; record 474: exit 0, дерево и строка PARTS, `parts`; record 475: exit 0, дерево и строка PARTS, `parts`
+- `tests/parser/current/foreign_empty_group_py.lmx` — record 458: exit 0, дерево; record 479: exit 0, дерево и строка PARTS, `parts`
+- `tests/parser/current/foreign_empty_head_py.lmx` — record 460: exit 0, дерево; record 477: exit 0, дерево и строка PARTS, `parts`
+- `tests/parser/current/foreign_empty_index_c.lmx` — record 461: exit 0, дерево; record 478: exit 0, дерево и строка PARTS, `parts`
+- `tests/parser/current/foreign_empty_paren_py.lmx` — record 464: exit 0, дерево; record 476: exit 0, дерево и строка PARTS, `parts`
+- `tests/parser/current/foreign_empty_space_dot_py.lmx` — record 467: exit 0, дерево; record 480: exit 0, дерево и строка PARTS, `parts`
 - `tests/parser/current/parts_newline_in_string.lmx` — record 442: exit 0, `19@2:8`, `parts`; record 443: exit 0, `19@2:8`, `parts`; record 452: exit 0, `19@2:8`, `parts`
 - `tests/parser/current/parts_split_dotted_prefix.lmx` — record 440: exit 0, `5@2:1`, `parts`; record 441: exit 0, `5@2:1`, `parts`; record 451: exit 0, `5@2:1`, `parts`
 - `tests/parser/current/parts_unclosed_paren.lmx` — record 438: exit 0, `5@2:12`, `parts`; record 439: exit 0, `5@2:12`, `parts`; record 450: exit 0, `5@2:12`, `parts`

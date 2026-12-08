@@ -125,9 +125,9 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .doc-page pre.prism-highlight .line-content,
 .lmx-token-name,
 .c-token-name,
-.prism-token-name { color: #FFFF55; }
+.prism-token-name { color: #55FFFF; }
 .lmx-token-number, .c-token-number, .prism-token-number { color: #FF55FF; }
-.lmx-token-call, .c-token-function, .prism-token-function { color: #55FFFF; }
+.lmx-token-call, .c-token-function, .prism-token-function { color: #FFFF55; }
 .c-token-keyword, .prism-token-keyword { color: #55AAFF; }
 .lmx-token-head, .c-token-type, .prism-token-type { color: #55FF55; }
 .lmx-token-comment, .c-token-comment, .prism-token-comment { color: #AAAAAA; }

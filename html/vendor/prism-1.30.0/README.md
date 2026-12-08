@@ -129,8 +129,8 @@ missing semantic information.
 | Category | CSS colour |
 | --- | --- |
 | Numbers | `#FF55FF` |
-| Functions, including function-like macro names | `#55FFFF` |
-| Ordinary names | `#FFFF55` |
+| Functions, including function-like macro names | `#FFFF55` |
+| Ordinary names | `#55FFFF` |
 | Operators | `#FF5555` |
 | Punctuation | `#FFFFFF` |
 | Recognized symbolic constants, literal values and object-like macro names | `#AAAAFF` |
@@ -155,8 +155,8 @@ calls, numbers, strings, comments, operators and punctuation:
 
 | LMX role | Meaning recognized by the existing display lexer | Colour |
 | --- | --- | --- |
-| `name` | Ordinary name | `#FFFF55` |
-| `call` | Name followed by `(` on the same line, with optional horizontal whitespace | `#55FFFF` |
+| `name` | Ordinary name | `#55FFFF` |
+| `call` | Name followed by `(` on the same line, with optional horizontal whitespace | `#FFFF55` |
 | `number` | Numeric literal | `#FF55FF` |
 | `string` | String or character literal | `#FFAA00` |
 | `comment` | Comment text | `#AAAAAA` |

@@ -682,9 +682,9 @@ A question mark and a colon belong to one conditional form:
 condition ? first() : second()
 ```
 
-At the current structural level, the colon matches the nearest question mark that is still awaiting it. This colon therefore separates the two conditional parts rather than a Frame's head and body. Nested groups, complete Frames, Mix and protected literals have their own boundaries; a character inside them does not close an outer pair.
+The parser has no rule for this form: `?` and a spaced `:` are ordinary sign atoms, and a colon directly after a name makes a Frame head, as everywhere. The semantic analysis reads the conditional by the same principle as a slice: at the current structural level, the colon matches the nearest question mark that is still awaiting it, whether it is the atom `:` or the colon of a Frame written after `?`. So `flag ? a: b` reads as `flag ? a : b`. Nested groups, complete Frames, Mix and protected literals have their own boundaries; a character inside them does not close an outer pair.
 
-The same rule applies inside square brackets: in `values[flag ? 1 : 2:6]`, the first colon completes the conditional part and the second separates slice fields. Further slice forms appear [below](#array-slices).
+Inside square brackets the reading is the same: in `values[flag ? 1 : 2:6]` every colon is an atom, because a number is never a head; the semantic analysis pairs the first colon with `?` and reads the second as the slice separator. Further slice forms appear [below](#array-slices).
 
 <a id="custom-operator-example"></a>
 ### 3.6 A user-defined operator
@@ -963,7 +963,7 @@ Record\[1]x
 
 `Record` retains both `x` fields and the `y` field between them. `[0]x` and `[1]x` specify the first and second occurrences of the name `x`: the index counts fields with that name. In each path, the square region and `x` form one step for the translator.
 
-Adjacent square suffixes and backslash-separated steps have different boundaries: `s[i][j]` and `s[i]\[j]` are retained differently in the graph. The prefix forms `@x` and `\x` also differ from the path `x\field` in their position relative to the name.
+Adjacent square suffixes and backslash-separated steps have different boundaries: `s[i][j]` and `s[i]\[j]` are retained differently in the graph. The prefix forms `@x` and `\x` also differ from the path `x\field` in their position relative to the name. A space after `@` changes the meaning: `@type` is a prefixed word, while `@ type` is the sign `@` followed by the word `type`. In `@struct\field\field2` the parser keeps `@struct`, `\`, `field`, `\`, `field2`; the semantic analysis joins the path and takes the address of `field2`.
 
 ### 6.2 Colons and operator symbols
 
@@ -1377,6 +1377,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // These productions describe the written form of a path. The parser
     // keeps the backslash as an ordinary sign atom, and spaces around it
     // change nothing; the translator assembles the steps (6.1).
+    // `@` before a path addresses its last step: in `@struct\field\field2`
+    // the semantic analysis joins the path and takes the address of `field2`.
 
     square_form         ::= "[" [ field_list | vertical_field_list ] "]"
     // The general parser reads a square region like any bounded region;

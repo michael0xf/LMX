@@ -1058,7 +1058,7 @@ These are source forms of the existing Expression/method mechanism. The [bracket
 
 ### Paired conditional and slice boundaries
 
-`a ? b : c` is one operation named `?:`. At each current structural level, a colon closes the nearest pending question before it can become a slice delimiter or a head/body colon. Nested groups, complete Frames, Mix regions, protected literals and exact identifiers keep their own contexts. P0 retains both RAW arms without evaluating either. Ordinary grouping provides one left condition and two right arm occurrences; no field is added to `left, depth, right` and ordinary conditional use leaves depth absent.
+`a ? b : c` is one operation named `?:`. The parser keeps `?` and `:` as written: a spaced colon is an atom, and a colon directly after a name makes a Frame head, as everywhere. The semantic analysis reads the conditional by the same principle as a slice: at each current structural level, a colon (the atom `:` or the colon of a Frame written after `?`) closes the nearest pending question before it is read as a slice delimiter. Nested groups, complete Frames, Mix regions, protected literals and exact identifiers keep their own contexts. P0 retains both RAW arms without evaluating either. Ordinary grouping provides one left condition and two right arm occurrences; no field is added to `left, depth, right` and ordinary conditional use leaves depth absent.
 
 The conditional precedence is below `||` and above assignments, with right association. Each chosen region retains its live context and ordinary demand rules. `` `?:`(a b c) `` uses the same lazy body, not eager argument evaluation. Examples and complete contracts: [conditional](TERNARY_AND_SLICES.en.md#conditional).
 
@@ -1737,6 +1737,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // These productions describe the written form of a path. The parser
     // keeps the backslash as an ordinary sign atom, and spaces around it
     // change nothing; the translator assembles the steps (6.1).
+    // `@` before a path addresses its last step: in `@struct\field\field2`
+    // the semantic analysis joins the path and takes the address of `field2`.
 
     square_form         ::= "[" [ field_list | vertical_field_list ] "]"
     // The general parser reads a square region like any bounded region;

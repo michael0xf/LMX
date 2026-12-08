@@ -165,6 +165,8 @@ Case, Unicode, spaces and line breaks remain as written. A backslash inside the 
 
 The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries.
 
+Names of the parser and of the clean graph are wider than names of the language. LMX is first a language for describing data, and the programming language is built on top of it. The parser therefore takes as a bare name whatever the data grammar does not use for its own structure, and the clean graph keeps that name as written; after the kernel runs, this is computed from the parser's own set of forbidden characters, not from a list of allowed ones ([plan, stage 6](../work_plan.md#stage-6)). The language narrows names only where a name becomes part of a program: a variable and a Structure that is compiled take the portable form above, and the semantic analysis of compilation checks it, not the parser. Access into described data takes any name: `data\field\[getHrenIndex()]всякаяХрень` selects, inside `data\field`, the occurrence of the field `всякаяХрень` whose number `getHrenIndex()` computes.
+
 <a id="numbers"></a>
 ### 1.3 Numbers
 

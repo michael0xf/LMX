@@ -182,13 +182,13 @@
     },
     {
       "path": "LMX_grammar.en.md",
-      "bytes": 139739,
-      "sha256": "4176654f8eefe703448605a311ff31371717e422d5175391f023e861fc3c4bd0"
+      "bytes": 140672,
+      "sha256": "5d2399e839ddc59472f9546e32a41fe458901cf5ab8a427a77e1e7c09a627e09"
     },
     {
       "path": "LMX_grammar.ru.md",
-      "bytes": 226506,
-      "sha256": "2178da25dc9751a2d9cf98ac23b7a5be7ff584060cad22f4ad24f5afbdb848dc"
+      "bytes": 227920,
+      "sha256": "43633dda59c1e3959a8645c275f8d75c9d2ab1023c0cf0d148ff6d494728e740"
     },
     {
       "path": "LMX_semantics.en.md",
@@ -292,8 +292,8 @@
     },
     {
       "path": "TENSOR_EXPRESSIONS.md",
-      "bytes": 462809,
-      "sha256": "842ad12d1669cff8166c8171dc92485e79248b7b3847d9395b6664f8c82c5c63"
+      "bytes": 460492,
+      "sha256": "f9e53b052c2933ed54e85ec56e05eaec27fc8501664801aa52d298faa398203f"
     },
     {
       "path": "TERNARY_AND_SLICES.en.md",

@@ -65,6 +65,7 @@ FIXTURE_EXPECTATIONS = {
     "array_value_copy": {"original": 1, "copy": 9},
     "fixed_char_literal": {"first": 97, "last": 99},
     "fixed_char_explicit_nul": {"count": 3},
+    "source_pointer_refresh": {"active": 1, "fresh": 2},
     "array_coordinates": {"flat": 50, "coordinates": 50, "row_carry": 44},
     "array_actual_first_call": {"received": 17, "changed": 42, "original": 17},
     "array_pointer_actual": {"changed": 42, "original": 42},
@@ -649,16 +650,6 @@ class BootstrapTests(unittest.TestCase):
         refused = self.translate([source], self.work / "index_float.c", data_model="lp64")
         self.assertNotEqual(refused.returncode, 0, "float index was accepted")
         self.assertIn("Array indices must be integers", refused.stderr)
-
-    def test_source_pointer_refresh_is_a_tree_with_no_graph_place(self):
-        # PORT.md decision 7: a value given to a pointer is an ADDRESS checked by satisfies and the conversion table, so
-        # `@Signature: selected 0` is a computed declaration (a tree), not a {type value} record, and a graph write into
-        # it has no place (RECORD-OR-TREE). The former record-form expectation {"active": 1, "fresh": 2} is withdrawn.
-        output = self.work / "pointer_refresh.c"
-        refused = self.translate([FIXTURES / "source_pointer_refresh.lm2"], output)
-        self.assertNotEqual(refused.returncode, 0, "a graph write into a pointer declared with a value was accepted")
-        self.assertIn("graph access requires a ready terminal value", refused.stderr)
-        self.assertFalse(output.exists(), "Failed translation published a C file")
 
     def test_source_method_pointer_refresh_is_a_constant_with_no_graph_place(self):
         # PORT.md decision 7 and RECORD-OR-TREE: `@Signature: selected @methods\one` is a static reference, a constant of

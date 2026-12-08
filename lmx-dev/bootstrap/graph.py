@@ -16,7 +16,7 @@ from model import Field, Program, Scope, Type
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from numeric import literal_type
 from syntax import (BootstrapError, Expr, SourceComment, Statement, Token,
-                    closing, head_end, region_segments, short_body, source_comments)
+                    bare, closing, head_end, region_segments, short_body, source_comments)
 
 
 def _quote(text: str) -> str:
@@ -310,15 +310,16 @@ class GraphEmitter:
                 self.line(f'{target} = lm_record(e, {absent}, 0, 1, NULL);')
             else:
                 native = self.backend.ctype(typ)
-                if typ.kind == 'pointer':
-                    # Backend.terminal admits no pointer with a value: every such declaration is a tree (PORT.md decision 7)
-                    raise BootstrapError('a value given to a pointer is an address: the declaration is a tree',
-                                         field.node.tokens[0])
+                if typ.kind == 'pointer' and self.backend.address_value(bare(field.init)) is None:
+                    # Backend.terminal admits a pointer value only as a non-negative numeric address that fits (PORT.md decision 7)
+                    raise BootstrapError('a value given to a pointer is a record only as a numeric address', field.node.tokens[0])
                 value = self.backend.literal_expr(field.init)
                 if value is None:
                     raise BootstrapError('terminal graph field needs a literal', field.node.tokens[0])
                 var = self.temp('field')
-                self.line(f'{native} {var} = ({native})({value});')
+                # an address record holds the numeric value through uintptr_t, so no integer-to-pointer cast is warned
+                cast = f'({native})(uintptr_t)' if typ.kind == 'pointer' else f'({native})'
+                self.line(f'{native} {var} = {cast}({value});')
                 self.line(f'{target} = lm_record(e, {descriptor}, sizeof({var}), LM_ALIGN({native}), &{var});')
             self.name(target, field.name)
             return True

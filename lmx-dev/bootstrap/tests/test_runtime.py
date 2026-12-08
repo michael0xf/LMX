@@ -489,11 +489,10 @@ class RuntimeRequirements(unittest.TestCase):
             completed = subprocess.run([str(executable)], text=True, capture_output=True, timeout=30)
             self.assertEqual(completed.returncode, 0, completed.stderr)
 
-    def test_a_value_given_to_a_pointer_is_a_tree_and_a_bare_pointer_is_a_record(self):
-        # PORT.md decision 7 (the author's order of 2 December: a number given to a pointer is an ADDRESS checked by
-        # satisfies and the conversion table) and the same rule for a reference: a pointer declared with a value, a
-        # number, a Structure reference `@A` or an address-of expression, is a computed declaration, a tree; the same
-        # kind of pointer without a value stays an uninitialized {type value} record (RECORD-OR-TREE).
+    def test_a_numeric_value_given_to_a_pointer_is_a_record_and_a_reference_is_a_tree(self):
+        # PORT.md decision 7, corrected (the author's rule of 29 November): a numeric literal given to a pointer, not
+        # negative and fitting the bytes of a pointer, is a {type value} record (`@int: p 0` is {@int 0}); a name, `@name`
+        # or any other expression, and a negative number, keep their tree; a pointer without a value is {uninit}.
         from compiler import Backend
         from model import analyze
 
@@ -502,20 +501,25 @@ class RuntimeRequirements(unittest.TestCase):
         int: x 7
     @int: p 0
     @: q 16384
-    @int: r
+    @int: n -1
     @A: named @A
+    @A: plain A
+    @int: r
     return: int
     run:
         return: 0
 ''')], abi=ABI, entry='P\\run')
         backend = Backend(program, ABI)
         package = program.roots[0]
-        self.assertFalse(backend.terminal(package.fields['p']))
-        self.assertFalse(backend.terminal(package.fields['q']))
+        self.assertTrue(backend.terminal(package.fields['p']))
+        self.assertTrue(backend.terminal(package.fields['q']))
+        self.assertFalse(backend.terminal(package.fields['n']))
         self.assertFalse(backend.terminal(package.fields['named']))
+        self.assertFalse(backend.terminal(package.fields['plain']))
         self.assertTrue(backend.terminal(package.fields['r']))
-        self.assertNotIn('uintptr_t', GraphEmitter(program, backend).emit(),
-                         'a value given to a pointer went into the graph as a record')
+        self.assertIsNone(package.fields['r'].init)
+        graph = GraphEmitter(program, backend).emit()
+        self.assertIn('(uintptr_t)(16384)', graph, 'the numeric value is an address record in the graph')
         generated = '#include <assert.h>\n' + backend.compile(package.children['run'], [])
         with tempfile.TemporaryDirectory(dir=OUTPUT, prefix='lmx-pointer-value-') as directory:
             executable = Path(directory) / 'pointer_value'

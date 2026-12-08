@@ -403,19 +403,29 @@ class Backend:
         return f"(-{bare(node.args[0]).value})" if node.kind == "unary" else node.value
 
     def terminal(self, field: Field) -> bool:
-        """The field is a {type value} record of the graph: no value, or a literal value of a scalar or a C field.  A
-        pointer declaration with a value is a tree in every form, as PORT.md decision 7 and RECORD-OR-TREE state: a
-        number is an ADDRESS checked by satisfies and the conversion table, a name of a Structure or an address-of
-        expression is a reference (the author's revision of 2 December writes it `@name`), and a value that is not a
-        literal is a tree."""
+        """The field is a {type value} record of the graph: no value; a literal value of a scalar or a C field; or, for a
+        pointer, a numeric value that is not negative and fits the bytes of a pointer (PORT.md decision 7, the rule of 29
+        November). Any other value keeps its tree: a name, `@name`, a call, a negative number."""
         if field.type.kind not in ("scalar", "pointer", "c"):
             return False
         init = None if field.init is None else bare(field.init)
         if init is None:
             return True
         if field.type.kind == "pointer":
-            return False
+            return self.address_value(init) is not None
         return bool(literal_value(init)) and init.kind != "string"
+
+    def address_value(self, init: Expr) -> int | None:
+        """The integer of a value given to a pointer that makes the declaration a record: a numeric literal, not negative,
+        that fits the bytes of a pointer. None for any other value: a name, `@name`, a call, a character or string literal,
+        or a negative number keeps the declaration a tree (PORT.md decision 7)."""
+        node = bare(init)
+        if node.kind != "number" or node.token is None or node.token.number is None:
+            return None
+        number = node.token.number.value
+        if number is None or number < 0 or number >= 1 << self.abi.pointer_bits:
+            return None
+        return number
 
     def static_pointer_target(self, field: Field) -> Scope | None:
         if field.type.kind != "pointer" or field.init is None:

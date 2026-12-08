@@ -69,7 +69,7 @@
 
 **Переписывается**, шаг 1 (1): `scan_registry_compact_atom_piece` scan:6–57.
 
-**Удаляется**, шаг 1 (7): `text_equals` text:7–13 · `identifier_payload` text:15–24 · `is_short_form_separator` text:54–56 · `copy_bytes` text:87–89 · `text_view_new_cstr` text:91–101 · `text_view_delete` text:103–105 · `text_from_cstr` text:107–109.
+**Удаляется** (7): `text_equals` text:7–13 · `identifier_payload` text:15–24 · `is_short_form_separator` text:54–56 · `copy_bytes` text:87–89 · `text_view_new_cstr` text:91–101 · `text_view_delete` text:103–105 · `text_from_cstr` text:107–109.
 
 ### 3.2. Строчные и блочные формы
 
@@ -93,9 +93,7 @@
 
 **Переписывается**, шаг 4 (6): `active_node` 3821–3832 · `node_is_mark` 3835–3843 · `pending_conditionals` 3848–3870 · `parse_fields_until_with_layout` 4268–5246 · `check_conditionals_structure` 7520–7582 · `check_conditionals_node` 7585–7607.
 
-**Удаляется**, шаг 3 (9): `indent_stack_free` 98–103 · `indent_stack_free_any` 106–110 · `indent_stack_delete` 160–162 · `stack_free` 5417–5425 · `stack_free_any` 5428–5430 · `stack_delete` 5438–5440 · `stream_event_delete` 5465–5467 · `pending_delimiter_delete` 5504–5509 · `colon_frame_empty` 7400–7410.
-
-**Удаляется**, шаг 4 (2): `field_parse_loop_frame_delete_any` 4165–4174 · `field_parse_loop_stack_delete` 4188–4193.
+**Удаляется** (11): `indent_stack_free` 98–103 · `indent_stack_free_any` 106–110 · `indent_stack_delete` 160–162 · `field_parse_loop_frame_delete_any` 4165–4174 · `field_parse_loop_stack_delete` 4188–4193 · `stack_free` 5417–5425 · `stack_free_any` 5428–5430 · `stack_delete` 5438–5440 · `stream_event_delete` 5465–5467 · `pending_delimiter_delete` 5504–5509 · `colon_frame_empty` 7400–7410.
 
 ### 3.3. Скобки
 
@@ -115,9 +113,7 @@
 
 **Переписывается**, шаг 5 (3): `mark_document_fields` 2389–2398 · `nested_chain` 2402–2427 · `parse_nested` 2439–2484.
 
-**Удаляется**, шаг 3 (1): `find_layout_line_end` 1239–1241.
-
-**Удаляется**, шаг 5 (2): `adjust_node_span_to_document` 2347–2374 · `adjust_structure_spans_to_document` 2377–2383.
+**Удаляется** (3): `find_layout_line_end` 1239–1241 · `adjust_node_span_to_document` 2347–2374 · `adjust_structure_spans_to_document` 2377–2383.
 
 ### 3.4. Квадратные мини-подпарсеры
 
@@ -132,7 +128,7 @@
 
 **Переписывается**, шаг 4 (3): `index_content` 3016–3114 · `append_prefix_group` 3117–3137 · `append_compact_atom_pieces` 3150–3256.
 
-**Удаляется**, шаг 4 (5): `type_adjacent` 3263–3278 · `type_group` 3281–3283 · `type_square_empty` 3286–3298 · `type_level` 3306–3369 · `type_head` 7864–7904.
+**Удаляется** (5): `type_adjacent` 3263–3278 · `type_group` 3281–3283 · `type_square_empty` 3286–3298 · `type_level` 3306–3369 · `type_head` 7864–7904.
 
 ### 3.5. Комментарии, `%` и Mix
 
@@ -152,7 +148,7 @@
 
 **Переписывается**, шаг 5 (15): `record_mix_mark` 2525–2552 · `record_string_mark` 2576–2605 · `scan_string_marks` 2646–2723 · `scan_quoted_atom_marks` 2790–2811 · `disabled_state_new` 5561–5571 · `stream_apply_mix_event` 5983–6026 · `validate_disabled_item_text` 6090–6173 · `disabled_scan_next` 6183–6352 · `disabled_event_is_tail_cutter` 6355–6359 · `disabled_state_accept_event` 6362–6425 · `disabled_scan_run` 6432–6479 · `disabled_scan_open` 6487–6527 · `disabled_scan_close` 6531–6545 · `stream_disabled_open` 6784–6797 · `stream_disabled_finish` 6805–6834.
 
-**Удаляется**, шаг 5 (4): `pending_mix_free` 5517–5524 · `pending_mix_free_any` 5527–5529 · `pending_mix_delete` 5532–5534 · `disabled_state_delete` 5574–5576.
+**Удаляется** (4): `pending_mix_free` 5517–5524 · `pending_mix_free_any` 5527–5529 · `pending_mix_delete` 5532–5534 · `disabled_state_delete` 5574–5576.
 
 ### 3.6. Имена и записи
 
@@ -162,7 +158,7 @@
 
 **Переписывается**, шаг 2 (9): `document_init_owners` 12–40 · `document_destroy_owners` 48–66 · `new_text` 1013–1032 · `new_structure` 1035–1042 · `new_frame` 1045–1058 · `new_node` 2134–2169 · `link_field` 2171–2179 · `append_field` 2182–2203 · `append_atom_slice` 2842–2856.
 
-**Удаляется**, шаг 2 (12): `document_owners_belong_to_actor` 43–45 · `document_freeze_tree` 69–75 · `node_structure` 640–644 · `node_frame` 647–651 · `node_atom` 654–658 · `frame_head` 668–672 · `frame_body` 675–679 · `text_ref_new_empty` 988–990 · `text_ref_delete` 993–995 · `document_register_lazy_text` 998–1010 · `free_node` 3372–3374 · `structure_recount` 7165–7175.
+**Удаляется** (12): `document_owners_belong_to_actor` 43–45 · `document_freeze_tree` 69–75 · `node_structure` 640–644 · `node_frame` 647–651 · `node_atom` 654–658 · `frame_head` 668–672 · `frame_body` 675–679 · `text_ref_new_empty` 988–990 · `text_ref_delete` 993–995 · `document_register_lazy_text` 998–1010 · `free_node` 3372–3374 · `structure_recount` 7165–7175.
 
 ### 3.7. Разделители
 
@@ -175,7 +171,7 @@
 
 **Переписывается**, шаг 4 (15): `segment_standalone` 2207–2212 · `group_segments` 2216–2286 · `append_positional_skip` 2859–2872 · `append_field_chain` 2945–2955 · `finish_segments` 2959–3009 · `parse_append_node_and_update` 4246–4257 · `field_expects_next` 4261–4265 · `postprocess_frame_new` 7178–7185 · `postprocess_push_frame` 7188–7196 · `postprocess_push_node` 7199–7208 · `postprocess_push_structure` 7211–7221 · `postprocess_push_frame_wrap` 7236–7245 · `postprocess_stack_new` 7248–7255 · `postprocess_run` 7267–7333 · `postprocess_node` 7336–7347.
 
-**Удаляется**, шаг 4 (2): `postprocess_push_trailer` 7224–7233 · `postprocess_stack_delete` 7258–7264.
+**Удаляется** (2): `postprocess_push_trailer` 7224–7233 · `postprocess_stack_delete` 7258–7264.
 
 ### 3.8. Trailer'ы
 
@@ -197,7 +193,7 @@
 
 **Переписывается**, шаг 3 (3): `trailer_role` 78–82 · `trailer_role_is_tail_cutter` 399–401 · `stream_event_is_tail_cutter` 703–705.
 
-**Удаляется**, шаг 3 (25): `text_has_prefix_name` 373–385 · `legacy_trailer_role` 388–396 · `node_head_is` 404–410 · `skip_exact` 433–444 · `skip_bounded` 447–479 · `split_base` 519–570 · `head_split` 573–579 · `head_is_simple_word` 583–589 · `head_is_call` 595–603 · `return_closes_declaration` 608–618 · `trailer_role_accepts_target` 621–637 · `structure_trailer` 661–665 · `frame_trailer` 682–686 · `trailer_spelling` 689–693 · `trailer_body` 696–700 · `new_trailer` 1061–1074 · `stack_level_is_trailer_body` 5391–5403 · `node_trailer_slot` 5682–5688 · `attach_trailer` 5691–5707 · `parse_trailer_item` 5710–5771 · `colon_trailer_empty` 7413–7421 · `atom_names` 7425–7440 · `end_closes_empty_colon` 7443–7463 · `close_empty_by_end_in_node` 7466–7488 · `close_empty_by_end_in_structure` 7491–7500.
+**Удаляется** (25): `text_has_prefix_name` 373–385 · `legacy_trailer_role` 388–396 · `node_head_is` 404–410 · `skip_exact` 433–444 · `skip_bounded` 447–479 · `split_base` 519–570 · `head_split` 573–579 · `head_is_simple_word` 583–589 · `head_is_call` 595–603 · `return_closes_declaration` 608–618 · `trailer_role_accepts_target` 621–637 · `structure_trailer` 661–665 · `frame_trailer` 682–686 · `trailer_spelling` 689–693 · `trailer_body` 696–700 · `new_trailer` 1061–1074 · `stack_level_is_trailer_body` 5391–5403 · `node_trailer_slot` 5682–5688 · `attach_trailer` 5691–5707 · `parse_trailer_item` 5710–5771 · `colon_trailer_empty` 7413–7421 · `atom_names` 7425–7440 · `end_closes_empty_colon` 7443–7463 · `close_empty_by_end_in_node` 7466–7488 · `close_empty_by_end_in_structure` 7491–7500.
 
 ### 3.9. Вход, поток и диагностика
 
@@ -213,7 +209,7 @@
 
 **Переписывается**, шаг 3 (7): `parse_stream_step` 6840–7115 · `document_new` 7782–7792 · `parse_end` 7796–7819 · `parse_file` 8049–8051 · `document_destroy` 8124–8136 · `document_root` 8139–8143 · `document_mutable_root` 8146–8150.
 
-**Удаляется**, шаг 3 (16): `stream_state_delete` 6725–6749 · `probe_root_offset` 7620–7625 · `probe_row` 7630–7662 · `probe_resume` 7665–7682 · `probe_form` 7686–7688 · `probe_body` 7693–7696 · `probe_return` 7699–7701 · `probe_returned_open` 7707–7708 · `probe_returned` 7712–7725 · `probe_mark` 7730–7755 · `probe_anchor` 7759–7778 · `parse_bytes_observed` 7836–7859 · `parse_string` 8041–8046 · `parse_file_observed` 8055–8090 · `path_has_extension` 8093–8120 · `free` 8566–8568.
+**Удаляется** (16): `stream_state_delete` 6725–6749 · `probe_root_offset` 7620–7625 · `probe_row` 7630–7662 · `probe_resume` 7665–7682 · `probe_form` 7686–7688 · `probe_body` 7693–7696 · `probe_return` 7699–7701 · `probe_returned_open` 7707–7708 · `probe_returned` 7712–7725 · `probe_mark` 7730–7755 · `probe_anchor` 7759–7778 · `parse_bytes_observed` 7836–7859 · `parse_string` 8041–8046 · `parse_file_observed` 8055–8090 · `path_has_extension` 8093–8120 · `free` 8566–8568.
 
 ### 3.10. Печать
 
@@ -224,7 +220,7 @@
 
 **Переписывается**, шаг 2 (14): `node_kind_class_name` 85–95 · `dump_append_size` 965–978 · `dump_append_field_count_line` 981–985 · `dump_text` 8620–8626 · `dump_frame_new` 8629–8637 · `dump_push_frame` 8640–8648 · `dump_push_node` 8651–8660 · `dump_push_structure` 8663–8673 · `dump_stack_new` 8688–8695 · `dump_run` 8707–8827 · `dump_node` 8830–8844 · `dump_alloc` 8872–8890 · `dump_alloc_struct` 8895–8908 · `dump_free_struct` 8911–8913.
 
-**Удаляется**, шаг 2 (3): `dump_push_trailer` 8676–8685 · `dump_stack_delete` 8698–8704 · `dump_delete` 8864–8869.
+**Удаляется** (3): `dump_push_trailer` 8676–8685 · `dump_stack_delete` 8698–8704 · `dump_delete` 8864–8869.
 
 ### 3.11. Понижение типов
 

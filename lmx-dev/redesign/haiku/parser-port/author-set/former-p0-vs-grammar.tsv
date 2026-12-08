@@ -23,6 +23,7 @@ tests/parser/current/primitive_name_without_cell_bare_return_closes.lmx	194	R	['
 tests/parser/current/exact_name_value_return_closes_declaration.lmx	199	R	['  frame head="D" body=structure fields=3'] | ['  frame head="D" body=structure fields=2']
 tests/parser/current/t237_a03_flags_assign.lmx	262	A	['structure fields=3'] | ['structure fields=1']
 tests/parser/current/prefix_type_and_index_roles.lmx	295	A	['structure fields=10'] | ['structure fields=5']
+tests/parser/current/depth_kept_explicit_custom_operand.lmx	383	D+U	['    frame head="." body=structure fields=1 ## {INLINE DEPTH}'] | ['    frame head="myFunc" body=structure fields=1 ## {INLINE DEPTH}']
 tests/parser/current/assign_kept_frame_spaced.lmx	403	A	['structure fields=3'] | ['structure fields=1']
 tests/parser/current/assign_kept_frame_glued.lmx	404	A	['structure fields=3'] | ['structure fields=1']
 tests/parser/current/assign_kept_in_call.lmx	405	A	['  frame head="f" body=structure fields=3'] | ['  frame head="f" body=structure fields=1']
@@ -31,6 +32,8 @@ tests/parser/current/assign_kept_in_index.lmx	407	A	['  structure fields=3'] | [
 tests/parser/current/assign_kept_two_names.lmx	408	A	['structure fields=4'] | ['structure fields=2']
 tests/parser/current/assign_kept_no_value.lmx	409	A	['structure fields=2'] | ['structure fields=1']
 tests/parser/current/assign_kept_index_group_assign.lmx	414	A	['    structure fields=3'] | ['    structure fields=1']
+tests/parser/current/depth_line_custom_operand_kept.lmx	417	D+U	['    frame head="." body=structure fields=1 ## {INLINE DEPTH}'] | ['    frame head="myFunc" body=structure fields=1 ## {INLINE DEPTH}']
+tests/parser/current/depth_line_bracket_group_kept.lmx	425	V	
 tests/parser/current/quotes_block_n3.lmx	548	R	['structure fields=2'] | ['structure fields=1']
 tests/parser/current/quotes_block_n4.lmx	549	R	['structure fields=2'] | ['structure fields=1']
 tests/parser/current/quotes_block_n80.lmx	550	R	['structure fields=2'] | ['structure fields=1']

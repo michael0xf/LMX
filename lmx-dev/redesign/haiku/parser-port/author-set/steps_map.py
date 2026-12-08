@@ -71,6 +71,8 @@ CAUSE_STEP = {
     "V13A": (3, "D107 lm_p0_parse_stream_step (step 3, rewritten): a level decrease needs no tail cutter"),
     "V13B": (3, "D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped"),
     "C": (4, "3.7 separators (step 4): a comma separates expressions; the author decides the grouping"),
+    "D": (4, "3.1 depth_designator (step 4): `.(E)` is a field of its own (the author's decision of 8 December); the "
+             "former P0 gave the depth to the following call and the group as a sibling field"),
 }
 
 LISTED_MODES = {"MIX": 5, "GRAPH-BEFORE-BEGIN": 6, "GRAPH-PARTS": 6}
@@ -339,6 +341,10 @@ LEAD_STEP_MOVES = {
           "3.3 parse_group, parse_nested: the group ( closes on line 3 of its source, but a } inside it is lost, so the "
           "closed-form rule does not count it; the source is a nested document",
           "a lost brace inside a multi-line group: the group closes on a later line (lead's decision, 8 December)"),
+    425: ("4b",
+          "5.7 compact square operation: `[+ -]` after the depth field `.(0)` (grammar 5.7; BRACKET_SUBPARSER section 2): "
+          "the compact operation needs the compact square subparser",
+          "compact square operation after a depth field: the compact square subparser is needed (step 4b, 8 December)"),
 }
 
 
@@ -414,7 +420,7 @@ def main(root):
             if comparison == "V":
                 causes.append("V13A" if "source level decrease" in former_message.get(path, "") else "V13B")
             else:
-                causes = [label for label in labels.split("+") if label in ("A", "B", "P", "R", "C")]
+                causes = [label for label in labels.split("+") if label in ("A", "B", "P", "R", "C", "D")]
             steps_cause = [CAUSE_STEP[c][0] for c in causes if c in CAUSE_STEP]
             cause_step = max(steps_cause) if steps_cause else None
             # the latest-step rule of the lead (8 December): a record is at the latest step it needs

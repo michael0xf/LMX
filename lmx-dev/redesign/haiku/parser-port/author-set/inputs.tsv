@@ -1,5 +1,5 @@
 tool	f0b01294f06d3563f9db5608650947c6b3fee46db12364566ae66ac250d25ff5	C:/Nyasha_Planet/LMX/build2/opus-lw/stage-win-s5-19/opus-win-s5-19-graph02/graph_trans-prod.exe
-expectations	f1bee76ad91e6c6f4e94dbf5dfa8debda3468b900c4434cf35ac7e0643f9f706	tests/parser/current/expectations.json
+expectations	47001b13eaf3e0248a460ffaed61e46a796170301386d37df370ea4d085b246e	tests/parser/current/expectations.json
 script	e272bebf61b89204f09428241e9fa881eb9d442c0f25aa087ab6b630dde0c649	parser_output_reference.py
-git_head	fab234cd141888859519e28c63a19bce1584889b
+git_head	363ae6f86422f475c3ccb331dbb86bbf9f6bb3f4
 sources	734

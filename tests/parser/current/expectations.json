@@ -2414,8 +2414,9 @@
     "path": "tests/parser/current/depth_kept_explicit_custom_operand.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
-    "stdout_file": "tests/parser/current/depth_kept_explicit_custom_operand.tree"
+    "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md): `.(E)` is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. html/LMX_grammar.en.md section 5.6 (line 892): the modifier is written as `.(expression)` before an operator symbol or Frame head, and the parser retains it as a group attached to the following item. Here `.(1)` is the first field of the body of x, and `myFunc(a; b)` is the second: a call whose body is the group (a; b), with its two segments as its fields, as record 297 prints `f(1;2)`. The former tree gave the depth as the body of myFunc and the group as a sibling field; it is in history.",
+    "stdout_file": "tests/parser/current/depth_kept_explicit_custom_operand.tree",
+    "history": "Before the author's decision on `.(E)` (8 December): exit 0, the former tree with the depth as the body of myFunc:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\"myFunc\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"1\" ##\n    structure fields=2 ##\n      structure fields=1 ## [SEMICOLON]\n        atom \"a\" ## [SEP]\n      structure fields=1 ##\n        atom \"b\" ##\nAuthority before: Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input"
   },
   {
     "path": "tests/parser/current/depth_kept_explicit_after_number.lmx",
@@ -2651,8 +2652,9 @@
     "path": "tests/parser/current/depth_line_custom_operand_kept.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\"myFunc\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"1\" ##\n    structure fields=2 ##\n      structure fields=1 ## [SEMICOLON]\n        atom \"a\" ## [SEP]\n      structure fields=1 ##\n        atom \"b\" ##\n"
+    "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md): `.(E)` is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. html/LMX_grammar.en.md section 5.6 (line 892): the modifier is written as `.(expression)` before an operator symbol or Frame head, and the parser retains it as a group attached to the following item. Here `.(1)` is the first field of the body of x, and `myFunc(a; b)` is the second: a call whose body is the group (a; b), with its two segments as its fields, as record 297 prints `f(1;2)`. The former tree gave the depth as the body of myFunc and the group as a sibling field; it is in history.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"1\" ##\n    frame head=\"myFunc\" body=structure fields=2 ## {COMPACT}\n      structure fields=1 ## [SEMICOLON]\n        atom \"a\" ## [SEP]\n      structure fields=1 ##\n        atom \"b\" ##\n",
+    "history": "Before the author's decision on `.(E)` (8 December): exit 0, the former tree with the depth as the body of myFunc:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\"myFunc\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"1\" ##\n    structure fields=2 ##\n      structure fields=1 ## [SEMICOLON]\n        atom \"a\" ## [SEP]\n      structure fields=1 ##\n        atom \"b\" ##\nAuthority before: The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input"
   },
   {
     "path": "tests/parser/current/depth_line_multiline_kept.lmx",
@@ -2702,9 +2704,10 @@
   },
   {
     "path": "tests/parser/current/depth_line_bracket_group_kept.lmx",
-    "exit": 1,
-    "authority": "The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 section 4): the body is read before the closing parenthesis, so the first defect met is reported (the rule accepted for slices 1a-1c); the diagnostic is fixed here by that rule before the run",
-    "diagnostic": "6@1:10"
+    "exit": 0,
+    "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md): `.(0)` is a field of its own, a Frame headed by `.` with the body 0. The compact square operation `[+ -]` (html/LMX_grammar.en.md section 5.7, line 906: the form `[op …]` begins with an operator symbol immediately after its opening bracket) is one graph field; it is printed as its square atoms `[` and `]` around the group of its fields `+` and `-`, as record 273 prints `values[…]`. So the body of x has the fields a, `.(0)`, the compact operation and b. Its recognition needs the compact square subparser (docs/spec/BRACKET_SUBPARSER.en.md section 2), so the record is at step 4b. The former refusal (exit 1, diagnostic 6@1:10) is in history.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=6\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"0\"\n    atom \"[\"\n    structure fields=2\n      atom \"+\"\n      atom \"-\"\n    atom \"]\"\n    atom \"b\"\n",
+    "history": "Before the author's decision on `.(E)` (8 December): exit 1, the former refusal:\ndiagnostic 6@1:10\nAuthority before: The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 section 4): the body is read before the closing parenthesis, so the first defect met is reported (the rule accepted for slices 1a-1c); the diagnostic is fixed here by that rule before the run"
   },
   {
     "path": "tests/parser/current/parts_constructs.lmx",
